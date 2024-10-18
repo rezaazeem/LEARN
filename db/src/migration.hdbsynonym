@@ -1,0 +1,823 @@
+{
+  "ZSGX.ZFINANCE::T001": {
+    "target": {
+      "object": "ZTT001"
+    }
+  },
+  "ZSGX.ZFINANCE::ACDOCC": {
+    "target": {
+      "object": "ZTACDOCC"
+    }
+  },
+  "ZSGX.ZFINANCE::TRACV_ACCITEM": {
+    "target": {
+      "object": "ZVTTRACV_ACCITEM"
+    }
+  },
+  "ZSGX.ZFINANCE::TRLV_TRANS_POS": {
+    "target": {
+      "object": "ZTTRLV_TRANS_POS"
+    }
+  },
+  "ZSGX.ZFINANCE::TZPAT": {
+    "target": {
+      "object": "ZVTTZPAT"
+    }
+  },
+  "ZSGX.ZFINANCE::VBPA": {
+    "target": {
+      "object": "ZTVBPA"
+    }
+  },
+  "ZSGX.ZFINANCE::VTBFHA": {
+    "target": {
+      "object": "ZTVTBFHA"
+    }
+  },
+  "ZSGX.ZFINANCE::VTBFHAPO": {
+    "target": {
+      "object": "ZTVTBFHAPO"
+    }
+  },
+  "ZSGX.ZFINANCE::VTBFHAZU": {
+    "target": {
+      "object": "ZTVTBFHAZU"
+    }
+  },
+  "ZSGX.ZFINANCE::VTB_ASGN_LIMIT": {
+    "target": {
+      "object": "ZVTVTB_ASGN_LIMIT"
+    }
+  },
+  "ZSGX.ZFINANCE::V_T012K_BAM": {
+    "target": {
+      "object": "ZTV_T012K_BAM"
+    }
+  },
+  "ZSGX.ZFINANCE::WYT3": {
+    "target": {
+      "object": "ZVTWYT3"
+    }
+  },
+  "ZSGX.ZFINANCE::ADR6": {
+    "target": {
+      "object": "ZVTADR6"
+    }
+  },
+  "ZSGX.ZFINANCE::ADRC": {
+    "target": {
+      "object": "ZTADRC"
+    }
+  },
+  "ZSGX.ZFINANCE::LFA1": {
+    "target": {
+      "object": "ZVTLFA1"
+    }
+  },
+  "ZSGX.ZFINANCE::LFM1": {
+    "target": {
+      "object": "ZVTLFM1"
+    }
+  },
+  "ZSGX.ZFINANCE::LFB1": {
+    "target": {
+      "object": "ZVTLFB1"
+    }
+  },
+  "ZSGX.ZFINANCE::TPART": {
+    "target": {
+      "object": "ZVTTPART"
+    }
+  },
+  "ZSGX.ZFINANCE::BNKA": {
+    "target": {
+      "object": "ZVTBNKA"
+    }
+  },
+  "ZSGX.ZFINANCE::LFBK": {
+    "target": {
+      "object": "ZVTLFBK"
+    }
+  },
+  "ZSGX.ZFINANCE::KNA1": {
+    "target": {
+      "object": "ZVTKNA1"
+    }
+  },
+  "ZSGX.ZFINANCE::KNB1": {
+    "target": {
+      "object": "ZVTKNB1"
+    }
+  },
+  "ZSGX.ZFINANCE::T005T": {
+    "target": {
+      "object": "ZVTT005T"
+    }
+  },
+  "ZSGX.ZFINANCE::KNBK": {
+    "target": {
+      "object": "ZVTKNBK"
+    }
+  },
+  "ZSGX.ZFINANCE::KNVI": {
+    "target": {
+      "object": "ZVTKNVI"
+    }
+  },
+  "ZSGX.ZFINANCE::KNVK": {
+    "target": {
+      "object": "ZVTKNVK"
+    }
+  },
+  "ZSGX.ZFINANCE::T685T": {
+    "target": {
+      "object": "ZVTT685T"
+    }
+  },
+  "ZSGX.ZFINANCE::TSKMT": {
+    "target": {
+      "object": "ZVTTSKMT"
+    }
+  },
+  "ZSGX.ZFINANCE::KNVP": {
+    "target": {
+      "object": "ZVTKNVP"
+    }
+  },
+  "ZSGX.ZFINANCE::KNVV": {
+    "target": {
+      "object": "ZVTKNVV"
+    }
+  },
+  "ZSGX.ZFINANCE::TSPAT": {
+    "target": {
+      "object": "ZVTTSPAT"
+    }
+  },
+  "ZSGX.ZFINANCE::TVKOT": {
+    "target": {
+      "object": "ZVTTVKOT"
+    }
+  },
+  "ZSGX.ZFINANCE::A003": {
+    "target": {
+      "object": "ZTA003"
+    }
+  },
+  "ZSGX.ZFINANCE::LFBW": {
+    "target": {
+      "object": "ZVTLFBW"
+    }
+  },
+  "ZSGX.ZFINANCE::T005": {
+    "target": {
+      "object": "ZTT005"
+    }
+  },
+  "ZSGX.ZFINANCE::TWD01": {
+    "target": {
+      "object": "ZTTWD01"
+    }
+  },
+  "ZSGX.ZFINANCE::BKPF": {
+    "target": {
+      "object": "ZTBKPF"
+    }
+  },
+  "ZSGX.ZFINANCE::ACDOCA": {
+    "target": {
+      "object": "ZTACDOCA"
+    }
+  },
+  "ZSGX.ZFINANCE::M_TIME_DIMENSION": {
+    "target": {
+      "object": "M_TIME_DIMENSION",
+      "schema": "_SYS_BI"
+    }
+  },
+  "ZSGX.ZFINANCE::THOC": {
+    "target": {
+      "object": "ZTTHOC"
+    }
+  },
+  "ZSGX.ZFINANCE::EKPO": {
+    "target": {
+      "object": "ZTEKPO"
+    }
+  },
+  "ZSGX.ZFINANCE::KONP": {
+    "target": {
+      "object": "ZTKONP"
+    }
+  },
+  "ZSGX.ZFINANCE::BSIK": {
+    "target": {
+      "object": "ZTBSIK"
+    }
+  },
+  "ZSGX.ZFINANCE::BUT000": {
+    "target": {
+      "object": "ZTBUT000"
+    }
+  },
+  "ZSGX.ZFINANCE::BP1012": {
+    "target": {
+      "object": "ZTBP1012"
+    }
+  },
+  "ZSGX.ZFINANCE::BUT020": {
+    "target": {
+      "object": "ZTBUT020"
+    }
+  },
+  "ZSGX.ZFINANCE::BUT0BK": {
+    "target": {
+      "object": "ZVTBUT0BK"
+    }
+  },
+  "ZSGX.ZFINANCE::BUT100": {
+    "target": {
+      "object": "ZVTBUT100"
+    }
+  },
+  "ZSGX.ZFINANCE::DFKKBPTAXNUM": {
+    "target": {
+      "object": "ZVTDFKKBPTAXNUM"
+    }
+  },
+  "ZSGX.ZFINANCE::EKKN": {
+    "target": {
+      "object": "ZTEKKN"
+    }
+  },
+  "ZSGX.ZFINANCE::RSHIEDIR": {
+    "target": {
+      "object": "ZTRSHIEDIR"
+    }
+  },
+  "ZSGX.ZFINANCE::RSTHIERNODE": {
+    "target": {
+      "object": "ZTRSTHIERNODE"
+    }
+  },
+  "ZSGX.ZFINANCE::RTC_ENTITY_M": {
+    "target": {
+      "object": "ZTRTC_ENTITY_M"
+    }
+  },
+  "ZSGX.ZFINANCE::SKAT": {
+    "target": {
+      "object": "ZTSKAT"
+    }
+  },
+  "ZSGX.ZFINANCE::T007A": {
+    "target": {
+      "object": "ZTT007A"
+    }
+  },
+  "ZSGX.ZFINANCE::T007S": {
+    "target": {
+      "object": "ZTT007S"
+    }
+  },
+  "ZSGX.ZFINANCE::T012": {
+    "target": {
+      "object": "ZVTT012"
+    }
+  },
+  "ZSGX.ZFINANCE::T023T": {
+    "target": {
+      "object": "ZTT023T"
+    }
+  },
+  "ZSGX.ZFINANCE::T030K": {
+    "target": {
+      "object": "ZTT030K"
+    }
+  },
+  "ZSGX.ZFINANCE::TB002": {
+    "target": {
+      "object": "ZVTTB002"
+    }
+  },
+  "ZSGX.ZFINANCE::TB003T": {
+    "target": {
+      "object": "ZVTTB003T"
+    }
+  },
+  "ZSGX.ZFINANCE::TB004T": {
+    "target": {
+      "object": "ZVTTB004T"
+    }
+  },
+  "ZSGX.ZFINANCE::TB037T": {
+    "target": {
+      "object": "ZVTTB037T"
+    }
+  },
+  "ZSGX.ZFINANCE::TCURR_H4X": {
+    "target": {
+      "object": "ZTTCURR"
+    }
+  },
+  "ZSGX.ZFINANCE::TCURT_H4X": {
+    "target": {
+      "object": "ZVTTCURT"
+    }
+  },
+  "ZSGX.ZFINANCE::TFKTAXNUMTYPE_T": {
+    "target": {
+      "object": "ZVTTFKTAXNUMTYPE_T"
+    }
+  },
+  "ZSGX.ZFINANCE::TVTWT": {
+    "target": {
+      "object": "ZVTTVTWT"
+    }
+  },
+  "ZSGX.ZFINANCE::TRACT_DOCUMENT": {
+    "target": {
+      "object": "ZVTTRACT_DOCUMENT"
+    }
+  },
+  "ZSGX.ZFINANCE::TVKTT": {
+    "target": {
+      "object": "ZVTTVKTT"
+    }
+  },
+  "ZSGX.ZFINANCE::ADRP": {
+    "target": {
+      "object": "ZVTADRP"
+    }
+  },
+  "ZSGX.ZFINANCE::MAKT": {
+    "target": {
+      "object": "ZVTMAKT"
+    }
+  },
+  "ZSGX.ZFINANCE::MARA": {
+    "target": {
+      "object": "ZVTMARA"
+    }
+  },
+  "ZSGX.ZFINANCE::MARC": {
+    "target": {
+      "object": "ZVTMARC"
+    }
+  },
+  "ZSGX.ZFINANCE::MLAN": {
+    "target": {
+      "object": "ZVTMLAN"
+    }
+  },
+  "ZSGX.ZFINANCE::MVKE": {
+    "target": {
+      "object": "ZVTMVKE"
+    }
+  },
+  "ZSGX.ZFINANCE::TSTL": {
+    "target": {
+      "object": "ZVTTSTL"
+    }
+  },
+  "ZSGX.ZFINANCE::TVKMT": {
+    "target": {
+      "object": "ZVTTVKMT"
+    }
+  },
+  "ZSGX.ZFINANCE::USR21": {
+    "target": {
+      "object": "ZVTUSR21"
+    }
+  },
+  "ZSGX.ZFINANCE::CDHDR": {
+    "target": {
+      "object": "ZVTCDHDR"
+    }
+  },
+  "ZSGX.ZFINANCE::CDPOS": {
+    "target": {
+      "object": "ZVTCDPOS"
+    }
+  },
+  "ZSGX.ZFINANCE::DDFTX": {
+    "target": {
+      "object": "ZVTDDFTX"
+    }
+  },
+  "ZSGX.ZFINANCE::TCDOBT": {
+    "target": {
+      "object": "ZVTTCDOBT"
+    }
+  },
+  "ZSGX.ZFINANCE::TSTCT": {
+    "target": {
+      "object": "ZVTTSTCT"
+    }
+  },
+  "ZSGX.ZFINANCE::ADR2": {
+    "target": {
+      "object": "ZVTADR2"
+    }
+  },
+  "ZSGX.ZFINANCE::STXH": {
+    "target": {
+      "object": "ZVTSTXH"
+    }
+  },
+  "ZSGX.ZFINANCE::STXL": {
+    "target": {
+      "object": "ZVTSTXL"
+    }
+  },
+  "ZSGX.ZFINANCE::BSEG": {
+    "target": {
+      "object": "ZVTBSEG"
+    }
+  },
+  "ZSGX.ZFINANCE::BSET": {
+    "target": {
+      "object": "ZVTBSET"
+    }
+  },
+  "ZSGX.ZFINANCE::BSAK": {
+    "target": {
+      "object": "ZVTBSAK"
+    }
+  },
+  "ZSGX.ZFINANCE::BSAD": {
+    "target": {
+      "object": "ZVTBSAD"
+    }
+  },
+  "ZSGX.ZFINANCE::BSID": {
+    "target": {
+      "object": "ZVTBSID"
+    }
+  },
+  "ZSGX.ZFINANCE::BSAS": {
+    "target": {
+      "object": "ZVTBSAS"
+    }
+  },
+  "ZSGX.ZFINANCE::BSIS": {
+    "target": {
+      "object": "ZVTBSIS"
+    }
+  },
+  "ZSGX.ZFINANCE::T003T": {
+    "target": {
+      "object": "ZVTT003T"
+    }
+  },
+  "ZSGX.ZFINANCE::ANKT": {
+    "target": {
+      "object": "ZVTANKT"
+    }
+  },
+  "ZSGX.ZFINANCE::ANLA": {
+    "target": {
+      "object": "ZVTANLA"
+    }
+  },
+  "ZSGX.ZFINANCE::ANLB": {
+    "target": {
+      "object": "ZVTANLB"
+    }
+  },
+  "ZSGX.ZFINANCE::ANLC": {
+    "target": {
+      "object": "ZVTANLC"
+    }
+  },
+  "ZSGX.ZFINANCE::ANLP": {
+    "target": {
+      "object": "ZVTANLP"
+    }
+  },
+  "ZSGX.ZFINANCE::T093B": {
+    "target": {
+      "object": "ZVTT093B"
+    }
+  },
+  "ZSGX.ZFINANCE::T093C": {
+    "target": {
+      "object": "ZVTT093C"
+    }
+  },
+  "ZSGX.ZFINANCE::T093T": {
+    "target": {
+      "object": "ZVTT093T"
+    }
+  },
+  "ZSGX.ZFINANCE::T095T": {
+    "target": {
+      "object": "ZVTT095T"
+    }
+  },
+  "ZSGX.ZFINANCE::ANEA": {
+    "target": {
+      "object": "ZVTANEA"
+    }
+  },
+  "ZSGX.ZFINANCE::ANEK": {
+    "target": {
+      "object": "ZVTANEK"
+    }
+  },
+  "ZSGX.ZFINANCE::AUFK": {
+    "target": {
+      "object": "ZVTAUFK"
+    }
+  },
+  "ZSGX.ZFINANCE::TABW": {
+    "target": {
+      "object": "ZVTTABW"
+    }
+  },
+  "ZSGX.ZFINANCE::TABWG": {
+    "target": {
+      "object": "ZVTTABWG"
+    }
+  },
+  "ZSGX.ZFINANCE::TABWT": {
+    "target": {
+      "object": "ZVTTABWT"
+    }
+  },
+  "ZSGX.ZFINANCE::ANLZ": {
+    "target": {
+      "object": "ZVTANLZ"
+    }
+  },
+  "ZSGX.ZFINANCE::T095": {
+    "target": {
+      "object": "ZVTT095"
+    }
+  },
+  "ZSGX.ZFINANCE::GLT0": {
+    "target": {
+      "object": "ZVTGLT0"
+    }
+  },
+  "ZSGX.ZFINANCE::TCURR": {
+    "target": {
+      "object": "ZVTTCURR"
+    }
+  },
+  "ZSGX.ZFINANCE::EKET": {
+    "target": {
+      "object": "ZVTEKET"
+    }
+  },
+  "ZSGX.ZFINANCE::EKKO": {
+    "target": {
+      "object": "ZVTEKKO"
+    }
+  },
+  "ZSGX.ZFINANCE::ESUH": {
+    "target": {
+      "object": "ZVTESUH"
+    }
+  },
+  "ZSGX.ZFINANCE::T001W": {
+    "target": {
+      "object": "ZVTT001W"
+    }
+  },
+  "ZSGX.ZFINANCE::T161T": {
+    "target": {
+      "object": "ZVTT161T"
+    }
+  },
+  "ZSGX.ZFINANCE::KONV": {
+    "target": {
+      "object": "ZVTKONV"
+    }
+  },
+  "ZSGX.ZFINANCE::EKBE": {
+    "target": {
+      "object": "ZVTEKBE"
+    }
+  },
+  "ZSGX.ZFINANCE::T163C": {
+    "target": {
+      "object": "ZVTT163C"
+    }
+  },
+  "ZSGX.ZFINANCE::EBAN": {
+    "target": {
+      "object": "ZVTEBAN"
+    }
+  },
+  "ZSGX.ZFINANCE::EBKN": {
+    "target": {
+      "object": "ZVTEBKN"
+    }
+  },
+  "ZSGX.ZFINANCE::RBKP": {
+    "target": {
+      "object": "ZVTRBKP"
+    }
+  },
+  "ZSGX.ZFINANCE::RSEG": {
+    "target": {
+      "object": "ZVTRSEG"
+    }
+  },
+  "ZSGX.ZFINANCE::RBCO": {
+    "target": {
+      "object": "ZVTRBCO"
+    }
+  },
+  "ZSGX.ZFINANCE::MKPF": {
+    "target": {
+      "object": "ZVTMKPF"
+    }
+  },
+  "ZSGX.ZFINANCE::MSEG": {
+    "target": {
+      "object": "ZVTMSEG"
+    }
+  },
+  "ZSGX.ZFINANCE::T156T": {
+    "target": {
+      "object": "ZVTT156T"
+    }
+  },
+  "ZSGX.ZFINANCE::T157E": {
+    "target": {
+      "object": "ZVTT157E"
+    }
+  },
+  "ZSGX.ZFINANCE::EKPA": {
+    "target": {
+      "object": "ZVTEKPA"
+    }
+  },
+  "ZSGX.ZFINANCE::EKAB": {
+    "target": {
+      "object": "ZVTEKAB"
+    }
+  },
+  "ZSGX.ZFINANCE::CEPCT": {
+    "target": {
+      "object": "ZVTCEPCT"
+    }
+  },
+  "ZSGX.ZFINANCE::TVAUT": {
+    "target": {
+      "object": "ZVTTVAUT"
+    }
+  },
+  "ZSGX.ZFINANCE::VBAK": {
+    "target": {
+      "object": "ZVTVBAK"
+    }
+  },
+  "ZSGX.ZFINANCE::VBAP": {
+    "target": {
+      "object": "ZVTVBAP"
+    }
+  },
+  "ZSGX.ZFINANCE::VBKD": {
+    "target": {
+      "object": "ZVTVBKD"
+    }
+  },
+  "ZSGX.ZFINANCE::VBUP": {
+    "target": {
+      "object": "ZVTVBUP"
+    }
+  },
+  "ZSGX.ZFINANCE::VEDA": {
+    "target": {
+      "object": "ZVTVEDA"
+    }
+  },
+  "ZSGX.ZFINANCE::TVFKT": {
+    "target": {
+      "object": "ZVTTVFKT"
+    }
+  },
+  "ZSGX.ZFINANCE::VBRK": {
+    "target": {
+      "object": "ZVTVBRK"
+    }
+  },
+  "ZSGX.ZFINANCE::VBRP": {
+    "target": {
+      "object": "ZVTVBRP"
+    }
+  },
+  "ZSGX.ZFINANCE::VBFA": {
+    "target": {
+      "object": "ZVTVBFA"
+    }
+  },
+  "ZSGX.ZFINANCE::FPLA": {
+    "target": {
+      "object": "ZVTFPLA"
+    }
+  },
+  "ZSGX.ZFINANCE::FPLT": {
+    "target": {
+      "object": "ZVTFPLT"
+    }
+  },
+  "ZSGX.ZFINANCE::TFPLB": {
+    "target": {
+      "object": "ZVTTFPLB"
+    }
+  },
+  "ZSGX.ZFINANCE::TVRGT": {
+    "target": {
+      "object": "ZVTTVRGT"
+    }
+  },
+  "ZSGX.ZFINANCE::ZTB_GLOBAL_DATA": {
+    "target": {
+      "object": "ZVTZTB_GLOBAL_DATA"
+    }
+  },
+  "ZSGX.ZFINANCE::_BIC_HZRTC_ACNT": {
+    "target": {
+      "object": "ZT_BIC_HZRTC_ACNT"
+    }
+  },
+  "ZSGX.ZFINANCE::ZTBTRMD00001": {
+    "target": {
+      "object": "ZTZTBTRMD00001"
+    }
+  },
+  "ZSGX.ZFINANCE::ZTBTRTX00001": {
+    "target": {
+      "object": "ZVTZTBTRTX00001"
+    }
+  },
+  "ZSGX.ZFINANCE::ZTBTRTX00002": {
+    "target": {
+      "object": "ZVTZTBTRTX00002"
+    }
+  },
+  "ZSGX.ZFINANCE::ZTBTRTX00004": {
+    "target": {
+      "object": "ZTZTBTRTX00004"
+    }
+  },
+  "ZSGX.ZFINANCE::ZTBTRTX00005": {
+    "target": {
+      "object": "ZTZTBTRTX00005"
+    }
+  },
+  "ZSGX.ZFINANCE::ZTBTRTX00006": {
+    "target": {
+      "object": "ZTZTBTRTX00006"
+    }
+  },
+  "ZSGX.ZFINANCE::ZTBTRTX00007": {
+    "target": {
+      "object": "ZTZTBTRTX00007"
+    }
+  },
+  "ZSGX.ZFINANCE::ZTBTRTX00008": {
+    "target": {
+      "object": "ZTZTBTRTX00008"
+    }
+  },
+  "ZSGX.ZFINANCE::ZTBTRTX00003": {
+    "target": {
+      "object": "ZVTZTBTRTX00003"
+    }
+  },
+  "ZSGX.ZFINANCE::ZTBTRTX00010": {
+    "target": {
+      "object": "ZVTZTBTRTX00010"
+    }
+  },
+  "ZSGX.ZFINANCE::ZBVTRMD00001": {
+    "target": {
+      "object": "ZTZTBTRMD00001"
+    }
+  },
+  "ZSGX.ZFINANCE::ZTBTXTX00001": {
+    "target": {
+      "object": "ZVTZTBTXTX00001"
+    }
+  },
+  "ZSGX.ZFINANCE::ZBVTRTX00001": {
+    "target": {
+      "object": "ZVTZTBTRTX00001"
+    }
+  },
+  "ZSGX.ZFINANCE::ZBVTRTX00002": {
+    "target": {
+      "object": "ZVTZTBTRTX00002"
+    }
+  },
+  "ZSGX.ZFINANCE::ZCVCAMD00001": {
+    "target": {
+      "object": "ZTZTB_GLOBAL_DATA"
+    }
+  }
+}
