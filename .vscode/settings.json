@@ -7,5 +7,8 @@
     "SAP HANA Project Explorer.bind.confirm automatic undeployment": false,
     "SAP HANA SQLScript LSP.URL": "https://cf-ap21.cf.hana-tooling.ingress.orchestration.prod-ap21.hanacloud.ondemand.com/hrtt-service",
     "SAP HANA SQLScript LSP.XsAdvancedHrttServiceUrl": ""
+<<<<<<< HEAD
+>>>>>>> ee63677 (Bank Counterparty Enhancement v1.0)
+=======
 >>>>>>> ee63677 (Bank Counterparty Enhancement v1.0)
 }
