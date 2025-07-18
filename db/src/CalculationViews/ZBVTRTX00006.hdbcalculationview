@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="3.0" id="ZBVTRTX00006" applyPrivilegeType="NONE" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" dataCategory="CUBE" enforceSqlExecution="false" executionSemantic="UNDEFINED" outputViewType="Aggregation" runWithInvokerPrivileges="false" xscCompatibilityMode="true">
+<origin/>
+  <descriptions defaultDescription="[TRANSACTIONAL] Depository  "/>
+  <metadata changedAt="2024-03-28 13:25:15.621"/>
+  <localVariables/>
+  <variableMappings/>
+  <informationModelLayout relativeWidthScenario="29"/>
+  <dataSources>
+    <DataSource id="ZSGX.ZFINANCE::ZTBTRTX00006">
+      <resourceUri>ZSGX.ZFINANCE::ZTBTRTX00006</resourceUri>
+    </DataSource>
+  </dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_SEMANTICS">
+    <descriptions/>
+    <viewAttributes>
+        <viewAttribute id="SURR_ID"/>
+        <viewAttribute id="BANK"/>
+        <viewAttribute id="CURRENT_FLAG"/>
+        <viewAttribute id="VALID_FROM"/>
+        <viewAttribute id="VALID_TO"/>
+        <viewAttribute id="UPDATE_TIMESTAMP"/>
+        <viewAttribute id="UPDATE_DATE"/>
+        <viewAttribute id="UPDATE_TIME"/>
+        <viewAttribute id="USERNAME"/>
+        <viewAttribute id="BANK_COUNTERPARTY"/>
+        <viewAttribute id="SHAREHOLDER_FUND"/>
+        <viewAttribute id="MOODY_BCA"/>
+        <viewAttribute id="MOODY_FSR"/>
+        <viewAttribute id="MOODY_LT_DEBT_RATING"/>
+        <viewAttribute id="DEPOSITORY_SUBLIMIT_TERM"/>
+        <viewAttribute id="DEPOSITORY_SUBLIMIT_SETTLEMENT"/>
+        <viewAttribute id="DEPOSITORY_TERM"/>
+        <viewAttribute id="DEPOSITORY_SETTLEMENT"/>
+        <viewAttribute id="DATE"/>
+      
+      <viewAttribute id="DEPOSITORY_SUB_LIMIT_LC"/>
+      <viewAttribute id="DEPOSITORY_CURRENT_EXPOSURES_L"/>
+      <viewAttribute id="DEPOSITORY_TOTAL_LC_EXPOSURE"/>
+      <viewAttribute id="DEPOSITORY_LC_EXPOSURE_EXCEEDS"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+      <input node="ZSGX.ZFINANCE::ZTBTRTX00006">
+        <mapping xsi:type="Calculation:AttributeMapping" target="DATE" source="ZDATE"/>
+      </input>
+    </calculationView>
+</calculationViews>
+  <logicalModel id="Projection_SEMANTICS">
+    <descriptions/>
+    <attributes>
+      <attribute id="ZTBTRTX00006_BANK" order="2" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Code"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BANK"/>
+      </attribute>
+      <attribute id="ZTBTRTX00006_CURRENT_FLAG" order="3" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Current Flag"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="CURRENT_FLAG"/>
+      </attribute>
+      <attribute id="ZTBTRTX00006_VALID_FROM" order="4" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Valid From"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="VALID_FROM"/>
+      </attribute>
+      <attribute id="ZTBTRTX00006_VALID_TO" order="5" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Valid To"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="VALID_TO"/>
+      </attribute>
+      <attribute id="ZTBTRTX00006_UPDATE_TIMESTAMP" order="6" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Update Timestamp"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="UPDATE_TIMESTAMP"/>
+      </attribute>
+      <attribute id="ZTBTRTX00006_UPDATE_DATE" order="7" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Update Date"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="UPDATE_DATE"/>
+      </attribute>
+      <attribute id="ZTBTRTX00006_UPDATE_TIME" order="8" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Update Time"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="UPDATE_TIME"/>
+      </attribute>
+      <attribute id="ZTBTRTX00006_USERNAME" order="9" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Username"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="USERNAME"/>
+      </attribute>
+      <attribute id="ZTBTRTX00006_BANK_COUNTERPARTY" order="11" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Name"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BANK_COUNTERPARTY"/>
+      </attribute>
+      <attribute id="ZTBTRTX00006_MOODY_BCA" order="12" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Moody&apos;s Baseline Credit Assessment (BCA)"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="MOODY_BCA"/>
+      </attribute>
+      <attribute id="ZTBTRTX00006_MOODY_FSR" order="13" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Moody&apos;s Financial Strength Ratings"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="MOODY_FSR"/>
+      </attribute>
+      <attribute id="ZTBTRTX00006_MOODY_LT_DEBT_RATING" order="14" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Moody&apos;s Debt Rating"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="MOODY_LT_DEBT_RATING"/>
+      </attribute>
+      <attribute id="ZTBTRTX00006_DATE" order="19" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Date"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="DATE"/>
+      </attribute>
+    
+      <attribute id="ZTBTRTX00006_DEPOSITORY_LC_EXPOSURE_EXCEEDS" order="23" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Depository – LC Exposure Exceeds Limit?"/>
+    
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="DEPOSITORY_LC_EXPOSURE_EXCEEDS"/>
+    
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <privateDataFoundation>
+      <tableProxies/>
+      <joins/>
+      <layout>
+        <shapes/>
+      </layout>
+    </privateDataFoundation>
+    <baseMeasures>
+      <measure id="ZTBTRTX00006_SURR_ID" order="1" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Surrogate ID"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="SURR_ID"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00006_SHAREHOLDER_FUND" order="10" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Shareholder Fund"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="SHAREHOLDER_FUND"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00006_DEPOSITORY_SUBLIMIT_TERM" order="15" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Depository - Sub Limit Term"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="DEPOSITORY_SUBLIMIT_TERM"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00006_DEPOSITORY_SUBLIMIT_SETTLEMENT" order="16" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Depository - Sub Limit Settlement"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="DEPOSITORY_SUBLIMIT_SETTLEMENT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00006_DEPOSITORY_TERM" order="17" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Depository - Term"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="DEPOSITORY_TERM"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00006_DEPOSITORY_SETTLEMENT" order="18" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Depository - Settlement"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="DEPOSITORY_SETTLEMENT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+    
+      <measure id="ZTBTRTX00006_DEPOSITORY_SUB_LIMIT_LC" order="20" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Depository – Sub Limit LC"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="DEPOSITORY_SUB_LIMIT_LC"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00006_DEPOSITORY_CURRENT_EXPOSURES_L" order="21" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Depository – Exposures LC"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="DEPOSITORY_CURRENT_EXPOSURES_L"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00006_DEPOSITORY_TOTAL_LC_EXPOSURE" order="22" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Depository – Total LC Exposure"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="DEPOSITORY_TOTAL_LC_EXPOSURE"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+    </baseMeasures>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+<layout>
+  <shapes>
+      <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+        <upperLeftCorner x="22" y="87"/>
+        <rectangleSize height="0" width="0"/>
+      </shape>
+      <shape expanded="true" modelObjectName="Projection_SEMANTICS" modelObjectNameSpace="CalculationView">
+        <upperLeftCorner x="22" y="200"/>
+        <rectangleSize height="-1" width="-1"/>
+      </shape>
+    </shapes>
+</layout>
+</Calculation:scenario>

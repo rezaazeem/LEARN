@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="3.0" id="ZBVTRTX00007" applyPrivilegeType="NONE" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" dataCategory="CUBE" enforceSqlExecution="false" executionSemantic="UNDEFINED" outputViewType="Aggregation" runWithInvokerPrivileges="false" xscCompatibilityMode="true">
+<origin/>
+  <descriptions defaultDescription="[TRANSACTIONAL] EMC  "/>
+  <metadata changedAt="2024-03-28 13:25:15.933"/>
+  <localVariables/>
+  <variableMappings/>
+  <informationModelLayout relativeWidthScenario="29"/>
+  <dataSources>
+    <DataSource id="ZSGX.ZFINANCE::ZTBTRTX00007">
+      <resourceUri>ZSGX.ZFINANCE::ZTBTRTX00007</resourceUri>
+    </DataSource>
+  </dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_SEMANTICS">
+    <descriptions/>
+    <viewAttributes>
+        <viewAttribute id="SURR_ID"/>
+        <viewAttribute id="CURRENT_FLAG"/>
+        <viewAttribute id="VALID_FROM"/>
+        <viewAttribute id="VALID_TO"/>
+        <viewAttribute id="UPDATE_TIMESTAMP"/>
+        <viewAttribute id="UPDATE_DATE"/>
+        <viewAttribute id="UPDATE_TIME"/>
+        <viewAttribute id="USERNAME"/>
+        <viewAttribute id="BANK_COUNTERPARTY"/>
+        <viewAttribute id="SETTLEMENT_EXPOSURE_EXCEEDS_LIMIT"/>
+        <viewAttribute id="EXCEEDS_TERM_LIMIT"/>
+        <viewAttribute id="TOTAL_TERM_SETTLEMENT_EXPOSURE"/>
+        <viewAttribute id="TOTAL_SETTLEMENT_EXPOSURE"/>
+        <viewAttribute id="TOTAL_TERM_EXPOSURE"/>
+        <viewAttribute id="CURRENT_EXPOSURES_SETTLEMENT"/>
+        <viewAttribute id="CURRENT_EXPOSURES_TERM_BG"/>
+        <viewAttribute id="CURRENT_EXPOSURES_TERM_CASH"/>
+        <viewAttribute id="TOTAL_TERM_SETTLEMENT"/>
+        <viewAttribute id="SUB_LIMIT_SETTLEMENT"/>
+        <viewAttribute id="SUB_LIMIT_TERM"/>
+        <viewAttribute id="BANK"/>
+        <viewAttribute id="DATE"/>
+      
+      <viewAttribute id="EMC_SUB_LIMIT_LC"/>
+      <viewAttribute id="EMC_CURRENT_EXPOSURES_LC"/>
+      <viewAttribute id="EMC_TOTAL_LC_EXPOSURE"/>
+      <viewAttribute id="EMC_LC_EXPOSURE_EXCEEDS_LIMIT"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+      <input node="ZSGX.ZFINANCE::ZTBTRTX00007">
+        <mapping xsi:type="Calculation:AttributeMapping" target="SETTLEMENT_EXPOSURE_EXCEEDS_LIMIT" source="SETTLEMENT_EXPOSURE_EXCEEDS_LI"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="DATE" source="ZDATE"/>
+      </input>
+    </calculationView>
+</calculationViews>
+  <logicalModel id="Projection_SEMANTICS">
+    <descriptions/>
+    <attributes>
+      <attribute id="ZTBTRTX00007_CURRENT_FLAG" order="2" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Current Flag"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="CURRENT_FLAG"/>
+      </attribute>
+      <attribute id="ZTBTRTX00007_VALID_FROM" order="3" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Valid From"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="VALID_FROM"/>
+      </attribute>
+      <attribute id="ZTBTRTX00007_VALID_TO" order="4" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Valid To"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="VALID_TO"/>
+      </attribute>
+      <attribute id="ZTBTRTX00007_UPDATE_TIMESTAMP" order="5" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Update Timestamp"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="UPDATE_TIMESTAMP"/>
+      </attribute>
+      <attribute id="ZTBTRTX00007_UPDATE_DATE" order="6" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Update Date"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="UPDATE_DATE"/>
+      </attribute>
+      <attribute id="ZTBTRTX00007_UPDATE_TIME" order="7" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Update Time"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="UPDATE_TIME"/>
+      </attribute>
+      <attribute id="ZTBTRTX00007_USERNAME" order="8" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Username"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="USERNAME"/>
+      </attribute>
+      <attribute id="ZTBTRTX00007_BANK_COUNTERPARTY" order="9" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Name"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BANK_COUNTERPARTY"/>
+      </attribute>
+      <attribute id="ZTBTRTX00007_SETTLEMENT_EXPOSURE_EXCEEDS_LIMIT" order="10" semanticType="empty" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Settlement Exposure Exceeds Limit"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="SETTLEMENT_EXPOSURE_EXCEEDS_LIMIT"/>
+      </attribute>
+      <attribute id="ZTBTRTX00007_EXCEEDS_TERM_LIMIT" order="11" semanticType="empty" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Term Exposure Exceeds Term Limit"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="EXCEEDS_TERM_LIMIT"/>
+      </attribute>
+      <attribute id="ZTBTRTX00007_BANK" order="21" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Code"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BANK"/>
+      </attribute>
+      <attribute id="ZTBTRTX00007_DATE" order="22" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Date"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="DATE"/>
+      </attribute>
+    
+      <attribute id="ZTBTRTX00007_EMC_LC_EXPOSURE_EXCEEDS_LIMIT" order="26" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="EMC – LC Exposure Exceeds Limit?"/>
+    
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="EMC_LC_EXPOSURE_EXCEEDS_LIMIT"/>
+    
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <privateDataFoundation>
+      <tableProxies/>
+      <joins/>
+      <layout>
+        <shapes/>
+      </layout>
+    </privateDataFoundation>
+    <baseMeasures>
+      <measure id="ZTBTRTX00007_SURR_ID" order="1" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Surrogate ID"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="SURR_ID"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00007_TOTAL_TERM_SETTLEMENT_EXPOSURE" order="12" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total Term + Settlement Exposure"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="TOTAL_TERM_SETTLEMENT_EXPOSURE"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00007_TOTAL_SETTLEMENT_EXPOSURE" order="13" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total Settlement Current Exposure"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="TOTAL_SETTLEMENT_EXPOSURE"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00007_TOTAL_TERM_EXPOSURE" order="14" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total Term Current Exposure"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="TOTAL_TERM_EXPOSURE"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00007_CURRENT_EXPOSURES_SETTLEMENT" order="15" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Current Exposure Settlement"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="CURRENT_EXPOSURES_SETTLEMENT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00007_CURRENT_EXPOSURES_TERM_BG" order="16" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Current Exposure Term BG"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="CURRENT_EXPOSURES_TERM_BG"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00007_CURRENT_EXPOSURES_TERM_CASH" order="17" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Current Exposure Term Cash"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="CURRENT_EXPOSURES_TERM_CASH"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00007_TOTAL_TERM_SETTLEMENT" order="18" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total Term + Settlement"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="TOTAL_TERM_SETTLEMENT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00007_SUB_LIMIT_SETTLEMENT" order="19" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Sub Limt Settlement"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="SUB_LIMIT_SETTLEMENT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00007_SUB_LIMIT_TERM" order="20" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Sub Limit Term"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="SUB_LIMIT_TERM"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+    
+      <measure id="ZTBTRTX00007_EMC_SUB_LIMIT_LC" order="23" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="EMC – Sub Limit LC"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="EMC_SUB_LIMIT_LC"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00007_EMC_CURRENT_EXPOSURES_LC" order="24" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="EMC – Exposures LC"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="EMC_CURRENT_EXPOSURES_LC"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00007_EMC_TOTAL_LC_EXPOSURE" order="25" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="EMC – Total LC Exposure"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="EMC_TOTAL_LC_EXPOSURE"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+    </baseMeasures>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+<layout>
+  <shapes>
+      <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+        <upperLeftCorner x="22" y="87"/>
+        <rectangleSize height="0" width="0"/>
+      </shape>
+      <shape expanded="true" modelObjectName="Projection_SEMANTICS" modelObjectNameSpace="CalculationView">
+        <upperLeftCorner x="22" y="200"/>
+        <rectangleSize height="-1" width="-1"/>
+      </shape>
+    </shapes>
+</layout>
+</Calculation:scenario>

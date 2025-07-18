@@ -1,0 +1,982 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="3.0" id="BUT000" applyPrivilegeType="NONE" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" dataCategory="CUBE" enforceSqlExecution="false" executionSemantic="UNDEFINED" outputViewType="Aggregation" runWithInvokerPrivileges="false" xscCompatibilityMode="true">
+<origin/>
+  <descriptions defaultDescription="[MASTER] BP: General data I"/>
+  <metadata changedAt="2024-03-28 13:24:57.698"/>
+  <localVariables/>
+  <variableMappings/>
+  <informationModelLayout relativeWidthScenario="30"/>
+  <dataSources>
+    <DataSource id="ZSGX.ZFINANCE::BUT000">
+      <resourceUri>ZSGX.ZFINANCE::BUT000</resourceUri>
+    </DataSource>
+  </dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_SEMANTICS">
+    <descriptions/>
+    <viewAttributes>
+        <viewAttribute id="BUT000_PARTNER"/>
+        <viewAttribute id="BUT000_TYPE"/>
+        <viewAttribute id="BUT000_BPKIND"/>
+        <viewAttribute id="BUT000_BU_GROUP"/>
+        <viewAttribute id="BUT000_BPEXT"/>
+        <viewAttribute id="BUT000_BU_SORT1"/>
+        <viewAttribute id="BUT000_BU_SORT2"/>
+        <viewAttribute id="BUT000_SOURCE"/>
+        <viewAttribute id="BUT000_TITLE"/>
+        <viewAttribute id="BUT000_XDELE"/>
+        <viewAttribute id="BUT000_XBLCK"/>
+        <viewAttribute id="BUT000_AUGRP"/>
+        <viewAttribute id="BUT000_TITLE_LET"/>
+        <viewAttribute id="BUT000_BU_LOGSYS"/>
+        <viewAttribute id="BUT000_CONTACT"/>
+        <viewAttribute id="BUT000_NOT_RELEASED"/>
+        <viewAttribute id="BUT000_NOT_LG_COMPETENT"/>
+        <viewAttribute id="BUT000_PRINT_MODE"/>
+        <viewAttribute id="BUT000_BP_EEW_DUMMY"/>
+        <viewAttribute id="BUT000_NAME_ORG1"/>
+        <viewAttribute id="BUT000_NAME_ORG2"/>
+        <viewAttribute id="BUT000_NAME_ORG3"/>
+        <viewAttribute id="BUT000_NAME_ORG4"/>
+        <viewAttribute id="BUT000_LEGAL_ENTY"/>
+        <viewAttribute id="BUT000_IND_SECTOR"/>
+        <viewAttribute id="BUT000_LEGAL_ORG"/>
+        <viewAttribute id="BUT000_FOUND_DAT"/>
+        <viewAttribute id="BUT000_LIQUID_DAT"/>
+        <viewAttribute id="BUT000_LOCATION_1"/>
+        <viewAttribute id="BUT000_LOCATION_2"/>
+        <viewAttribute id="BUT000_LOCATION_3"/>
+        <viewAttribute id="BUT000_NAME_LAST"/>
+        <viewAttribute id="BUT000_NAME_FIRST"/>
+        <viewAttribute id="BUT000_NAME_LST2"/>
+        <viewAttribute id="BUT000_NAME_LAST2"/>
+        <viewAttribute id="BUT000_NAMEMIDDLE"/>
+        <viewAttribute id="BUT000_TITLE_ACA1"/>
+        <viewAttribute id="BUT000_TITLE_ACA2"/>
+        <viewAttribute id="BUT000_TITLE_ROYL"/>
+        <viewAttribute id="BUT000_PREFIX1"/>
+        <viewAttribute id="BUT000_PREFIX2"/>
+        <viewAttribute id="BUT000_NAME1_TEXT"/>
+        <viewAttribute id="BUT000_NICKNAME"/>
+        <viewAttribute id="BUT000_INITIALS"/>
+        <viewAttribute id="BUT000_NAMEFORMAT"/>
+        <viewAttribute id="BUT000_NAMCOUNTRY"/>
+        <viewAttribute id="BUT000_LANGU_CORR"/>
+        <viewAttribute id="BUT000_XSEXM"/>
+        <viewAttribute id="BUT000_XSEXF"/>
+        <viewAttribute id="BUT000_BIRTHPL"/>
+        <viewAttribute id="BUT000_MARST"/>
+        <viewAttribute id="BUT000_EMPLO"/>
+        <viewAttribute id="BUT000_JOBGR"/>
+        <viewAttribute id="BUT000_NATIO"/>
+        <viewAttribute id="BUT000_CNTAX"/>
+        <viewAttribute id="BUT000_CNDSC"/>
+        <viewAttribute id="BUT000_PERSNUMBER"/>
+        <viewAttribute id="BUT000_XSEXU"/>
+        <viewAttribute id="BUT000_XUBNAME"/>
+        <viewAttribute id="BUT000_BU_LANGU"/>
+        <viewAttribute id="BUT000_BIRTHDT"/>
+        <viewAttribute id="BUT000_DEATHDT"/>
+        <viewAttribute id="BUT000_PERNO"/>
+        <viewAttribute id="BUT000_CHILDREN"/>
+        <viewAttribute id="BUT000_MEM_HOUSE"/>
+        <viewAttribute id="BUT000_PARTGRPTYP"/>
+        <viewAttribute id="BUT000_NAME_GRP1"/>
+        <viewAttribute id="BUT000_NAME_GRP2"/>
+        <viewAttribute id="BUT000_MC_NAME1"/>
+        <viewAttribute id="BUT000_MC_NAME2"/>
+        <viewAttribute id="BUT000_CRUSR"/>
+        <viewAttribute id="BUT000_CRDAT"/>
+        <viewAttribute id="BUT000_CRTIM"/>
+        <viewAttribute id="BUT000_CHUSR"/>
+        <viewAttribute id="BUT000_CHDAT"/>
+        <viewAttribute id="BUT000_CHTIM"/>
+        <viewAttribute id="BUT000_PARTNER_GUID"/>
+        <viewAttribute id="BUT000_ADDRCOMM"/>
+        <viewAttribute id="BUT000_TD_SWITCH"/>
+        <viewAttribute id="BUT000_IS_ORG_CENTRE"/>
+        <viewAttribute id="BUT000_DB_KEY"/>
+        <viewAttribute id="BUT000_VALID_FROM"/>
+        <viewAttribute id="BUT000_VALID_TO"/>
+        <viewAttribute id="BUT000_XPCPT"/>
+        <viewAttribute id="BUT000_NATPERS"/>
+        <viewAttribute id="BUT000_PAR_REL"/>
+        <viewAttribute id="BUT000_BP_SORT"/>
+        <viewAttribute id="BUT000_KBANKS"/>
+        <viewAttribute id="BUT000_KBANKL"/>
+        <viewAttribute id="BUT000_ZSHFUND"/>
+        <viewAttribute id="BUT000_ZTE_TO_STTE_RATIO"/>
+        <viewAttribute id="BUT000_ZABSTRM_SETTLEMENT_LIMIT"/>
+        <viewAttribute id="BUT000_ZSHFUND_PERCENT"/>
+        <viewAttribute id="BUT000_ZCHFIABSTMLIMIT"/>
+        <viewAttribute id="BUT000_ZDPABSTMLIMIT"/>
+        <viewAttribute id="BUT000_ZSETEXPALERT"/>
+        <viewAttribute id="BUT000_ZCHTERMSDSUB"/>
+        <viewAttribute id="BUT000_ZCHTERMCDPSUB"/>
+        <viewAttribute id="BUT000_ZCHSETTLESUB"/>
+        <viewAttribute id="BUT000_ZDPTERMSUB"/>
+        <viewAttribute id="BUT000_ZDPSETSUB"/>
+        <viewAttribute id="BUT000_ZFITERMSUB"/>
+        <viewAttribute id="BUT000_ZEMCTERMSUB"/>
+        <viewAttribute id="BUT000_ZEMCSETSUB"/>
+        <viewAttribute id="BUT000_ZBALTERMSUB"/>
+        <viewAttribute id="BUT000_ZBALSETSUB"/>
+        <viewAttribute id="BUT000_ZSETTLEMENT"/>
+        <viewAttribute id="BUT000_ZNONSETTLEMENT"/>
+        <viewAttribute id="BUT000_ZCUSTODIAN"/>
+        <viewAttribute id="BUT000_ZRRBK"/>
+        <viewAttribute id="BUT000_ZHBKID1"/>
+        <viewAttribute id="BUT000_ZHBKID2"/>
+        <viewAttribute id="BUT000_ZHBKID3"/>
+        <viewAttribute id="BUT000_ZHBKID4"/>
+        <viewAttribute id="BUT000_ZHBKID5"/>
+        <viewAttribute id="BUT000_ZHBKID6"/>
+        <viewAttribute id="BUT000_ZHBKID7"/>
+        <viewAttribute id="BUT000_ZHBKID8"/>
+        <viewAttribute id="BUT000_ZHBKID9"/>
+        <viewAttribute id="BUT000_ZHBKID10"/>
+        <viewAttribute id="BUT000_ZBKID1"/>
+        <viewAttribute id="BUT000_ZBKID2"/>
+        <viewAttribute id="BUT000_ZBKID3"/>
+        <viewAttribute id="BUT000_ZBKID4"/>
+        <viewAttribute id="BUT000_ZBKID5"/>
+        <viewAttribute id="BUT000_ZBKID6"/>
+        <viewAttribute id="BUT000_ZBKID7"/>
+        <viewAttribute id="BUT000_ZBKID8"/>
+        <viewAttribute id="BUT000_ZBKID9"/>
+        <viewAttribute id="BUT000_ZBKID10"/>
+        <viewAttribute id="BUT000_CLIENT"/>
+        <viewAttribute id="ZRRTERM"/>
+        <viewAttribute id="ZRRSETTLEMENT"/>
+        <viewAttribute id="ZBP_RISK_TYPE"/>
+        <viewAttribute id="ZBP_R_FREQUENCY"/>
+        <viewAttribute id="ZBP_LAST_REVIEW"/>
+        <viewAttribute id="ZBP_NEXT_REVIEW"/>
+        <viewAttribute id="ZBP_AUDIT_DATE"/>
+        <viewAttribute id="ZBP_COUNTRY"/>
+      
+      <viewAttribute id="ZCNTRCONLIM"/>
+      <viewAttribute id="ZREGION"/>
+      <viewAttribute id="ZLCLIMIT"/>
+      <viewAttribute id="ZCLEARLC_SGXDC"/>
+      <viewAttribute id="ZCLEARLC_CDP"/>
+      <viewAttribute id="ZFINLC"/>
+      <viewAttribute id="ZDEPOLC"/>
+      <viewAttribute id="ZBALTICLC"/>
+      <viewAttribute id="ZEMCLC"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+      <input node="ZSGX.ZFINANCE::BUT000">
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="PARTNER"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="TYPE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPKIND" source="BPKIND"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_GROUP" source="BU_GROUP"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPEXT" source="BPEXT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BU_SORT1"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BU_SORT2"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_SOURCE" source="SOURCE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TITLE" source="TITLE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_XDELE" source="XDELE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_XBLCK" source="XBLCK"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_AUGRP" source="AUGRP"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TITLE_LET" source="TITLE_LET"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_LOGSYS" source="BU_LOGSYS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CONTACT" source="CONTACT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NOT_RELEASED" source="NOT_RELEASED"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NOT_LG_COMPETENT" source="NOT_LG_COMPETENT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PRINT_MODE" source="PRINT_MODE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BP_EEW_DUMMY" source="BP_EEW_DUMMY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_ORG1" source="NAME_ORG1"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_ORG2" source="NAME_ORG2"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_ORG3" source="NAME_ORG3"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_ORG4" source="NAME_ORG4"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_LEGAL_ENTY" source="LEGAL_ENTY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_IND_SECTOR" source="IND_SECTOR"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_LEGAL_ORG" source="LEGAL_ORG"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_FOUND_DAT" source="FOUND_DAT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_LIQUID_DAT" source="LIQUID_DAT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_LOCATION_1" source="LOCATION_1"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_LOCATION_2" source="LOCATION_2"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_LOCATION_3" source="LOCATION_3"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_LAST" source="NAME_LAST"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_FIRST" source="NAME_FIRST"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_LST2" source="NAME_LST2"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_LAST2" source="NAME_LAST2"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAMEMIDDLE" source="NAMEMIDDLE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TITLE_ACA1" source="TITLE_ACA1"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TITLE_ACA2" source="TITLE_ACA2"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TITLE_ROYL" source="TITLE_ROYL"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PREFIX1" source="PREFIX1"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PREFIX2" source="PREFIX2"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME1_TEXT" source="NAME1_TEXT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NICKNAME" source="NICKNAME"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_INITIALS" source="INITIALS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAMEFORMAT" source="NAMEFORMAT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAMCOUNTRY" source="NAMCOUNTRY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_LANGU_CORR" source="LANGU_CORR"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_XSEXM" source="XSEXM"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_XSEXF" source="XSEXF"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BIRTHPL" source="BIRTHPL"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_MARST" source="MARST"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_EMPLO" source="EMPLO"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_JOBGR" source="JOBGR"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NATIO" source="NATIO"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CNTAX" source="CNTAX"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CNDSC" source="CNDSC"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PERSNUMBER" source="PERSNUMBER"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_XSEXU" source="XSEXU"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_XUBNAME" source="XUBNAME"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_LANGU" source="BU_LANGU"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BIRTHDT" source="BIRTHDT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_DEATHDT" source="DEATHDT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PERNO" source="PERNO"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CHILDREN" source="CHILDREN"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_MEM_HOUSE" source="MEM_HOUSE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTGRPTYP" source="PARTGRPTYP"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_GRP1" source="NAME_GRP1"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_GRP2" source="NAME_GRP2"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_MC_NAME1" source="MC_NAME1"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_MC_NAME2" source="MC_NAME2"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CRUSR" source="CRUSR"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CRDAT" source="CRDAT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CRTIM" source="CRTIM"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CHUSR" source="CHUSR"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CHDAT" source="CHDAT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CHTIM" source="CHTIM"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER_GUID" source="PARTNER_GUID"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ADDRCOMM" source="ADDRCOMM"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TD_SWITCH" source="TD_SWITCH"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_IS_ORG_CENTRE" source="IS_ORG_CENTRE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_DB_KEY" source="DB_KEY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_VALID_FROM" source="VALID_FROM"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_VALID_TO" source="VALID_TO"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_XPCPT" source="XPCPT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NATPERS" source="NATPERS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PAR_REL" source="PAR_REL"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BP_SORT" source="BP_SORT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_KBANKS" source="KBANKS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_KBANKL" source="KBANKL"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZSHFUND" source="ZSHFUND"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZTE_TO_STTE_RATIO" source="ZTE_TO_STTE_RATIO"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZABSTRM_SETTLEMENT_LIMIT" source="ZABSTRM_SETTLEMENT_LIMIT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZSHFUND_PERCENT" source="ZSHFUND_PERCENT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCHFIABSTMLIMIT" source="ZCHFIABSTMLIMIT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZDPABSTMLIMIT" source="ZDPABSTMLIMIT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZSETEXPALERT" source="ZSETEXPALERT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCHTERMSDSUB" source="ZCHTERMSDSUB"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCHTERMCDPSUB" source="ZCHTERMCDPSUB"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCHSETTLESUB" source="ZCHSETTLESUB"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZDPTERMSUB" source="ZDPTERMSUB"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZDPSETSUB" source="ZDPSETSUB"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZFITERMSUB" source="ZFITERMSUB"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZEMCTERMSUB" source="ZEMCTERMSUB"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZEMCSETSUB" source="ZEMCSETSUB"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBALTERMSUB" source="ZBALTERMSUB"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBALSETSUB" source="ZBALSETSUB"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZSETTLEMENT" source="ZSETTLEMENT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZNONSETTLEMENT" source="ZNONSETTLEMENT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCUSTODIAN" source="ZCUSTODIAN"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZRRBK" source="ZRRBK"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID1" source="ZHBKID1"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID2" source="ZHBKID2"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID3" source="ZHBKID3"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID4" source="ZHBKID4"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID5" source="ZHBKID5"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID6" source="ZHBKID6"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID7" source="ZHBKID7"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID8" source="ZHBKID8"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID9" source="ZHBKID9"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID10" source="ZHBKID10"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="ZBKID1"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID2" source="ZBKID2"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID3" source="ZBKID3"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID4" source="ZBKID4"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID5" source="ZBKID5"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID6" source="ZBKID6"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID7" source="ZBKID7"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID8" source="ZBKID8"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID9" source="ZBKID9"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID10" source="ZBKID10"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CLIENT" source="CLIENT"/></input>
+    </calculationView>
+</calculationViews>
+  <logicalModel id="Projection_SEMANTICS">
+    <descriptions defaultDescription="[MASTER] BP: General data I"/>
+    <attributes>
+      <attribute id="BUT000_PARTNER" key="true" order="1" attributeHierarchyActive="false" descriptionColumnName="BUT000_NAME_ORG1" displayAttribute="false">
+        <descriptions defaultDescription="Business Partner Number"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_PARTNER"/>
+      </attribute>
+      <attribute id="BUT000_TYPE" order="2" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Business Partner Category"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_TYPE"/>
+      </attribute>
+      <attribute id="BUT000_BPKIND" order="3" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Business Partner Type"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_BPKIND"/>
+      </attribute>
+      <attribute id="BUT000_BU_GROUP" order="4" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Business Partner Gouping"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_BU_GROUP"/>
+      </attribute>
+      <attribute id="BUT000_BPEXT" order="5" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Business PartnerNumber in External System"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_BPEXT"/>
+      </attribute>
+      <attribute id="BUT000_BU_SORT1" order="6" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Search term 1 for business partner"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_BU_SORT1"/>
+      </attribute>
+      <attribute id="BUT000_BU_SORT2" order="7" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Search term 2 for business partner"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_BU_SORT2"/>
+      </attribute>
+      <attribute id="BUT000_SOURCE" order="8" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Data Origin Types"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_SOURCE"/>
+      </attribute>
+      <attribute id="BUT000_TITLE" order="9" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Form-of-Address Key"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_TITLE"/>
+      </attribute>
+      <attribute id="BUT000_XDELE" order="10" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Central Archiving Flag"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_XDELE"/>
+      </attribute>
+      <attribute id="BUT000_XBLCK" order="11" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Central Block for Business Partner"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_XBLCK"/>
+      </attribute>
+      <attribute id="BUT000_AUGRP" order="12" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Authorization Group"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_AUGRP"/>
+      </attribute>
+      <attribute id="BUT000_TITLE_LET" order="13" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Salutation"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_TITLE_LET"/>
+      </attribute>
+      <attribute id="BUT000_BU_LOGSYS" order="14" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Logical System"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_BU_LOGSYS"/>
+      </attribute>
+      <attribute id="BUT000_CONTACT" order="15" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Business Partner : Contact Permission"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_CONTACT"/>
+      </attribute>
+      <attribute id="BUT000_NOT_RELEASED" order="16" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Indicator : Not Released"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NOT_RELEASED"/>
+      </attribute>
+      <attribute id="BUT000_NOT_LG_COMPETENT" order="17" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Indicator : Not Legally Competent"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NOT_LG_COMPETENT"/>
+      </attribute>
+      <attribute id="BUT000_PRINT_MODE" order="18" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Business Partner Print Format"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_PRINT_MODE"/>
+      </attribute>
+      <attribute id="BUT000_BP_EEW_DUMMY" order="19" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Dummy function in length 1"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_BP_EEW_DUMMY"/>
+      </attribute>
+      <attribute id="BUT000_NAME_ORG1" order="20" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Name 1 of organization"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NAME_ORG1"/>
+      </attribute>
+      <attribute id="BUT000_NAME_ORG2" order="21" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Name 2 of organization"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NAME_ORG2"/>
+      </attribute>
+      <attribute id="BUT000_NAME_ORG3" order="22" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Name 3 of organization"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NAME_ORG3"/>
+      </attribute>
+      <attribute id="BUT000_NAME_ORG4" order="23" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Name 4 of organization"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NAME_ORG4"/>
+      </attribute>
+      <attribute id="BUT000_LEGAL_ENTY" order="24" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="BP : Legal form of organization"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_LEGAL_ENTY"/>
+      </attribute>
+      <attribute id="BUT000_IND_SECTOR" order="25" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Industry sector"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_IND_SECTOR"/>
+      </attribute>
+      <attribute id="BUT000_LEGAL_ORG" order="26" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Legal Entity of Organization"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_LEGAL_ORG"/>
+      </attribute>
+      <attribute id="BUT000_FOUND_DAT" order="27" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Date organization found"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_FOUND_DAT"/>
+      </attribute>
+      <attribute id="BUT000_LIQUID_DAT" order="28" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Liquidation date of organization"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_LIQUID_DAT"/>
+      </attribute>
+      <attribute id="BUT000_LOCATION_1" order="29" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="International location number (part 1)"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_LOCATION_1"/>
+      </attribute>
+      <attribute id="BUT000_LOCATION_2" order="30" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="International location number (part 2)"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_LOCATION_2"/>
+      </attribute>
+      <attribute id="BUT000_LOCATION_3" order="31" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Check digit for the internation location number"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_LOCATION_3"/>
+      </attribute>
+      <attribute id="BUT000_NAME_LAST" order="32" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Last name of business partner (person)"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NAME_LAST"/>
+      </attribute>
+      <attribute id="BUT000_NAME_FIRST" order="33" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="First name of business partner (person)"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NAME_FIRST"/>
+      </attribute>
+      <attribute id="BUT000_NAME_LST2" order="34" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Other Last Name of a Person"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NAME_LST2"/>
+      </attribute>
+      <attribute id="BUT000_NAME_LAST2" order="35" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Name at birth of business partner"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NAME_LAST2"/>
+      </attribute>
+      <attribute id="BUT000_NAMEMIDDLE" order="36" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Middle name or second forename of a person"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NAMEMIDDLE"/>
+      </attribute>
+      <attribute id="BUT000_TITLE_ACA1" order="37" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Academic Title: Key"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_TITLE_ACA1"/>
+      </attribute>
+      <attribute id="BUT000_TITLE_ACA2" order="38" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Second academic title (key)"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_TITLE_ACA2"/>
+      </attribute>
+      <attribute id="BUT000_TITLE_ROYL" order="39" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Name supplement, e.g. noble title (key)"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_TITLE_ROYL"/>
+      </attribute>
+      <attribute id="BUT000_PREFIX1" order="40" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Name Prefix (Key)"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_PREFIX1"/>
+      </attribute>
+      <attribute id="BUT000_PREFIX2" order="41" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="2nd name prefix (key)"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_PREFIX2"/>
+      </attribute>
+      <attribute id="BUT000_NAME1_TEXT" order="42" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Full Name"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NAME1_TEXT"/>
+      </attribute>
+      <attribute id="BUT000_NICKNAME" order="43" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Nickname of Business Partner (Person)"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NICKNAME"/>
+      </attribute>
+      <attribute id="BUT000_INITIALS" order="44" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Middle Initial or person initials"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_INITIALS"/>
+      </attribute>
+      <attribute id="BUT000_NAMEFORMAT" order="45" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Name format"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NAMEFORMAT"/>
+      </attribute>
+      <attribute id="BUT000_NAMCOUNTRY" order="46" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Country for name format rule"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NAMCOUNTRY"/>
+      </attribute>
+      <attribute id="BUT000_LANGU_CORR" order="47" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Business Partner: Correspondence Language"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_LANGU_CORR"/>
+      </attribute>
+      <attribute id="BUT000_XSEXM" order="48" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Selection: Business partner is male"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_XSEXM"/>
+      </attribute>
+      <attribute id="BUT000_XSEXF" order="49" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Selection: Business partner is female"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_XSEXF"/>
+      </attribute>
+      <attribute id="BUT000_BIRTHPL" order="50" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Birthplace of Business partner"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_BIRTHPL"/>
+      </attribute>
+      <attribute id="BUT000_MARST" order="51" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Marital Status of Business partner"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_MARST"/>
+      </attribute>
+      <attribute id="BUT000_EMPLO" order="52" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Name of Employer of a Natural Person"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_EMPLO"/>
+      </attribute>
+      <attribute id="BUT000_JOBGR" order="53" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Occupation/group"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_JOBGR"/>
+      </attribute>
+      <attribute id="BUT000_NATIO" order="54" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Nationality"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NATIO"/>
+      </attribute>
+      <attribute id="BUT000_CNTAX" order="55" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Obsolete Field"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_CNTAX"/>
+      </attribute>
+      <attribute id="BUT000_CNDSC" order="56" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Ctry of Origin: Non-Res Companies"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_CNDSC"/>
+      </attribute>
+      <attribute id="BUT000_PERSNUMBER" order="57" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Person Number"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_PERSNUMBER"/>
+      </attribute>
+      <attribute id="BUT000_XSEXU" order="58" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Selection: Sex of business partner is not known"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_XSEXU"/>
+      </attribute>
+      <attribute id="BUT000_XUBNAME" order="59" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="XUBNAME"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_XUBNAME"/>
+      </attribute>
+      <attribute id="BUT000_BU_LANGU" order="60" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Business partner: Language"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_BU_LANGU"/>
+      </attribute>
+      <attribute id="BUT000_BIRTHDT" order="61" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Date of Birth of Business Partner"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_BIRTHDT"/>
+      </attribute>
+      <attribute id="BUT000_DEATHDT" order="62" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Date of death of business partner"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_DEATHDT"/>
+      </attribute>
+      <attribute id="BUT000_PERNO" order="63" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Personnel Number"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_PERNO"/>
+      </attribute>
+      <attribute id="BUT000_CHILDREN" order="64" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Obsolete Field"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_CHILDREN"/>
+      </attribute>
+      <attribute id="BUT000_PARTGRPTYP" order="66" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Group type"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_PARTGRPTYP"/>
+      </attribute>
+      <attribute id="BUT000_NAME_GRP1" order="67" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Name 1 (group)"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NAME_GRP1"/>
+      </attribute>
+      <attribute id="BUT000_NAME_GRP2" order="68" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Name 1 (group)"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NAME_GRP2"/>
+      </attribute>
+      <attribute id="BUT000_MC_NAME1" order="69" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Search Help Field 1 (Name 1/Last Name)"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_MC_NAME1"/>
+      </attribute>
+      <attribute id="BUT000_MC_NAME2" order="70" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Search Help Field 2 (Name 2/Last Name)"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_MC_NAME2"/>
+      </attribute>
+      <attribute id="BUT000_CRUSR" order="71" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="User who created the object"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_CRUSR"/>
+      </attribute>
+      <attribute id="BUT000_CRDAT" order="72" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Date on which the object was created"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_CRDAT"/>
+      </attribute>
+      <attribute id="BUT000_CRTIM" order="73" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Time at which the object was created"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_CRTIM"/>
+      </attribute>
+      <attribute id="BUT000_CHUSR" order="74" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Time at which object was last changed"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_CHUSR"/>
+      </attribute>
+      <attribute id="BUT000_CHDAT" order="75" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Time at which object was last changed"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_CHDAT"/>
+      </attribute>
+      <attribute id="BUT000_CHTIM" order="76" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Time at which object was last changed"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_CHTIM"/>
+      </attribute>
+      <attribute id="BUT000_PARTNER_GUID" order="77" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Business partner GUID"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_PARTNER_GUID"/>
+      </attribute>
+      <attribute id="BUT000_ADDRCOMM" order="78" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Address Number"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ADDRCOMM"/>
+      </attribute>
+      <attribute id="BUT000_TD_SWITCH" order="79" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Planned Change Document for Partner Were Converted"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_TD_SWITCH"/>
+      </attribute>
+      <attribute id="BUT000_IS_ORG_CENTRE" order="80" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Indicator: Business Partner Is Also an Organizational Center"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_IS_ORG_CENTRE"/>
+      </attribute>
+      <attribute id="BUT000_DB_KEY" order="81" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="UUID in X form"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_DB_KEY"/>
+      </attribute>
+      <attribute id="BUT000_XPCPT" order="84" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Business Purpose Completed Flag"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_XPCPT"/>
+      </attribute>
+      <attribute id="BUT000_NATPERS" order="85" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Business Partner Is a Natural Person Under the Tax Laws"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_NATPERS"/>
+      </attribute>
+      <attribute id="BUT000_PAR_REL" order="86" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Business Partner Released"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_PAR_REL"/>
+      </attribute>
+      <attribute id="BUT000_BP_SORT" order="87" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Sort Field for Phonetic Search; Obsolete"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_BP_SORT"/>
+      </attribute>
+      <attribute id="BUT000_KBANKS" order="88" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Country Key"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_KBANKS"/>
+      </attribute>
+      <attribute id="BUT000_KBANKL" order="89" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Keys"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_KBANKL"/>
+      </attribute>
+      <attribute id="BUT000_ZSETTLEMENT" order="107" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Settlement Bank"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZSETTLEMENT"/>
+      </attribute>
+      <attribute id="BUT000_ZNONSETTLEMENT" order="108" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Non Settlement Bank"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZNONSETTLEMENT"/>
+      </attribute>
+      <attribute id="BUT000_ZCUSTODIAN" order="109" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Custodian Bank"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZCUSTODIAN"/>
+      </attribute>
+      <attribute id="BUT000_ZRRBK" order="110" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="RR Bank"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZRRBK"/>
+      </attribute>
+      <attribute id="BUT000_ZHBKID1" order="111" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="House Bank 01"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZHBKID1"/>
+      </attribute>
+      <attribute id="BUT000_ZHBKID2" order="112" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="House Bank 02"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZHBKID2"/>
+      </attribute>
+      <attribute id="BUT000_ZHBKID3" order="113" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="House Bank 03"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZHBKID3"/>
+      </attribute>
+      <attribute id="BUT000_ZHBKID4" order="114" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="House Bank 04"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZHBKID4"/>
+      </attribute>
+      <attribute id="BUT000_ZHBKID5" order="115" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="House Bank 05"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZHBKID5"/>
+      </attribute>
+      <attribute id="BUT000_ZHBKID6" order="116" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="House Bank 06"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZHBKID6"/>
+      </attribute>
+      <attribute id="BUT000_ZHBKID7" order="117" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="House Bank 07"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZHBKID7"/>
+      </attribute>
+      <attribute id="BUT000_ZHBKID8" order="118" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="House Bank 08"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZHBKID8"/>
+      </attribute>
+      <attribute id="BUT000_ZHBKID9" order="119" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="House Bank 09"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZHBKID9"/>
+      </attribute>
+      <attribute id="BUT000_ZHBKID10" order="120" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="House Bank 10"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZHBKID10"/>
+      </attribute>
+      <attribute id="BUT000_ZBKID1" order="121" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Id 1"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZBKID1"/>
+      </attribute>
+      <attribute id="BUT000_ZBKID2" order="122" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Id 2"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZBKID2"/>
+      </attribute>
+      <attribute id="BUT000_ZBKID3" order="123" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Id 3"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZBKID3"/>
+      </attribute>
+      <attribute id="BUT000_ZBKID4" order="124" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Id 4"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZBKID4"/>
+      </attribute>
+      <attribute id="BUT000_ZBKID5" order="125" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Id 5"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZBKID5"/>
+      </attribute>
+      <attribute id="BUT000_ZBKID6" order="126" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Id 6"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZBKID6"/>
+      </attribute>
+      <attribute id="BUT000_ZBKID7" order="127" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Id 7"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZBKID7"/>
+      </attribute>
+      <attribute id="BUT000_ZBKID8" order="128" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Id 8"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZBKID8"/>
+      </attribute>
+      <attribute id="BUT000_ZBKID9" order="129" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Id 9"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZBKID9"/>
+      </attribute>
+      <attribute id="BUT000_ZBKID10" order="130" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Id 10"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZBKID10"/>
+      </attribute>
+      <attribute id="BUT000_CLIENT" order="131" semanticType="empty" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Client"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_CLIENT"/>
+      </attribute>
+      <attribute id="BUT000_ZBP_RISK_TYPE" order="134" semanticType="empty" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Risk Category for Vendor"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="ZBP_RISK_TYPE"/>
+      </attribute>
+      <attribute id="BUT000_ZBP_R_FREQUENCY" order="135" semanticType="empty" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Freequency of Review"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="ZBP_R_FREQUENCY"/>
+      </attribute>
+      <attribute id="BUT000_ZBP_LAST_REVIEW" order="136" semanticType="empty" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Last Review Date"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="ZBP_LAST_REVIEW"/>
+      </attribute>
+      <attribute id="BUT000_ZBP_NEXT_REVIEW" order="137" semanticType="empty" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Next Review Date"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="ZBP_NEXT_REVIEW"/>
+      </attribute>
+      <attribute id="BUT000_ZBP_AUDIT_DATE" order="138" semanticType="empty" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Date received sanctions questionnaire"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="ZBP_AUDIT_DATE"/>
+      </attribute>
+      <attribute id="BUT000_ZBP_COUNTRY" order="139" semanticType="empty" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Country of incorporation"/>
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="ZBP_COUNTRY"/>
+      </attribute>
+    
+      <attribute id="BUT000_ZREGION" order="141" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Region"/>
+    
+        <keyMapping columnObjectName="Projection_SEMANTICS" columnName="ZREGION"/>
+    
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <privateDataFoundation>
+      <tableProxies/>
+      <joins/>
+      <layout>
+        <shapes/>
+      </layout>
+    </privateDataFoundation>
+    <baseMeasures>
+      <measure id="BUT000_MEM_HOUSE" order="65" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Obsolete Field"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_MEM_HOUSE"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_VALID_FROM" order="82" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Validity Start BUT000 BP Data"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_VALID_FROM"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_VALID_TO" order="83" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Validity End BUT000 BP Data"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_VALID_TO"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZSHFUND" order="90" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Shareholder Fund"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZSHFUND"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZTE_TO_STTE_RATIO" order="91" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term Exposure to SGX Total Term Exposure Ratio"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZTE_TO_STTE_RATIO"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZABSTRM_SETTLEMENT_LIMIT" order="92" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Absolute Term plus Settlement Limit in %"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZABSTRM_SETTLEMENT_LIMIT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZSHFUND_PERCENT" order="93" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Percentage of Local Banks&apos;s Share Holders Fund"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZSHFUND_PERCENT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZCHFIABSTMLIMIT" order="94" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Absolute Term Limit (Clearing House and Finance)"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZCHFIABSTMLIMIT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZDPABSTMLIMIT" order="95" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Absolute Term Limit (Depository)"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZDPABSTMLIMIT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZSETEXPALERT" order="96" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Settlement Exposure Alert"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZSETEXPALERT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZCHTERMSDSUB" order="97" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Clearing House Term (SGX-DC) existing sublimit"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZCHTERMSDSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZCHTERMCDPSUB" order="98" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Clearing House Term (CDP) existing sublimit"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZCHTERMCDPSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZCHSETTLESUB" order="99" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Clearing House Settlement (CDP &amp; SGX-DC) existing sublimit"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZCHSETTLESUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZDPTERMSUB" order="100" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Depository Term Existing Sublimit"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZDPTERMSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZDPSETSUB" order="101" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Depository Settlement Existing Sublimit"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZDPSETSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZFITERMSUB" order="102" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Finance Term Existing sublimit"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZFITERMSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZEMCTERMSUB" order="103" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="EMC Term existing sublimit"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZEMCTERMSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZEMCSETSUB" order="104" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="EMC Settlement exisiting sublimit"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZEMCSETSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZBALTERMSUB" order="105" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Baltic Term existing sublimit"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZBALTERMSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZBALSETSUB" order="106" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Baltic Settlement existing sublimit"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="BUT000_ZBALSETSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZRRTERM" order="132" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="RR Term"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="ZRRTERM"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZRRSETTLEMENT" order="133" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="RR Settlement"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="ZRRSETTLEMENT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+    
+      <measure id="BUT000_ZCNTRCONLIM" order="140" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Country Concentration Limit %"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="ZCNTRCONLIM"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZLCLIMIT" order="142" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="LC Limit %"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="ZLCLIMIT"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZCLEARLC_SGXDC" order="143" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Clearing House LC – SGX-DC"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="ZCLEARLC_SGXDC"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZCLEARLC_CDP" order="144" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Clearing House LC – CDP"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="ZCLEARLC_CDP"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZFINLC" order="145" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Finance LC"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="ZFINLC"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZDEPOLC" order="146" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Depository LC"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="ZDEPOLC"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZBALTICLC" order="147" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Baltic LC"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="ZBALTICLC"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZEMCLC" order="148" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="EMC LC"/>
+        <measureMapping columnObjectName="Projection_SEMANTICS" columnName="ZEMCLC"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+    </baseMeasures>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+<layout>
+  <shapes>
+      <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+        <upperLeftCorner x="22" y="87"/>
+        <rectangleSize height="0" width="0"/>
+      </shape>
+      <shape expanded="true" modelObjectName="Projection_SEMANTICS" modelObjectNameSpace="CalculationView">
+        <upperLeftCorner x="22" y="165"/>
+        <rectangleSize height="-1" width="-1"/>
+      </shape>
+    </shapes>
+</layout>
+</Calculation:scenario>
