@@ -122,7 +122,7 @@ entity ZCVTRTX00007(Z_IP_KEY_DATE : Date, Z_IP_BANK_TYPE : String(20)) {
         Z_HANA_CURRENT_EXPOSURES_LC_EMC: Decimal(23)  @title: 'Z_HANA_CURRENT_EXPOSURES_LC_EMC: LC - EMC' ; 
         Z_HANA_CURRENT_EXPOSURES_LC_BALTIC: Decimal(23)  @title: 'Z_HANA_CURRENT_EXPOSURES_LC_BALTIC: LC - Baltic' ; 
         BUT000_ZLCLIMIT: Decimal(5)  @title: 'BUT000_ZLCLIMIT: LC Limit in %' ; 
-        Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY: Decimal(23)  @title: 'Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY: Total LC Exposures (excluding EMC)' ; 
+        Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC: Decimal(23)  @title: 'Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC: Total LC Exposures (excluding EMC)' ; 
         Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY: Decimal(23)  @title: 'Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY: Total Term (excluding Depository)+LC Exposure ' ; 
         Z_HANA_LC_BANK_AGGREGATE_LIMIT: Decimal(23)  @title: 'Z_HANA_LC_BANK_AGGREGATE_LIMIT: LC % of Bank Aggregate Limit' ; 
 key     Z_HANA_LC_LIMIT_BREACHED: String(3)  @title: 'Z_HANA_LC_LIMIT_BREACHED: LC Limit Breached?' ; 

@@ -1,0 +1,920 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="3.0" id="ZBVTRTX00011" applyPrivilegeType="NONE" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" dataCategory="CUBE" enforceSqlExecution="false" executionSemantic="UNDEFINED" outputViewType="Aggregation" xscCompatibilityMode="false">
+<origin/>
+  <descriptions defaultDescription="[TRANSACTION] Bank Counterparty Limit Snapshot for Alert"/>
+  <metadata changedAt="2024-03-28 13:25:16.902"/>
+  <localVariables>
+    <variable id="Z_IP_FR_DATE" parameter="true">
+      <descriptions defaultDescription="Reporting Date From"/>
+      <variableProperties datatype="DATE" defaultExpressionLanguage="SQL" mandatory="false">
+        <valueDomain type="Date"/>
+        <selection multiLine="false" type="SingleValue"/>
+        <defaultExpression> add_days(current_date,-30) </defaultExpression>
+      </variableProperties>
+    </variable>
+    <variable id="Z_IP_TO_DATE" parameter="true">
+      <descriptions defaultDescription="Reporting Date To"/>
+      <variableProperties datatype="DATE" defaultExpressionLanguage="SQL" mandatory="false">
+        <valueDomain type="Date"/>
+        <selection multiLine="false" type="SingleValue"/>
+        <defaultExpression> add_days(current_date,-1) </defaultExpression>
+      </variableProperties>
+    </variable>
+    <variable id="Z_IP_BANK_TYPE" parameter="true">
+      <descriptions defaultDescription="Bank Type"/>
+      <variableProperties datatype="NVARCHAR" defaultValue="ALL" length="20" mandatory="false">
+        <valueDomain type="StaticList">
+          <listEntry id="1. Settlement Bank">
+            <descriptions defaultDescription="SETTLEMENT BANK"/>
+          </listEntry>
+          <listEntry id="2. Non-Settlement Banks">
+            <descriptions defaultDescription="NON-SETTLEMENT BANK"/>
+          </listEntry>
+          <listEntry id="3. Other Banks">
+            <descriptions defaultDescription="RR BANK"/>
+          </listEntry>
+          <listEntry id="4. Custodian Banks">
+            <descriptions defaultDescription="CUSTODIAN BANK"/>
+          </listEntry>
+          <listEntry id="ALL">
+            <descriptions defaultDescription="ALL"/>
+          </listEntry>
+        </valueDomain>
+        <selection multiLine="false" type="SingleValue"/>
+      </variableProperties>
+    </variable>
+    <variable id="Z_IP_BANK">
+      <descriptions defaultDescription="Bank"/>
+      <variableProperties datatype="VARCHAR" mandatory="false">
+        <valueDomain type="AttributeValue">
+          <attribute name="BUT000_PARTNER"/>
+        </valueDomain>
+        <selection multiLine="false" type="SingleValue"/>
+      </variableProperties>
+    </variable>
+  </localVariables>
+  <variableMappings/>
+  <informationModelLayout relativeWidthScenario="28"/>
+  <dataSources>
+    <DataSource id="ZSGX.ZFINANCE::ZTBTRTX00010">
+      <resourceUri>ZSGX.ZFINANCE::ZTBTRTX00010</resourceUri>
+    </DataSource>
+  </dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_1" filterExpressionLanguage="SQL">
+    <descriptions/>
+    <viewAttributes>
+        <viewAttribute id="ACDOCA_KSL_CUSTODIAN"/>
+        <viewAttribute id="ACDOCA_KSL"/>
+        <viewAttribute id="DATE_SQL"/>
+        <viewAttribute id="BP1012_GRADE_BCA"/>
+        <viewAttribute id="BP1012_GRADE_LTDR"/>
+        <viewAttribute id="BP1012_GRADE_FSA"/>
+        <viewAttribute id="BSIK_DMBTR"/>
+        <viewAttribute id="BUT000_ZSHFUND"/>
+        <viewAttribute id="BUT000_ZTE_TO_STTE_RATIO"/>
+        <viewAttribute id="BUT000_ZABSTRM_SETTLEMENT_LIMIT"/>
+        <viewAttribute id="BUT000_ZBKID1"/>
+        <viewAttribute id="BUT000_PARTNER"/>
+        <viewAttribute id="BUT000_NAME_ORG1"/>
+        <viewAttribute id="BUT000_ZSHFUND_PERCENT"/>
+        <viewAttribute id="BUT000_ZCHFIABSTMLIMIT"/>
+        <viewAttribute id="BUT000_ZDPABSTMLIMIT"/>
+        <viewAttribute id="BUT000_ZSETEXPALERT"/>
+        <viewAttribute id="BUT000_ZCHTERMSDSUB"/>
+        <viewAttribute id="BUT000_ZCHTERMCDPSUB"/>
+        <viewAttribute id="BUT000_ZCHSETTLESUB"/>
+        <viewAttribute id="BUT000_ZDPTERMSUB"/>
+        <viewAttribute id="BUT000_ZDPSETSUB"/>
+        <viewAttribute id="BUT000_ZFITERMSUB"/>
+        <viewAttribute id="BUT000_ZEMCTERMSUB"/>
+        <viewAttribute id="BUT000_ZEMCSETSUB"/>
+        <viewAttribute id="BUT000_ZBALTERMSUB"/>
+        <viewAttribute id="BUT000_ZBALSETSUB"/>
+        <viewAttribute id="BUT000_ZRRTERM"/>
+        <viewAttribute id="BUT000_ZRRSETTLEMENT"/>
+        <viewAttribute id="ZTBTRTX00005_BANK"/>
+        <viewAttribute id="VTBFHAPO_BHWBETR"/>
+        <viewAttribute id="ZTBTRTX00005_DC_CASH"/>
+        <viewAttribute id="ZTBTRTX00005_DC_LCDC"/>
+        <viewAttribute id="ZTBTRTX00005_SC_CASH"/>
+        <viewAttribute id="ZTBTRTX00005_SC_ADDITIONAL_EXPOSURE"/>
+        <viewAttribute id="ZTBTRTX00005_SC_TOTAL_EXPOSURE"/>
+        <viewAttribute id="ZTBTRTX00005_CUSTODIAN_EXPOSURE"/>
+        <viewAttribute id="ZTBTRTX00005_PG1_DC_ADDITIONAL_EXPOSURE"/>
+        <viewAttribute id="ZTBTRTX00005_PG2_DC_ADDITIONAL_EXPOSURE"/>
+        <viewAttribute id="Z_HANA_MTM"/>
+        <viewAttribute id="Z_HANA_TOTAL_TERM_LIMIT"/>
+        <viewAttribute id="Z_HANA_TOTAL_SETTLEMNT_LIMIT"/>
+        <viewAttribute id="Z_HANA_TOTAL_TERM_SETTLEMNT"/>
+        <viewAttribute id="Z_HANA_FINANCE_TERM"/>
+        <viewAttribute id="Z_HANA_TOTAL_SETTL_EXPOSURES_EXCLUDING_DEPOSITORY"/>
+        <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY"/>
+        <viewAttribute id="Z_HANA_TERM_SETTL_EXPOSURES_EXCLUDING_DEPOSITORY"/>
+        <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_ALL"/>
+        <viewAttribute id="Z_HANA_TOTAL_SETTLEMENT_EXPOSURES_ALL"/>
+        <viewAttribute id="Z_HANA_TOTAL_CUSTODIAN_EXPOSURES_ALL"/>
+        <viewAttribute id="Z_HANA_TOTAL_TERM_SETTLE_CUSTODIAN_EXPOSURES_ALL"/>
+        <viewAttribute id="Z_HANA_AGGREGATE_TERM_PLUS_SETTLEMENT_LIMIT"/>
+        <viewAttribute id="Z_HANA_TERM_EXPOSURE_BANK_SHF"/>
+        <viewAttribute id="Z_HANA_TERM_SETTLEMENT_EXPOSURE_BANK_SHF"/>
+        <viewAttribute id="Z_HANA_FINANCE_CASH"/>
+        <viewAttribute id="Z_HANA_EARMARKED_FUNDS"/>
+        <viewAttribute id="Z_HANA_SUBLIMIT_BORROWING_FUND"/>
+        <viewAttribute id="Z_HANA_UNALLOCATED_FUND_DEPOSITORY"/>
+        <viewAttribute id="Z_HANA_UNALLOCATED_FUND_DEPOSITORY_CLEARING_HOUSE_FINANCE"/>
+        <viewAttribute id="Z_HANA_TERM_EXPOSURE_SGX_TOTAL_TERM_EXPOSURE"/>
+        <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL"/>
+        <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_ALL_TOTAL"/>
+        <viewAttribute id="Z_HANA_FINANCE_TERM_TOTAL"/>
+        <viewAttribute id="Z_HANA_FINANCE_CUSTODIAN"/>
+        <viewAttribute id="Z_HANA_DEPOSITORY_TERM_DEPOSITORY"/>
+        <viewAttribute id="Z_HANA_DEPOSITORY_SETTLEMENT_DEPOSITORY"/>
+        <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURES_EMC"/>
+        <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURES_EMC"/>
+        <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURE_BALTIC"/>
+        <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURE_BALTIC"/>
+        <viewAttribute id="Z_HANA_TERM_LIMIT_BREACHED"/>
+        <viewAttribute id="Z_HANA_DAILY_TERM_BREACH_CHECK_FINANCE"/>
+        <viewAttribute id="Z_HANA_BANK_TYPE"/>
+        <viewAttribute id="Z_HANA_AGGREGAE_TERM_PLUS_SETTELMENT_LIMIT_BREACHED"/>
+        <viewAttribute id="Z_HANA_TERM_EXPOSURE_EXCEEDS_ABSOLUTE_TERM_LIMIT_CLEARING_HOUSE_AND_FINANCE"/>
+        <viewAttribute id="Z_HANA_SETTLEMENT_EXPOSURE_EXCEEDS_TRIGGER_OF_15B"/>
+        <viewAttribute id="Z_HANA_TERM_EXPOSURE_EXCEEDS_ABSOLUTE_TERM_LIMIT_DEPOSITORY_BREACH"/>
+        <viewAttribute id="Z_HANA_ZBKID"/>
+        <viewAttribute id="Z_HANA_ZHBKID"/>
+        <viewAttribute id="Z_HANA_SUB_LIMIT_BREACH_CHECK_FINANCE"/>
+      
+      <viewAttribute id="Z_HANA_RISK_LC_LIMIT_IN_PER"/>
+      <viewAttribute id="Z_HANA_LC_SGX_DC"/>
+      <viewAttribute id="Z_HANA_LC_CDP"/>
+      <viewAttribute id="Z_HANA_LC_DEPOSITORY"/>
+      <viewAttribute id="Z_HANA_LC_EMC"/>
+      <viewAttribute id="Z_HANA_LC_BALTIC"/>
+      <viewAttribute id="Z_HANA_LC_FINANCE"/>
+      <viewAttribute id="Z_HANA_TOTAL_LC_LIMIT_EXCLUDIN"/>
+      <viewAttribute id="Z_HANA_LC_DEPOSITORY_EXPOSURE"/>
+      <viewAttribute id="Z_HANA_LC_FINANCE_EXPOSURE"/>
+      <viewAttribute id="Z_HANA_LC_BALTIC_EXPOSURE"/>
+      <viewAttribute id="Z_HANA_LC_EMC_EXPOSURE"/>
+      <viewAttribute id="Z_HANA_CUSTODIAN_EXPOSURE"/>
+      <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURE_EXCLU"/>
+      <viewAttribute id="Z_HANA_TOTAL_TERM_EXCLUDING_DE"/>
+      <viewAttribute id="Z_HANA_LC_PERCENTAGE_OF_BANK_A"/>
+      <viewAttribute id="Z_HANA_SUB_LC_LIMIT_BREACH_CHE"/>
+      <viewAttribute id="Z_HANA_LC"/>
+      <viewAttribute id="Z_HANA_BOND_EXPOSURE_FROM_BANK"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="Z_HANA_DATE_E" datatype="DATE" expressionLanguage="SQL">
+        <formula>TO_DATE(&quot;DATE_SQL&quot;)</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+      <input node="ZSGX.ZFINANCE::ZTBTRTX00010">
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_UNALLOCATED_FUND_DEPOSITORY" source="Z_HANA_UNALC_FUND_DEP"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZABSTRM_SETTLEMENT_LIMIT" source="BUT000_ZABSTRM_SETTLEMENT_LIMI"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00005_SC_ADDITIONAL_EXPOSURE" source="ZTBTRTX00005_SC_ADDITIONAL_EXP"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00005_CUSTODIAN_EXPOSURE" source="ZTBTRTX00005_CUSTODIAN_EXPOSUR"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00005_PG1_DC_ADDITIONAL_EXPOSURE" source="ZTBTRTX00005_PG1_DC_ADDITIONAL"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00005_PG2_DC_ADDITIONAL_EXPOSURE" source="ZTBTRTX00005_PG2_DC_ADDITIONAL"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_SETTL_EXPOSURES_EXCLUDING_DEPOSITORY" source="Z_HANA_TOTAL_SETTL_EXPOSURES_E"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY" source="Z_HANA_TTL_TRM_EXP_EXC_DEP"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TERM_SETTL_EXPOSURES_EXCLUDING_DEPOSITORY" source="Z_HANA_TERM_SETTL_EXPOSURES_EX"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_EXPOSURES_ALL" source="Z_HANA_TTL_TRM_EXP_ALL"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_SETTLEMENT_EXPOSURES_ALL" source="Z_HANA_TOTAL_SETTLEMENT_EXPOSU"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_CUSTODIAN_EXPOSURES_ALL" source="Z_HANA_TOTAL_CUSTODIAN_EXPOSUR"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_SETTLE_CUSTODIAN_EXPOSURES_ALL" source="Z_HANA_TOTAL_TERM_SETTLE_CUSTO"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_AGGREGATE_TERM_PLUS_SETTLEMENT_LIMIT" source="Z_HANA_AGGREGATE_TERM_PLUS_SET"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TERM_SETTLEMENT_EXPOSURE_BANK_SHF" source="Z_HANA_TERM_SETTLEMENT_EXPOSUR"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_UNALLOCATED_FUND_DEPOSITORY_CLEARING_HOUSE_FINANCE" source="Z_HANA_UNALC_FUND_DEP_CLR_HOU_"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TERM_EXPOSURE_SGX_TOTAL_TERM_EXPOSURE" source="Z_HANA_TERM_EXPOSURE_SGX_TOTAL"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL" source="Z_HANA_TTL_TRM_EXP_EXC_DEP_TTL"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_EXPOSURES_ALL_TOTAL" source="Z_HANA_TTL_TRM_EXP_ALL_TTL"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_DEPOSITORY_TERM_DEPOSITORY" source="Z_HANA_DEPOSITORY_TERM_DEPOSIT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_DEPOSITORY_SETTLEMENT_DEPOSITORY" source="Z_HANA_DEPOSITORY_SETTLEMENT_D"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURES_EMC" source="Z_HANA_CRT_EXP_TTL_TRM_EXP_EMC"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURES_EMC" source="Z_HANA_CRT_EXP_TTL_STL_EXP_EMC"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURE_BALTIC" source="Z_HANA_CRT_EXP_TTL_TRM_EXP_BTC"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURE_BALTIC" source="Z_HANA_CRT_EXP_TTL_STL_EXP_BTC"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_DAILY_TERM_BREACH_CHECK_FINANCE" source="Z_HANA_DAILY_TERM_BREACH_CHECK"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_AGGREGAE_TERM_PLUS_SETTELMENT_LIMIT_BREACHED" source="Z_HANA_AGGREGAE_TERM_PLUS_SETT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TERM_EXPOSURE_EXCEEDS_ABSOLUTE_TERM_LIMIT_CLEARING_HOUSE_AND_FINANCE" source="Z_HANA_TRM_EXP_EXC_ABS_TRM_CLR"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_SETTLEMENT_EXPOSURE_EXCEEDS_TRIGGER_OF_15B" source="Z_HANA_SETTLEMENT_EXPOSURE_EXC"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TERM_EXPOSURE_EXCEEDS_ABSOLUTE_TERM_LIMIT_DEPOSITORY_BREACH" source="Z_HANA_TRM_EXP_EXC_ABS_TRM_DEP"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_SUB_LIMIT_BREACH_CHECK_FINANCE" source="Z_HANA_SUB_LIMIT_BREACH_CHECK_"/>
+      </input>
+    <filter>&quot;Z_HANA_DATE_E&quot; &gt;= '$$Z_IP_FR_DATE$$' AND &quot;Z_HANA_DATE_E&quot; &lt;= '$$Z_IP_TO_DATE$$' AND 
+(CASE WHEN '$$Z_IP_BANK_TYPE$$' = 'ALL' THEN (&quot;Z_HANA_BANK_TYPE&quot; != '') ELSE (&quot;Z_HANA_BANK_TYPE&quot; = '$$Z_IP_BANK_TYPE$$') END)</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:RankView" id="Rank_1">
+    <viewAttributes>
+      <viewAttribute id="ACDOCA_KSL_CUSTODIAN" aggregationType="sum"/>
+      <viewAttribute id="ACDOCA_KSL" aggregationType="sum"/>
+      <viewAttribute id="DATE_SQL"/>
+      <viewAttribute id="BP1012_GRADE_BCA"/>
+      <viewAttribute id="BP1012_GRADE_LTDR"/>
+      <viewAttribute id="BP1012_GRADE_FSA"/>
+      <viewAttribute id="BSIK_DMBTR" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZSHFUND" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZTE_TO_STTE_RATIO" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZABSTRM_SETTLEMENT_LIMIT" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="BUT000_NAME_ORG1"/>
+      <viewAttribute id="BUT000_ZSHFUND_PERCENT" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZCHFIABSTMLIMIT" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZDPABSTMLIMIT" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZSETEXPALERT" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZCHTERMSDSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZCHTERMCDPSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZCHSETTLESUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZDPTERMSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZDPSETSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZFITERMSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZEMCTERMSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZEMCSETSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZBALTERMSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZBALSETSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZRRTERM" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZRRSETTLEMENT" aggregationType="sum"/>
+      <viewAttribute id="ZTBTRTX00005_BANK"/>
+      <viewAttribute id="VTBFHAPO_BHWBETR" aggregationType="sum"/>
+      <viewAttribute id="ZTBTRTX00005_DC_CASH" aggregationType="sum"/>
+      <viewAttribute id="ZTBTRTX00005_DC_LCDC" aggregationType="sum"/>
+      <viewAttribute id="ZTBTRTX00005_SC_CASH" aggregationType="sum"/>
+      <viewAttribute id="ZTBTRTX00005_SC_ADDITIONAL_EXPOSURE" aggregationType="sum"/>
+      <viewAttribute id="ZTBTRTX00005_SC_TOTAL_EXPOSURE" aggregationType="sum"/>
+      <viewAttribute id="ZTBTRTX00005_CUSTODIAN_EXPOSURE" aggregationType="sum"/>
+      <viewAttribute id="ZTBTRTX00005_PG1_DC_ADDITIONAL_EXPOSURE" aggregationType="sum"/>
+      <viewAttribute id="ZTBTRTX00005_PG2_DC_ADDITIONAL_EXPOSURE" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_MTM" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_TERM_LIMIT" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_SETTLEMNT_LIMIT" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_TERM_SETTLEMNT" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_FINANCE_TERM" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_SETTL_EXPOSURES_EXCLUDING_DEPOSITORY" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TERM_SETTL_EXPOSURES_EXCLUDING_DEPOSITORY" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_ALL" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_SETTLEMENT_EXPOSURES_ALL" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_CUSTODIAN_EXPOSURES_ALL" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_TERM_SETTLE_CUSTODIAN_EXPOSURES_ALL" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_AGGREGATE_TERM_PLUS_SETTLEMENT_LIMIT" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TERM_EXPOSURE_BANK_SHF" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TERM_SETTLEMENT_EXPOSURE_BANK_SHF" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_FINANCE_CASH" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_EARMARKED_FUNDS" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_SUBLIMIT_BORROWING_FUND" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_UNALLOCATED_FUND_DEPOSITORY" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_UNALLOCATED_FUND_DEPOSITORY_CLEARING_HOUSE_FINANCE" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TERM_EXPOSURE_SGX_TOTAL_TERM_EXPOSURE" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_ALL_TOTAL" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_FINANCE_TERM_TOTAL" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_FINANCE_CUSTODIAN" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_DEPOSITORY_TERM_DEPOSITORY" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_DEPOSITORY_SETTLEMENT_DEPOSITORY" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURES_EMC" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURES_EMC" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURE_BALTIC" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURE_BALTIC" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TERM_LIMIT_BREACHED"/>
+      <viewAttribute id="Z_HANA_DAILY_TERM_BREACH_CHECK_FINANCE"/>
+      <viewAttribute id="Z_HANA_BANK_TYPE"/>
+      <viewAttribute id="Z_HANA_AGGREGAE_TERM_PLUS_SETTELMENT_LIMIT_BREACHED"/>
+      <viewAttribute id="Z_HANA_TERM_EXPOSURE_EXCEEDS_ABSOLUTE_TERM_LIMIT_CLEARING_HOUSE_AND_FINANCE"/>
+      <viewAttribute id="Z_HANA_SETTLEMENT_EXPOSURE_EXCEEDS_TRIGGER_OF_15B"/>
+      <viewAttribute id="Z_HANA_TERM_EXPOSURE_EXCEEDS_ABSOLUTE_TERM_LIMIT_DEPOSITORY_BREACH"/>
+      <viewAttribute id="Z_HANA_ZBKID"/>
+      <viewAttribute id="Z_HANA_ZHBKID"/>
+      <viewAttribute id="Z_HANA_SUB_LIMIT_BREACH_CHECK_FINANCE"/>
+      <viewAttribute id="Z_HANA_DATE_E"/>
+    
+      <viewAttribute id="Z_HANA_RISK_LC_LIMIT_IN_PER" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_LC_SGX_DC" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_LC_CDP" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_LC_DEPOSITORY" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_LC_EMC" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_LC_BALTIC" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_LC_FINANCE" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_LC_LIMIT_EXCLUDIN" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_LC_DEPOSITORY_EXPOSURE" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_LC_FINANCE_EXPOSURE" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_LC_BALTIC_EXPOSURE" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_LC_EMC_EXPOSURE" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_CUSTODIAN_EXPOSURE" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURE_EXCLU" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_TERM_EXCLUDING_DE" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_LC_PERCENTAGE_OF_BANK_A" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_SUB_LC_LIMIT_BREACH_CHE" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_LC" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_BOND_EXPOSURE_FROM_BANK" aggregationType="sum"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_1"/>
+    <rankingFilter type="RANK" offsetReference="FRONT" dynamicPartitionAttributes="false">
+      <partitionViewAttributeName id="BUT000_PARTNER"/>
+      <order byViewAttributeName="DATE_SQL" direction="DESC"/>
+      <rankThreshold>
+        <value>1</value>
+      </rankThreshold>
+    </rankingFilter>
+  </calculationView>
+</calculationViews>
+  <logicalModel id="Rank_1">
+    <descriptions/>
+    <attributes>
+      <attribute id="DATE_SQL" order="3" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Date"/>
+        <keyMapping columnObjectName="Rank_1" columnName="DATE_SQL"/>
+      </attribute>
+      <attribute id="BP1012_GRADE_BCA" order="5" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Moody&apos;s Baseline Credit Assessment (BCA)"/>
+        <keyMapping columnObjectName="Rank_1" columnName="BP1012_GRADE_BCA"/>
+      </attribute>
+      <attribute id="BP1012_GRADE_LTDR" order="6" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Credit Ratings LT Debt"/>
+        <keyMapping columnObjectName="Rank_1" columnName="BP1012_GRADE_LTDR"/>
+      </attribute>
+      <attribute id="BP1012_GRADE_FSA" order="7" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Moody&apos;s Financial Strength Ratings"/>
+        <keyMapping columnObjectName="Rank_1" columnName="BP1012_GRADE_FSA"/>
+      </attribute>
+      <attribute id="BUT000_ZBKID1" order="10" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Short Name"/>
+        <keyMapping columnObjectName="Rank_1" columnName="BUT000_ZBKID1"/>
+      </attribute>
+      <attribute id="BUT000_PARTNER" order="11" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Business Partner Number"/>
+        <localVariable>Z_IP_BANK</localVariable>
+        <keyMapping columnObjectName="Rank_1" columnName="BUT000_PARTNER"/>
+      </attribute>
+      <attribute id="BUT000_NAME_ORG1" order="12" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Counterparty"/>
+        <keyMapping columnObjectName="Rank_1" columnName="BUT000_NAME_ORG1"/>
+      </attribute>
+      <attribute id="ZTBTRTX00005_BANK" order="30" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Clearing House Bank"/>
+        <keyMapping columnObjectName="Rank_1" columnName="ZTBTRTX00005_BANK"/>
+      </attribute>
+      <attribute id="Z_HANA_TERM_LIMIT_BREACHED" order="71" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Concentration Limit Breached?"/>
+        <keyMapping columnObjectName="Rank_1" columnName="Z_HANA_TERM_LIMIT_BREACHED"/>
+      </attribute>
+      <attribute id="Z_HANA_DAILY_TERM_BREACH_CHECK_FINANCE" order="72" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Daily Term Breach check (Finance)"/>
+        <keyMapping columnObjectName="Rank_1" columnName="Z_HANA_DAILY_TERM_BREACH_CHECK_FINANCE"/>
+      </attribute>
+      <attribute id="Z_HANA_BANK_TYPE" order="73" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank Type"/>
+        <keyMapping columnObjectName="Rank_1" columnName="Z_HANA_BANK_TYPE"/>
+      </attribute>
+      <attribute id="Z_HANA_AGGREGAE_TERM_PLUS_SETTELMENT_LIMIT_BREACHED" order="74" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Aggregate Limit Breached?"/>
+        <keyMapping columnObjectName="Rank_1" columnName="Z_HANA_AGGREGAE_TERM_PLUS_SETTELMENT_LIMIT_BREACHED"/>
+      </attribute>
+      <attribute id="Z_HANA_TERM_EXPOSURE_EXCEEDS_ABSOLUTE_TERM_LIMIT_CLEARING_HOUSE_AND_FINANCE" order="75" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Absolute Term Exposure (excluding Depository) Breached?"/>
+        <keyMapping columnObjectName="Rank_1" columnName="Z_HANA_TERM_EXPOSURE_EXCEEDS_ABSOLUTE_TERM_LIMIT_CLEARING_HOUSE_AND_FINANCE"/>
+      </attribute>
+      <attribute id="Z_HANA_SETTLEMENT_EXPOSURE_EXCEEDS_TRIGGER_OF_15B" order="76" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Settlement Exposure Exceeds Trigger?"/>
+        <keyMapping columnObjectName="Rank_1" columnName="Z_HANA_SETTLEMENT_EXPOSURE_EXCEEDS_TRIGGER_OF_15B"/>
+      </attribute>
+      <attribute id="Z_HANA_TERM_EXPOSURE_EXCEEDS_ABSOLUTE_TERM_LIMIT_DEPOSITORY_BREACH" order="77" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Absolute Term Exposure (Depository) Breached?"/>
+        <keyMapping columnObjectName="Rank_1" columnName="Z_HANA_TERM_EXPOSURE_EXCEEDS_ABSOLUTE_TERM_LIMIT_DEPOSITORY_BREACH"/>
+      </attribute>
+      <attribute id="Z_HANA_ZBKID" order="78" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Bank"/>
+        <keyMapping columnObjectName="Rank_1" columnName="Z_HANA_ZBKID"/>
+      </attribute>
+      <attribute id="Z_HANA_ZHBKID" order="79" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="House Bank"/>
+        <keyMapping columnObjectName="Rank_1" columnName="Z_HANA_ZHBKID"/>
+      </attribute>
+      <attribute id="Z_HANA_SUB_LIMIT_BREACH_CHECK_FINANCE" order="80" attributeHierarchyActive="false" displayAttribute="false">
+        <descriptions defaultDescription="Sub-Term Limit Breach check (Finance)"/>
+        <keyMapping columnObjectName="Rank_1" columnName="Z_HANA_SUB_LIMIT_BREACH_CHECK_FINANCE"/>
+      </attribute>
+    
+      <attribute id="Z_HANA_DATE_E" order="82" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Date"/>
+    
+        <keyMapping columnObjectName="Rank_1" columnName="Z_HANA_DATE_E"/>
+    
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <privateDataFoundation>
+      <tableProxies/>
+      <joins/>
+      <layout>
+        <shapes/>
+      </layout>
+    </privateDataFoundation>
+    <baseMeasures>
+      <measure id="ACDOCA_KSL_CUSTODIAN" order="1" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Amount in Global Currency"/>
+        <measureMapping columnObjectName="Rank_1" columnName="ACDOCA_KSL_CUSTODIAN"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ACDOCA_KSL" order="2" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Amount in Global Currency"/>
+        <measureMapping columnObjectName="Rank_1" columnName="ACDOCA_KSL"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BSIK_DMBTR" order="4" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="LC - Finance"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BSIK_DMBTR"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZSHFUND" order="8" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="HQLA (S$’mil)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZSHFUND"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZTE_TO_STTE_RATIO" order="9" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Bank Concentration in %"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZTE_TO_STTE_RATIO"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZABSTRM_SETTLEMENT_LIMIT" order="13" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Aggregate Limit in %"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZABSTRM_SETTLEMENT_LIMIT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZSHFUND_PERCENT" order="14" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="15% of Local Banks&apos; SHF (S$’mil)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZSHFUND_PERCENT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZCHFIABSTMLIMIT" order="15" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Absolute Term Limit (x Depository) (S$’mil)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZCHFIABSTMLIMIT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZDPABSTMLIMIT" order="16" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Absolute Term Limit (Depository) (S$’mil)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZDPABSTMLIMIT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZSETEXPALERT" order="17" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Settlement Exposure Alert (S$’mil)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZSETEXPALERT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZCHTERMSDSUB" order="18" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term (SGX-DC)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZCHTERMSDSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZCHTERMCDPSUB" order="19" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term (CDP)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZCHTERMCDPSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZCHSETTLESUB" order="20" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Settlement (CDP &amp; SGX-DC)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZCHSETTLESUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZDPTERMSUB" order="21" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZDPTERMSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZDPSETSUB" order="22" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Settlement"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZDPSETSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZFITERMSUB" order="23" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZFITERMSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZEMCTERMSUB" order="24" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZEMCTERMSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZEMCSETSUB" order="25" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Settlement"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZEMCSETSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZBALTERMSUB" order="26" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZBALTERMSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZBALSETSUB" order="27" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Settlement"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZBALSETSUB"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZRRTERM" order="28" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="RR Term"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZRRTERM"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="BUT000_ZRRSETTLEMENT" order="29" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="RR Settlement"/>
+        <measureMapping columnObjectName="Rank_1" columnName="BUT000_ZRRSETTLEMENT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="VTBFHAPO_BHWBETR" order="31" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="FD"/>
+        <measureMapping columnObjectName="Rank_1" columnName="VTBFHAPO_BHWBETR"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00005_DC_CASH" order="32" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term (SGX-DC)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="ZTBTRTX00005_DC_CASH"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00005_DC_LCDC" order="33" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term LCs (SGX-DC)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="ZTBTRTX00005_DC_LCDC"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00005_SC_CASH" order="34" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term (CDP)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="ZTBTRTX00005_SC_CASH"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00005_SC_ADDITIONAL_EXPOSURE" order="35" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term LCs (CDP)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="ZTBTRTX00005_SC_ADDITIONAL_EXPOSURE"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00005_SC_TOTAL_EXPOSURE" order="36" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Settlement"/>
+        <measureMapping columnObjectName="Rank_1" columnName="ZTBTRTX00005_SC_TOTAL_EXPOSURE"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00005_CUSTODIAN_EXPOSURE" order="37" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Custodian"/>
+        <measureMapping columnObjectName="Rank_1" columnName="ZTBTRTX00005_CUSTODIAN_EXPOSURE"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00005_PG1_DC_ADDITIONAL_EXPOSURE" order="38" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Settlement RR"/>
+        <measureMapping columnObjectName="Rank_1" columnName="ZTBTRTX00005_PG1_DC_ADDITIONAL_EXPOSURE"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="ZTBTRTX00005_PG2_DC_ADDITIONAL_EXPOSURE" order="39" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term RR"/>
+        <measureMapping columnObjectName="Rank_1" columnName="ZTBTRTX00005_PG2_DC_ADDITIONAL_EXPOSURE"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_MTM" order="40" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="MTM FX"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_MTM"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TOTAL_TERM_LIMIT" order="41" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total Term Limit"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TOTAL_TERM_LIMIT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TOTAL_SETTLEMNT_LIMIT" order="42" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total Settlement Limit"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TOTAL_SETTLEMNT_LIMIT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TOTAL_TERM_SETTLEMNT" order="43" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Aggregate Limit"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TOTAL_TERM_SETTLEMNT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_FINANCE_TERM" order="44" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_FINANCE_TERM"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TOTAL_SETTL_EXPOSURES_EXCLUDING_DEPOSITORY" order="45" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total Settlement Exposures (excluding Depository)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TOTAL_SETTL_EXPOSURES_EXCLUDING_DEPOSITORY"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY" order="46" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total Term Exposures (excluding Depository)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TERM_SETTL_EXPOSURES_EXCLUDING_DEPOSITORY" order="47" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total Term+Settlement Exposures (both excluding Depository)+LC Exposure"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TERM_SETTL_EXPOSURES_EXCLUDING_DEPOSITORY"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TOTAL_TERM_EXPOSURES_ALL" order="48" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total Term Exposures (All)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TOTAL_TERM_EXPOSURES_ALL"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TOTAL_SETTLEMENT_EXPOSURES_ALL" order="49" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total Settlement Exposures (All)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TOTAL_SETTLEMENT_EXPOSURES_ALL"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TOTAL_CUSTODIAN_EXPOSURES_ALL" order="50" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total Custodian Exposures (All)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TOTAL_CUSTODIAN_EXPOSURES_ALL"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TOTAL_TERM_SETTLE_CUSTODIAN_EXPOSURES_ALL" order="51" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Aggregate Exposure"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TOTAL_TERM_SETTLE_CUSTODIAN_EXPOSURES_ALL"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_AGGREGATE_TERM_PLUS_SETTLEMENT_LIMIT" order="52" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Aggregate Limit (S$’mil)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_AGGREGATE_TERM_PLUS_SETTLEMENT_LIMIT"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TERM_EXPOSURE_BANK_SHF" order="53" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term Exposure/Bank&apos;s SHF in %"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TERM_EXPOSURE_BANK_SHF"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TERM_SETTLEMENT_EXPOSURE_BANK_SHF" order="54" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Aggregate Exposures/Bank’s HQLA in %"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TERM_SETTLEMENT_EXPOSURE_BANK_SHF"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_FINANCE_CASH" order="55" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Cash"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_FINANCE_CASH"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_EARMARKED_FUNDS" order="56" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Earmarked funds"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_EARMARKED_FUNDS"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_SUBLIMIT_BORROWING_FUND" order="57" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Sublimit Borrowing Fund"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_SUBLIMIT_BORROWING_FUND"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_UNALLOCATED_FUND_DEPOSITORY" order="58" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Unallocated Fund (Depository)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_UNALLOCATED_FUND_DEPOSITORY"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_UNALLOCATED_FUND_DEPOSITORY_CLEARING_HOUSE_FINANCE" order="59" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Unallocated Fund (Clearing and Finance)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_UNALLOCATED_FUND_DEPOSITORY_CLEARING_HOUSE_FINANCE"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TERM_EXPOSURE_SGX_TOTAL_TERM_EXPOSURE" order="60" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Bank Concentration %"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TERM_EXPOSURE_SGX_TOTAL_TERM_EXPOSURE"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL" order="61" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total Term Exposures (Excluding Depository) Total"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TOTAL_TERM_EXPOSURES_ALL_TOTAL" order="62" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total Term Exposures (All) Total "/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TOTAL_TERM_EXPOSURES_ALL_TOTAL"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_FINANCE_TERM_TOTAL" order="63" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Finance Term Total"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_FINANCE_TERM_TOTAL"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_FINANCE_CUSTODIAN" order="64" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Custodian"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_FINANCE_CUSTODIAN"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_DEPOSITORY_TERM_DEPOSITORY" order="65" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_DEPOSITORY_TERM_DEPOSITORY"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_DEPOSITORY_SETTLEMENT_DEPOSITORY" order="66" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Settlement"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_DEPOSITORY_SETTLEMENT_DEPOSITORY"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURES_EMC" order="67" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURES_EMC"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURES_EMC" order="68" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Settlement"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURES_EMC"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURE_BALTIC" order="69" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Term"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURE_BALTIC"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURE_BALTIC" order="70" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Settlement"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURE_BALTIC"/>
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+    
+      <measure id="Z_HANA_RISK_LC_LIMIT_IN_PER" order="83" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Risk LC Limit in %"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_RISK_LC_LIMIT_IN_PER"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_LC_SGX_DC" order="84" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="LC - SGX-DC"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_LC_SGX_DC"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_LC_CDP" order="85" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="LC - CDP"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_LC_CDP"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_LC_DEPOSITORY" order="86" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="LC - Depository"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_LC_DEPOSITORY"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_LC_EMC" order="87" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="LC - EMC"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_LC_EMC"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_LC_BALTIC" order="88" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="LC - Baltic"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_LC_BALTIC"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_LC_FINANCE" order="89" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="LC - Finance"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_LC_FINANCE"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TOTAL_LC_LIMIT_EXCLUDIN" order="90" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total LC Limit (excluding EMC)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TOTAL_LC_LIMIT_EXCLUDIN"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_LC_DEPOSITORY_EXPOSURE" order="91" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="LC - Depository Exposure"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_LC_DEPOSITORY_EXPOSURE"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_LC_FINANCE_EXPOSURE" order="92" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="LC - Finance Exposure"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_LC_FINANCE_EXPOSURE"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_LC_BALTIC_EXPOSURE" order="93" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="LC - Baltic Exposure"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_LC_BALTIC_EXPOSURE"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_LC_EMC_EXPOSURE" order="94" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="LC - EMC Exposure"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_LC_EMC_EXPOSURE"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_CUSTODIAN_EXPOSURE" order="95" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Custodian Exposure"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_CUSTODIAN_EXPOSURE"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TOTAL_LC_EXPOSURE_EXCLU" order="96" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total LC Exposures (excluding EMC)"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TOTAL_LC_EXPOSURE_EXCLU"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_TOTAL_TERM_EXCLUDING_DE" order="97" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total Term (excluding Depository) + LC Exposure"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_TOTAL_TERM_EXCLUDING_DE"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_LC_PERCENTAGE_OF_BANK_A" order="98" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="LC % of Bank Aggregate Limit"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_LC_PERCENTAGE_OF_BANK_A"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_SUB_LC_LIMIT_BREACH_CHE" order="99" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Sub-LC Limit Breach Check"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_SUB_LC_LIMIT_BREACH_CHE"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_LC" order="100" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="LC"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_LC"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_BOND_EXPOSURE_FROM_BANK" order="101" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Bond Exposure from Bank Issuer"/>
+        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_BOND_EXPOSURE_FROM_BANK"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+    </baseMeasures>
+    <calculatedMeasures>
+      <measure id="Z_HANA_COUNTER" hidden="false" order="81" aggregationType="sum" measureType="simple" aggregatable="true" calculatedMeasureType="counter" datatype="INTEGER" expressionLanguage="COLUMN_ENGINE">
+        <descriptions defaultDescription="Counter"/>
+        <exceptionAggregation exceptionAggregationType="countDistinct">
+          <attribute attributeName="BUT000_PARTNER"/>
+        </exceptionAggregation>
+        <formula>1</formula>
+        
+        
+      
+        <exceptionAggregationMetadata/>
+      </measure>
+    </calculatedMeasures>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+<layout>
+  <shapes>
+      <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+        <upperLeftCorner x="40" y="85"/>
+        <rectangleSize height="0" width="0"/>
+      </shape>
+      <shape expanded="true" modelObjectName="Projection_1" modelObjectNameSpace="CalculationView">
+        <upperLeftCorner x="38" y="328"/>
+        <rectangleSize height="-1" width="160"/>
+      </shape>
+    
+    <shape expanded="true" modelObjectName="Rank_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="48" y="204"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

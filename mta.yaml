@@ -1,0 +1,89 @@
+_schema-version: "3.1"
+ID: HANA-Cloud
+description: SGX HANA Cloud
+version: 1.0.1
+modules:
+- name: HANA-srv
+  type: nodejs
+  path: gen/srv
+  requires:
+  - name: HDI_DB
+  - name: HANA_UAA
+  provides:
+  - name: srv-api
+    properties:
+      srv-url: ${default-url}
+  parameters:
+    buildpack: nodejs_buildpack
+    readiness-health-check-http-endpoint: /health
+    readiness-health-check-type: http
+  build-parameters:
+    builder: npm
+    ignore:
+    - node_modules/
+- name: HANA-db
+  type: hdb
+  path: gen/db
+  requires:
+  - name: HDI_DB
+    properties:
+      TARGET_CONTAINER: ~{hdi-container-name}
+  - name: cross-container-service-1
+    group: SERVICE_REPLACEMENTS
+    properties:
+      key: ServiceName_1
+      service: ~{the-service-name}
+  parameters:
+    buildpack: nodejs_buildpack
+- name: HANA-app
+  type: approuter.nodejs
+  path: app
+  requires:
+  - name: srv-api
+    group: destinations
+    properties:
+      forwardAuthToken: true
+      name: srv-api
+      timeout: 1200000
+      url: ~{srv-url}
+  - name: HANA_UAA
+  parameters:
+    INCOMING_CONNECTION_TIMEOUT: 1200000
+    disk-quota: 256M
+    keep-existing-routes: true
+    memory: 256M
+resources:
+- name: HANA_UAA
+  type: org.cloudfoundry.managed-service
+  parameters:
+    config:
+      tenant-mode: dedicated
+      xsappname: HANA-Cloud-${org}-${space}
+    path: ./xs-security.json
+    service: xsuaa
+    service-plan: application
+- name: HDI_DB
+  type: com.sap.xs.hdi-container
+  parameters:
+    service: hana
+    service-plan: hdi-shared
+    config:
+      schema: HANA_CLD_1
+      makeUniqueName: false
+  properties:
+    hdi-container-name: ${service-name}
+- name: cross-container-service-1
+  type: org.cloudfoundry.existing-service
+  parameters:
+    service-name: HANA_UPS
+  properties:
+    the-service-name: ${service-name}
+
+parameters:
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+  - builder: custom
+    commands:
+    - npm ci
+    - npx cds build --production

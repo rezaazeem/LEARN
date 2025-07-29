@@ -17743,9 +17743,9 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
           <formula>If(ISNull(DECFLOAT(&quot;ZTBTRTX00005_CUSTODIAN_EXPOSURE&quot;) + &quot;Z_HANA_FINANCE_CUSTODIAN&quot;),0,DECFLOAT(&quot;ZTBTRTX00005_CUSTODIAN_EXPOSURE&quot;) + &quot;Z_HANA_FINANCE_CUSTODIAN&quot;)</formula>
         </calculatedViewAttribute>
         <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_TOTAL_TERM_SETTLE_CUSTODIAN_EXPOSURES_ALL" length="23" scale="2" expressionLanguage="COLUMN_ENGINE">
-          <formula>If(IsNull(&quot;Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY&quot; + &quot;Z_HANA_TOTAL_TERM_EXPOSURES_ALL&quot; 
+          <formula>If(IsNull(&quot;Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC&quot; + &quot;Z_HANA_TOTAL_TERM_EXPOSURES_ALL&quot; 
 + &quot;Z_HANA_TOTAL_SETTLEMENT_EXPOSURES_ALL&quot;),0,
-&quot;Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY&quot; + &quot;Z_HANA_TOTAL_TERM_EXPOSURES_ALL&quot; 
+&quot;Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC&quot; + &quot;Z_HANA_TOTAL_TERM_EXPOSURES_ALL&quot; 
 + &quot;Z_HANA_TOTAL_SETTLEMENT_EXPOSURES_ALL&quot;)</formula>
         </calculatedViewAttribute>
         <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_AGGREGATE_TERM_PLUS_SETTLEMENT_LIMIT" length="23" scale="2" expressionLanguage="COLUMN_ENGINE">
@@ -17896,7 +17896,7 @@ IF(&quot;BUT000_ZCUSTODIAN&quot;='X' AND &quot;BUT000_ZSETTLEMENT&quot;!='X','4.
         <formula>IFNULL(&quot;ZTBTRTX00008_BALTIC_CURRENT_EXPOSURES_LC&quot;,0)*1000000</formula>
       </calculatedViewAttribute>
     
-      <calculatedViewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY" datatype="DECIMAL" length="23" scale="2" expressionLanguage="SQL">
+      <calculatedViewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC" datatype="DECIMAL" length="23" scale="2" expressionLanguage="SQL">
     
         <formula>CASE
 WHEN
@@ -17919,7 +17919,7 @@ WHEN
     &quot;Z_HANA_BANK_TYPE&quot; = '4. Custodian Banks'
 THEN 0
 ELSE
-    IFNULL(&quot;Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY&quot;, 0)
+    IFNULL(&quot;Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC&quot;, 0)
     + IFNULL(&quot;Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY&quot;, 0)
 END</formula>
     
@@ -17950,7 +17950,7 @@ WHEN
 THEN ''
 
 WHEN
-&quot;Z_HANA_LC_BANK_AGGREGATE_LIMIT&quot; &gt; &quot;BUT000_ZLCLIMIT&quot; OR &quot;Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY&quot; &gt; 450000000
+&quot;Z_HANA_LC_BANK_AGGREGATE_LIMIT&quot; &gt; &quot;BUT000_ZLCLIMIT&quot; OR &quot;Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC&quot; &gt; 450000000
 THEN 'Yes'
 
 ELSE 'No'
@@ -18302,7 +18302,6 @@ END</formula>
       <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_EMC" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_BALTIC" aggregationType="sum"/>
       <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
-      <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_LC_BANK_AGGREGATE_LIMIT" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_LC_LIMIT_BREACHED"/>
@@ -18315,6 +18314,7 @@ END</formula>
       <viewAttribute id="BUT000_ZCNTRCONLIM" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC" aggregationType="sum"/>
       <viewAttribute hidden="true" id="JOIN$Z_HANA_DUMMY$Z_HANA_DUMMY"/>
     </viewAttributes>
     <calculatedViewAttributes/>
@@ -18562,7 +18562,6 @@ END</formula>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURRENT_EXPOSURES_LC_EMC" source="Z_HANA_CURRENT_EXPOSURES_LC_EMC"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURRENT_EXPOSURES_LC_BALTIC" source="Z_HANA_CURRENT_EXPOSURES_LC_BALTIC"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY" source="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_LC_BANK_AGGREGATE_LIMIT" source="Z_HANA_LC_BANK_AGGREGATE_LIMIT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_LC_LIMIT_BREACHED" source="Z_HANA_LC_LIMIT_BREACHED"/>
@@ -18573,6 +18572,7 @@ END</formula>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2" source="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM" source="BUT000_ZCNTRCONLIM"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$Z_HANA_DUMMY$Z_HANA_DUMMY" source="Z_HANA_DUMMY"/>
       </input>
       <input node="Aggregation_4">
@@ -18843,8 +18843,6 @@ END</formula>
       <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_BALTIC"/>
     
       <viewAttribute id="BUT000_ZLCLIMIT"/>
-    
-      <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY"/>
       <viewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY"/>
       <viewAttribute id="Z_HANA_LC_BANK_AGGREGATE_LIMIT"/>
     
@@ -18863,6 +18861,8 @@ END</formula>
     
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
+    
+      <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC"/>
     </viewAttributes>
     <calculatedViewAttributes>
         <calculatedViewAttribute datatype="NVARCHAR" id="Z_HANA_DUMMY" length="2" expressionLanguage="COLUMN_ENGINE">
@@ -19132,7 +19132,6 @@ END</formula>
       <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_EMC" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_BALTIC" aggregationType="sum"/>
       <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
-      <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_LC_BANK_AGGREGATE_LIMIT" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_LC_LIMIT_BREACHED"/>
@@ -19149,6 +19148,7 @@ END</formula>
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOT_REG" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC" aggregationType="sum"/>
       <viewAttribute hidden="true" id="JOIN$BUT000_ZREGION$BUT000_ZREGION"/>
     </viewAttributes>
     <calculatedViewAttributes/>
@@ -19402,7 +19402,6 @@ END</formula>
       <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURRENT_EXPOSURES_LC_EMC" source="Z_HANA_CURRENT_EXPOSURES_LC_EMC"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURRENT_EXPOSURES_LC_BALTIC" source="Z_HANA_CURRENT_EXPOSURES_LC_BALTIC"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
-      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY" source="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_LC_BANK_AGGREGATE_LIMIT" source="Z_HANA_LC_BANK_AGGREGATE_LIMIT"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_LC_LIMIT_BREACHED" source="Z_HANA_LC_LIMIT_BREACHED"/>
@@ -19417,6 +19416,7 @@ END</formula>
     
       <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" source="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZREGION$BUT000_ZREGION" source="BUT000_ZREGION"/>
     </input>
     <input node="Aggregation_18">
@@ -19677,7 +19677,6 @@ END</formula>
       <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_EMC"/>
       <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_BALTIC"/>
       <viewAttribute id="BUT000_ZLCLIMIT"/>
-      <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY"/>
       <viewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY"/>
       <viewAttribute id="Z_HANA_LC_BANK_AGGREGATE_LIMIT"/>
       <viewAttribute id="Z_HANA_LC_LIMIT_BREACHED"/>
@@ -19694,6 +19693,8 @@ END</formula>
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOT_REG"/>
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
+    
+      <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC"/>
     </viewAttributes>
     <calculatedViewAttributes/>
     <input node="Join_33"/>
@@ -19951,7 +19952,6 @@ END</formula>
       <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_EMC" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_BALTIC" aggregationType="sum"/>
       <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
-      <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_LC_BANK_AGGREGATE_LIMIT" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_LC_LIMIT_BREACHED"/>
@@ -19966,6 +19966,7 @@ END</formula>
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOT_REG" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC" aggregationType="sum"/>
       <viewAttribute hidden="true" id="JOIN$Z_HANA_DUMMY$Z_HANA_DUMMY"/>
     </viewAttributes>
     <calculatedViewAttributes/>
@@ -20219,7 +20220,6 @@ END</formula>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURRENT_EXPOSURES_LC_EMC" source="Z_HANA_CURRENT_EXPOSURES_LC_EMC"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURRENT_EXPOSURES_LC_BALTIC" source="Z_HANA_CURRENT_EXPOSURES_LC_BALTIC"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY" source="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_LC_BANK_AGGREGATE_LIMIT" source="Z_HANA_LC_BANK_AGGREGATE_LIMIT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_LC_LIMIT_BREACHED" source="Z_HANA_LC_LIMIT_BREACHED"/>
@@ -20234,6 +20234,7 @@ END</formula>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOT_REG" source="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOT_REG"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" source="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$Z_HANA_DUMMY$Z_HANA_DUMMY" source="Z_HANA_DUMMY"/>
       </input>
       <input node="Projection_70">
@@ -20498,8 +20499,6 @@ END</formula>
       <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_BALTIC"/>
     
       <viewAttribute id="BUT000_ZLCLIMIT"/>
-    
-      <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY"/>
       <viewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY"/>
       <viewAttribute id="Z_HANA_LC_BANK_AGGREGATE_LIMIT"/>
     
@@ -20520,6 +20519,8 @@ END</formula>
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOT_REG"/>
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
+    
+      <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC"/>
     </viewAttributes>
     <calculatedViewAttributes>
         <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_TERM_EXPOSURE_SGX_TOTAL_TERM_EXPOSURE" length="23" scale="4" expressionLanguage="COLUMN_ENGINE">
@@ -21254,26 +21255,26 @@ END</formula>
         <descriptions defaultDescription="VTBFHAPO_WZBETR"/>
         <keyMapping columnObjectName="Projection_Semantics" columnName="VTBFHAPO_WZBETR"/>
       </attribute>
-      <attribute id="Z_HANA_LC_LIMIT_BREACHED" order="280" displayAttribute="false" attributeHierarchyActive="false">
+      <attribute id="Z_HANA_LC_LIMIT_BREACHED" order="279" displayAttribute="false" attributeHierarchyActive="false">
         <descriptions defaultDescription="LC Limit Breached?"/>
         <keyMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_LC_LIMIT_BREACHED"/>
       </attribute>
     
-      <attribute id="Z_HANA_SUB_LC_LIMIT_BREACHED" order="281" displayAttribute="false" attributeHierarchyActive="false">
+      <attribute id="Z_HANA_SUB_LC_LIMIT_BREACHED" order="280" displayAttribute="false" attributeHierarchyActive="false">
         <descriptions defaultDescription="Sub-LC Limit Breach check (Finance)"/>
     
         <keyMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_SUB_LC_LIMIT_BREACHED"/>
     
       </attribute>
     
-      <attribute id="BUT000_ZREGION" order="284" displayAttribute="false" attributeHierarchyActive="false">
+      <attribute id="BUT000_ZREGION" order="283" displayAttribute="false" attributeHierarchyActive="false">
         <descriptions defaultDescription="Region"/>
     
         <keyMapping columnObjectName="Projection_Semantics" columnName="BUT000_ZREGION"/>
     
       </attribute>
     
-      <attribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_LIMIT_BREACHED" order="290" displayAttribute="false" attributeHierarchyActive="false">
+      <attribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_LIMIT_BREACHED" order="289" displayAttribute="false" attributeHierarchyActive="false">
         <descriptions defaultDescription="Country/Region Term + LC Exposure Breached?"/>
     
         <keyMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_LIMIT_BREACHED"/>
@@ -22032,57 +22033,58 @@ END</formula>
         <measureMapping columnObjectName="Projection_Semantics" columnName="BUT000_ZLCLIMIT"/>
         <exceptionAggregationMetadata/>
       </measure>
-      <measure id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY" order="277" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Total LC Exposures (excluding EMC)"/>
-        <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY"/>
-        <exceptionAggregationMetadata/>
-      </measure>
-      <measure id="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY" order="278" aggregationType="sum" measureType="simple">
+      <measure id="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY" order="277" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="Total Term (excluding Depository)+LC Exposure "/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY"/>
         <exceptionAggregationMetadata/>
       </measure>
-      <measure id="Z_HANA_LC_BANK_AGGREGATE_LIMIT" order="279" aggregationType="sum" measureType="simple">
+      <measure id="Z_HANA_LC_BANK_AGGREGATE_LIMIT" order="278" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="LC % of Bank Aggregate Limit"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_LC_BANK_AGGREGATE_LIMIT"/>
         <exceptionAggregationMetadata/>
       </measure>
     
-      <measure id="Z_HANA_FINANCE" order="282" aggregationType="sum" measureType="simple">
+      <measure id="Z_HANA_FINANCE" order="281" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="Bond Exposure from Bank Issuer"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_FINANCE"/>
         <exceptionAggregationMetadata/>
       </measure>
     
-      <measure id="Z_HANA_TOTAL_LC_LIMIT_EXCLUDE_EMC" order="283" aggregationType="sum" measureType="simple">
+      <measure id="Z_HANA_TOTAL_LC_LIMIT_EXCLUDE_EMC" order="282" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="Total LC Limit (excluding EMC)"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_TOTAL_LC_LIMIT_EXCLUDE_EMC"/>
         <exceptionAggregationMetadata/>
       </measure>
-      <measure id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2" order="285" aggregationType="sum" measureType="simple">
+      <measure id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2" order="284" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="Total (Bank)"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2"/>
         <exceptionAggregationMetadata/>
       </measure>
-      <measure id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2" order="286" aggregationType="sum" measureType="simple">
+      <measure id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2" order="285" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="Total (Bank)"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2"/>
         <exceptionAggregationMetadata/>
       </measure>
-      <measure id="BUT000_ZCNTRCONLIM" order="287" aggregationType="sum" measureType="simple">
+      <measure id="BUT000_ZCNTRCONLIM" order="286" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="By Country/Region Term + LC Limit in %"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="BUT000_ZCNTRCONLIM"/>
         <exceptionAggregationMetadata/>
       </measure>
     
-      <measure id="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION" order="288" aggregationType="sum" measureType="simple">
+      <measure id="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION" order="287" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="Total Country/Region Term + LC Exposure"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION"/>
         <exceptionAggregationMetadata/>
       </measure>
-      <measure id="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION_BY_EXPOSURE" order="289" aggregationType="sum" measureType="simple">
+      <measure id="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION_BY_EXPOSURE" order="288" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="Region % Based on Exposure"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION_BY_EXPOSURE"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+    
+      <measure id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC" order="290" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Total LC Exposures (excluding EMC)"/>
+        <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC"/>
         <exceptionAggregationMetadata/>
       </measure>
     </baseMeasures>

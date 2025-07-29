@@ -220,7 +220,7 @@
         <keyMapping columnObjectName="Projection_1" columnName="BP1012_GRADE_BCA"/>
       </attribute>
       <attribute id="BP1012_GRADE_LTDR" order="6" attributeHierarchyActive="false" displayAttribute="false">
-        <descriptions defaultDescription="Moody&apos;s LT Debt Rating"/>
+        <descriptions defaultDescription="Credit Ratings LT Debt"/>
         <keyMapping columnObjectName="Projection_1" columnName="BP1012_GRADE_LTDR"/>
       </attribute>
       <attribute id="BP1012_GRADE_FSA" order="7" attributeHierarchyActive="false" displayAttribute="false">
@@ -245,7 +245,7 @@
         <keyMapping columnObjectName="Projection_1" columnName="ZTBTRTX00005_BANK"/>
       </attribute>
       <attribute id="Z_HANA_TERM_LIMIT_BREACHED" order="71" attributeHierarchyActive="false" displayAttribute="false">
-        <descriptions defaultDescription="Term Limit Breached?"/>
+        <descriptions defaultDescription="Bank Concentration Limit Breached?"/>
         <keyMapping columnObjectName="Projection_1" columnName="Z_HANA_TERM_LIMIT_BREACHED"/>
       </attribute>
       <attribute id="Z_HANA_DAILY_TERM_BREACH_CHECK_FINANCE" order="72" attributeHierarchyActive="false" displayAttribute="false">
@@ -257,19 +257,19 @@
         <keyMapping columnObjectName="Projection_1" columnName="Z_HANA_BANK_TYPE"/>
       </attribute>
       <attribute id="Z_HANA_AGGREGAE_TERM_PLUS_SETTELMENT_LIMIT_BREACHED" order="74" attributeHierarchyActive="false" displayAttribute="false">
-        <descriptions defaultDescription="Aggregate Term plus Settlemt Limit Breached?"/>
+        <descriptions defaultDescription="Aggregate Limit Breached?"/>
         <keyMapping columnObjectName="Projection_1" columnName="Z_HANA_AGGREGAE_TERM_PLUS_SETTELMENT_LIMIT_BREACHED"/>
       </attribute>
       <attribute id="Z_HANA_TERM_EXPOSURE_EXCEEDS_ABSOLUTE_TERM_LIMIT_CLEARING_HOUSE_AND_FINANCE" order="75" attributeHierarchyActive="false" displayAttribute="false">
-        <descriptions defaultDescription="Term Exposure Exceeds Absolute Term Limit? (Clearing House and Finance)"/>
+        <descriptions defaultDescription="Absolute Term Exposure (excluding Depository) Breached?"/>
         <keyMapping columnObjectName="Projection_1" columnName="Z_HANA_TERM_EXPOSURE_EXCEEDS_ABSOLUTE_TERM_LIMIT_CLEARING_HOUSE_AND_FINANCE"/>
       </attribute>
       <attribute id="Z_HANA_SETTLEMENT_EXPOSURE_EXCEEDS_TRIGGER_OF_15B" order="76" attributeHierarchyActive="false" displayAttribute="false">
-        <descriptions defaultDescription="Settlement Exposure Exceeds Trigger of S$1.5B?"/>
+        <descriptions defaultDescription="Settlement Exposure Exceeds Trigger?"/>
         <keyMapping columnObjectName="Projection_1" columnName="Z_HANA_SETTLEMENT_EXPOSURE_EXCEEDS_TRIGGER_OF_15B"/>
       </attribute>
       <attribute id="Z_HANA_TERM_EXPOSURE_EXCEEDS_ABSOLUTE_TERM_LIMIT_DEPOSITORY_BREACH" order="77" attributeHierarchyActive="false" displayAttribute="false">
-        <descriptions defaultDescription="Term Exposure Exceeds Absolute Term Limit? (Depository)"/>
+        <descriptions defaultDescription="Absolute Term Exposure (Depository) Breached?"/>
         <keyMapping columnObjectName="Projection_1" columnName="Z_HANA_TERM_EXPOSURE_EXCEEDS_ABSOLUTE_TERM_LIMIT_DEPOSITORY_BREACH"/>
       </attribute>
       <attribute id="Z_HANA_ZBKID" order="78" attributeHierarchyActive="false" displayAttribute="false">
@@ -281,7 +281,7 @@
         <keyMapping columnObjectName="Projection_1" columnName="Z_HANA_ZHBKID"/>
       </attribute>
       <attribute id="Z_HANA_SUB_LIMIT_BREACH_CHECK_FINANCE" order="80" attributeHierarchyActive="false" displayAttribute="false">
-        <descriptions defaultDescription="Sub-Limit Breach check (Finance)"/>
+        <descriptions defaultDescription="Sub-Term Limit Breach check (Finance)"/>
         <keyMapping columnObjectName="Projection_1" columnName="Z_HANA_SUB_LIMIT_BREACH_CHECK_FINANCE"/>
       </attribute>
     
@@ -314,25 +314,25 @@
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BSIK_DMBTR" order="4" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="BG"/>
+        <descriptions defaultDescription="LC - Finance"/>
         <measureMapping columnObjectName="Projection_1" columnName="BSIK_DMBTR"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BUT000_ZSHFUND" order="8" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Shareholders’ Funds (S$’mil)"/>
+        <descriptions defaultDescription="HQLA (S$’mil)"/>
         <measureMapping columnObjectName="Projection_1" columnName="BUT000_ZSHFUND"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BUT000_ZTE_TO_STTE_RATIO" order="9" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Ratio Term Exposure to SGX Total Term Exposure "/>
+        <descriptions defaultDescription="Bank Concentration in %"/>
         <measureMapping columnObjectName="Projection_1" columnName="BUT000_ZTE_TO_STTE_RATIO"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BUT000_ZABSTRM_SETTLEMENT_LIMIT" order="13" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Absolute Term plus Settlement Limit in %"/>
+        <descriptions defaultDescription="Aggregate Limit in %"/>
         <measureMapping columnObjectName="Projection_1" columnName="BUT000_ZABSTRM_SETTLEMENT_LIMIT"/>
       
         <exceptionAggregationMetadata/>
@@ -344,7 +344,7 @@
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BUT000_ZCHFIABSTMLIMIT" order="15" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Absolute Term Limit (Clearing House and Finance) (S$’mil)"/>
+        <descriptions defaultDescription="Absolute Term Limit (x Depository) (S$’mil)"/>
         <measureMapping columnObjectName="Projection_1" columnName="BUT000_ZCHFIABSTMLIMIT"/>
       
         <exceptionAggregationMetadata/>
@@ -506,7 +506,7 @@
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_TOTAL_TERM_SETTLEMNT" order="43" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Total Term + Settlement Limit"/>
+        <descriptions defaultDescription="Aggregate Limit"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_TOTAL_TERM_SETTLEMNT"/>
       
         <exceptionAggregationMetadata/>
@@ -530,7 +530,7 @@
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_TERM_SETTL_EXPOSURES_EXCLUDING_DEPOSITORY" order="47" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Total Term+Settlement Exposures (excluding Depository)"/>
+        <descriptions defaultDescription="Total Term+Settlement Exposures (both excluding Depository)+LC Exposure"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_TERM_SETTL_EXPOSURES_EXCLUDING_DEPOSITORY"/>
       
         <exceptionAggregationMetadata/>
@@ -554,13 +554,13 @@
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_TOTAL_TERM_SETTLE_CUSTODIAN_EXPOSURES_ALL" order="51" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Total Term+Settlement Exposures (All)"/>
+        <descriptions defaultDescription="Aggregate Exposure"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_TOTAL_TERM_SETTLE_CUSTODIAN_EXPOSURES_ALL"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_AGGREGATE_TERM_PLUS_SETTLEMENT_LIMIT" order="52" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Aggregate Term plus Settlement Limit (S$’mil)"/>
+        <descriptions defaultDescription="Aggregate Limit (S$’mil)"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_AGGREGATE_TERM_PLUS_SETTLEMENT_LIMIT"/>
       
         <exceptionAggregationMetadata/>
@@ -572,7 +572,7 @@
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_TERM_SETTLEMENT_EXPOSURE_BANK_SHF" order="54" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term+Settlement Exposures/Bank&apos;s SHF in %"/>
+        <descriptions defaultDescription="Aggregate Exposures/Bank’s HQLA in %"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_TERM_SETTLEMENT_EXPOSURE_BANK_SHF"/>
       
         <exceptionAggregationMetadata/>
@@ -608,7 +608,7 @@
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_TERM_EXPOSURE_SGX_TOTAL_TERM_EXPOSURE" order="60" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term Exposure/SGX Total Term Exposure in %"/>
+        <descriptions defaultDescription="Bank Concentration %"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_TERM_EXPOSURE_SGX_TOTAL_TERM_EXPOSURE"/>
       
         <exceptionAggregationMetadata/>
