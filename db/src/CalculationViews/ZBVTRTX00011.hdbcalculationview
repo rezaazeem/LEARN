@@ -162,9 +162,10 @@
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURE_EXCLU"/>
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXCLUDING_DE"/>
       <viewAttribute id="Z_HANA_LC_PERCENTAGE_OF_BANK_A"/>
-      <viewAttribute id="Z_HANA_SUB_LC_LIMIT_BREACH_CHE"/>
       <viewAttribute id="Z_HANA_LC"/>
       <viewAttribute id="Z_HANA_BOND_EXPOSURE_FROM_BANK"/>
+    
+      <viewAttribute id="Z_HANA_SUB_LC_LIMIT_BREACH_CHE"/>
     </viewAttributes>
     <calculatedViewAttributes>
       <calculatedViewAttribute id="Z_HANA_DATE_E" datatype="DATE" expressionLanguage="SQL">
@@ -307,9 +308,10 @@
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURE_EXCLU" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXCLUDING_DE" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_LC_PERCENTAGE_OF_BANK_A" aggregationType="sum"/>
-      <viewAttribute id="Z_HANA_SUB_LC_LIMIT_BREACH_CHE" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_LC" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_BOND_EXPOSURE_FROM_BANK" aggregationType="sum"/>
+    
+      <viewAttribute id="Z_HANA_SUB_LC_LIMIT_BREACH_CHE"/>
     </viewAttributes>
     <calculatedViewAttributes/>
     <input node="Projection_1"/>
@@ -403,6 +405,13 @@
         <descriptions defaultDescription="Date"/>
     
         <keyMapping columnObjectName="Rank_1" columnName="Z_HANA_DATE_E"/>
+    
+      </attribute>
+    
+      <attribute id="Z_HANA_SUB_LC_LIMIT_BREACH_CHE" order="101" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Sub-LC Limit Breach Check"/>
+    
+        <keyMapping columnObjectName="Rank_1" columnName="Z_HANA_SUB_LC_LIMIT_BREACH_CHE"/>
     
       </attribute>
     </attributes>
@@ -868,17 +877,12 @@
         <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_LC_PERCENTAGE_OF_BANK_A"/>
         <exceptionAggregationMetadata/>
       </measure>
-      <measure id="Z_HANA_SUB_LC_LIMIT_BREACH_CHE" order="99" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Sub-LC Limit Breach Check"/>
-        <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_SUB_LC_LIMIT_BREACH_CHE"/>
-        <exceptionAggregationMetadata/>
-      </measure>
-      <measure id="Z_HANA_LC" order="100" aggregationType="sum" measureType="simple">
+      <measure id="Z_HANA_LC" order="99" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="LC"/>
         <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_LC"/>
         <exceptionAggregationMetadata/>
       </measure>
-      <measure id="Z_HANA_BOND_EXPOSURE_FROM_BANK" order="101" aggregationType="sum" measureType="simple">
+      <measure id="Z_HANA_BOND_EXPOSURE_FROM_BANK" order="100" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="Bond Exposure from Bank Issuer"/>
         <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_BOND_EXPOSURE_FROM_BANK"/>
         <exceptionAggregationMetadata/>
@@ -891,6 +895,7 @@
           <attribute attributeName="BUT000_PARTNER"/>
         </exceptionAggregation>
         <formula>1</formula>
+        
         
         
       
