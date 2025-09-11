@@ -164,6 +164,9 @@
     <DataSource id="M_TIME_DIMENSION">
       <resourceUri>M_TIME_DIMENSION</resourceUri>
     </DataSource>
+    <DataSource id="TRACV_ACCITEM">
+      <resourceUri>TRACV_ACCITEM</resourceUri>
+    </DataSource>
   </dataSources>
 <snapshotProcedures/>
 <calculationViews>
@@ -1051,7 +1054,13 @@
         <calculatedViewAttribute datatype="DATE" id="Z_HANA_DATE" expressionLanguage="COLUMN_ENGINE">
           <formula> IF(adddays(daydate('$$Z_IP_KEY_DATE$$'),1) =daydate(Now()),adddays(now(),if(weekday(now())=0,-3,-1)),daydate('$$Z_IP_KEY_DATE$$')) </formula>
         </calculatedViewAttribute>
-      </calculatedViewAttributes>
+      
+      <calculatedViewAttribute id="Z_HANA_BANK_UPPERCASE" datatype="NVARCHAR" length="13" expressionLanguage="SQL">
+      
+        <formula>UPPER(&quot;ZTBTRTX00007_BANK&quot;)</formula>
+      
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
       <input node="ZBVTRTX00007"/>
     <filter>DAYDATE(&quot;ZTBTRTX00007_DATE&quot;) =   &quot;Z_HANA_DATE&quot;  AND &quot;ZTBTRTX00007_CURRENT_FLAG&quot; ='1'</filter>
   </calculationView>
@@ -1088,7 +1097,13 @@
         <calculatedViewAttribute datatype="DATE" id="Z_HANA_DATE" expressionLanguage="COLUMN_ENGINE">
           <formula>IF(adddays(daydate('$$Z_IP_KEY_DATE$$'),1) =daydate(Now()),adddays(now(),if(weekday(now())=0,-3,-1)),daydate('$$Z_IP_KEY_DATE$$')) </formula>
         </calculatedViewAttribute>
-      </calculatedViewAttributes>
+      
+      <calculatedViewAttribute id="Z_HANA_BANK_UPPERCASE" datatype="NVARCHAR" length="13" expressionLanguage="SQL">
+      
+        <formula>UPPER(&quot;ZTBTRTX00006_BANK&quot;)</formula>
+      
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
       <input node="ZBVTRTX00006"/>
     <filter>DAYDATE(&quot;ZTBTRTX00006_DATE&quot;)  = &quot;Z_HANA_DATE&quot;  AND &quot;ZTBTRTX00006_CURRENT_FLAG&quot; ='1'</filter>
   </calculationView>
@@ -1119,7 +1134,13 @@
         <calculatedViewAttribute datatype="DATE" id="Z_HANA_DATE" expressionLanguage="COLUMN_ENGINE">
           <formula>IF(adddays(daydate('$$Z_IP_KEY_DATE$$'),1) =daydate(Now()),adddays(now(),if(weekday(now())=0,-3,-1)),daydate('$$Z_IP_KEY_DATE$$')) </formula>
         </calculatedViewAttribute>
-      </calculatedViewAttributes>
+      
+      <calculatedViewAttribute id="Z_HANA_BANK_UPPERCASE" datatype="NVARCHAR" length="13" expressionLanguage="SQL">
+      
+        <formula>UPPER(&quot;ZTBTRTX00008_BANK&quot;)</formula>
+      
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
       <input node="ZBVTRTX00008">
         <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00008_SETTLEMENT_EXPOSURE_EXCEEDS_LIMIT" source="TBVTRTX00008_SETTLEMENT_EXPOSURE_EXCEEDS_LIMIT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00008_TOTAL_TERM_EXPOSURE" source="ZTBRTX00008_TOTAL_TERM_EXPOSURE"/></input>
@@ -2565,6 +2586,28 @@
       <input node="M_TIME_DIMENSION"/>
     <filter>&quot;DATE_SQL&quot; =&quot;Z_HANA_DATE&quot;</filter>
   </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_79" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="TRACV_ACCITEM_ISSUER"/>
+      <viewAttribute id="TRACV_ACCITEM_PAYMENT_DATE"/>
+      <viewAttribute id="TRACV_ACCITEM_DIS_FLOWTYPE"/>
+      <viewAttribute id="TRACV_ACCITEM_ACC_SYMBOL"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="TRACV_ACCITEM"/>
+    <filter>TO_DATE(&quot;TRACV_ACCITEM_PAYMENT_DATE&quot;) &lt;=
+CASE 
+    WHEN ADD_DAYS(TO_DATE('$$Z_IP_KEY_DATE$$'),1) = CURRENT_DATE
+    AND WEEKDAY(CURRENT_DATE) = 0
+    THEN ADD_DAYS(CURRENT_DATE, -3)
+    WHEN ADD_DAYS(TO_DATE('$$Z_IP_KEY_DATE$$'),1) = CURRENT_DATE
+    THEN ADD_DAYS(CURRENT_DATE, -3)
+    ELSE TO_DATE('$$Z_IP_KEY_DATE$$')
+ END 
+ AND &quot;TRACV_ACCITEM_DIS_FLOWTYPE&quot; IN ('SE1000','SE2000','DBT_B001')
+ AND &quot;TRACV_ACCITEM_ACC_SYMBOL&quot; = '1'</filter>
+  </calculationView>
   <calculationView xsi:type="Calculation:UnionView" id="Union_1">
     <descriptions/>
     <viewAttributes>
@@ -3146,6 +3189,8 @@
         <viewAttribute id="ZTBTRTX00007_BANK"/>
       
       <viewAttribute id="ZTBTRTX00007_EMC_CURRENT_EXPOSURES_LC" aggregationType="sum"/>
+    
+      <viewAttribute id="Z_HANA_BANK_UPPERCASE"/>
     </viewAttributes>
     <calculatedViewAttributes/>
     <restrictedViewAttributes/>
@@ -3166,6 +3211,8 @@
         <viewAttribute aggregationType="sum" id="Z_HANA_DEPOSITORY_SUBLIMIT_SETTLEMENT_DEPOSITORY"/>
       
       <viewAttribute id="ZTBTRTX00006_DEPOSITORY_CURRENT_EXPOSURES_L" aggregationType="sum"/>
+    
+      <viewAttribute id="Z_HANA_BANK_UPPERCASE"/>
     </viewAttributes>
     <calculatedViewAttributes/>
     <restrictedViewAttributes/>
@@ -3189,6 +3236,8 @@
         <viewAttribute aggregationType="sum" id="ZTBTRTX00008_SUB_LIMIT_TERM"/>
       
       <viewAttribute id="ZTBTRTX00008_BALTIC_CURRENT_EXPOSURES_LC" aggregationType="sum"/>
+    
+      <viewAttribute id="Z_HANA_BANK_UPPERCASE"/>
     </viewAttributes>
     <calculatedViewAttributes/>
     <restrictedViewAttributes/>
@@ -3964,6 +4013,15 @@
         <value>1</value>
       </rankThreshold>
     </windowFunction>
+  </calculationView>
+  <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_20">
+    <viewAttributes>
+      <viewAttribute id="TRACV_ACCITEM_ISSUER"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT" aggregationType="sum"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <restrictedViewAttributes/>
+    <input node="Projection_79"/>
   </calculationView>
   <calculationView xsi:type="Calculation:ProjectionView" id="Projection_14">
     <descriptions/>
@@ -8130,6 +8188,616 @@ if(&quot;TCURR_H4X_UKURS&quot;!=0, (&quot;VTBFHAPO_BZBETR&quot; / abs(&quot;TCUR
     <joinAttribute name="JOIN$Z_HANA_PRICING_DATE$Z_HANA_PRICING_DATE"/>
     <joinAttribute name="JOIN$VTBFHAZU_DELFZ_E$Z_HANA_FORWARD_DATE"/>
   </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_34" cardinality="C1_N" joinType="leftOuter">
+    <viewAttributes>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BP1012_DATE_TO_E"/>
+      <viewAttribute id="BP1012_DATE_FROM_E"/>
+      <viewAttribute id="BP1012_TIMESTAMP"/>
+      <viewAttribute id="BP1012_DIFTVAL"/>
+      <viewAttribute id="BP1012_DATE_TO"/>
+      <viewAttribute id="BP1012_DATE_FROM"/>
+      <viewAttribute id="BP1012_FLG_PERMIT"/>
+      <viewAttribute id="BP1012_GRADE_BCA"/>
+      <viewAttribute id="BP1012_TENDENCY"/>
+      <viewAttribute id="BP1012_DATE_WHEN"/>
+      <viewAttribute id="BP1012_FLG_DEFAULT"/>
+      <viewAttribute id="BP1012_TEXT"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="BUT000_BPKIND"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_SOURCE"/>
+      <viewAttribute id="BUT000_TITLE"/>
+      <viewAttribute id="BUT000_XDELE"/>
+      <viewAttribute id="BUT000_XBLCK"/>
+      <viewAttribute id="BUT000_AUGRP"/>
+      <viewAttribute id="BUT000_TITLE_LET"/>
+      <viewAttribute id="BUT000_BU_LOGSYS"/>
+      <viewAttribute id="BUT000_CONTACT"/>
+      <viewAttribute id="BUT000_NOT_RELEASED"/>
+      <viewAttribute id="BUT000_NOT_LG_COMPETENT"/>
+      <viewAttribute id="BUT000_PRINT_MODE"/>
+      <viewAttribute id="BUT000_BP_EEW_DUMMY"/>
+      <viewAttribute id="BUT000_NAME_ORG1"/>
+      <viewAttribute id="BUT000_NAME_ORG2"/>
+      <viewAttribute id="BUT000_NAME_ORG3"/>
+      <viewAttribute id="BUT000_NAME_ORG4"/>
+      <viewAttribute id="BUT000_LEGAL_ENTY"/>
+      <viewAttribute id="BUT000_IND_SECTOR"/>
+      <viewAttribute id="BUT000_LEGAL_ORG"/>
+      <viewAttribute id="BUT000_FOUND_DAT"/>
+      <viewAttribute id="BUT000_LIQUID_DAT"/>
+      <viewAttribute id="BUT000_LOCATION_1"/>
+      <viewAttribute id="BUT000_LOCATION_2"/>
+      <viewAttribute id="BUT000_LOCATION_3"/>
+      <viewAttribute id="BUT000_NAME_LAST"/>
+      <viewAttribute id="BUT000_NAME_FIRST"/>
+      <viewAttribute id="BUT000_NAME_LST2"/>
+      <viewAttribute id="BUT000_NAME_LAST2"/>
+      <viewAttribute id="BUT000_NAMEMIDDLE"/>
+      <viewAttribute id="BUT000_TITLE_ACA1"/>
+      <viewAttribute id="BUT000_TITLE_ACA2"/>
+      <viewAttribute id="BUT000_TITLE_ROYL"/>
+      <viewAttribute id="BUT000_PREFIX1"/>
+      <viewAttribute id="BUT000_PREFIX2"/>
+      <viewAttribute id="BUT000_NAME1_TEXT"/>
+      <viewAttribute id="BUT000_NICKNAME"/>
+      <viewAttribute id="BUT000_INITIALS"/>
+      <viewAttribute id="BUT000_NAMEFORMAT"/>
+      <viewAttribute id="BUT000_NAMCOUNTRY"/>
+      <viewAttribute id="BUT000_LANGU_CORR"/>
+      <viewAttribute id="BUT000_XSEXM"/>
+      <viewAttribute id="BUT000_XSEXF"/>
+      <viewAttribute id="BUT000_BIRTHPL"/>
+      <viewAttribute id="BUT000_MARST"/>
+      <viewAttribute id="BUT000_EMPLO"/>
+      <viewAttribute id="BUT000_JOBGR"/>
+      <viewAttribute id="BUT000_NATIO"/>
+      <viewAttribute id="BUT000_CNTAX"/>
+      <viewAttribute id="BUT000_CNDSC"/>
+      <viewAttribute id="BUT000_PERSNUMBER"/>
+      <viewAttribute id="BUT000_XSEXU"/>
+      <viewAttribute id="BUT000_XUBNAME"/>
+      <viewAttribute id="BUT000_BU_LANGU"/>
+      <viewAttribute id="BUT000_BIRTHDT"/>
+      <viewAttribute id="BUT000_DEATHDT"/>
+      <viewAttribute id="BUT000_PERNO"/>
+      <viewAttribute id="BUT000_CHILDREN"/>
+      <viewAttribute id="BUT000_MEM_HOUSE" aggregationType="sum"/>
+      <viewAttribute id="BUT000_PARTGRPTYP"/>
+      <viewAttribute id="BUT000_NAME_GRP1"/>
+      <viewAttribute id="BUT000_NAME_GRP2"/>
+      <viewAttribute id="BUT000_MC_NAME1"/>
+      <viewAttribute id="BUT000_MC_NAME2"/>
+      <viewAttribute id="BUT000_CRUSR"/>
+      <viewAttribute id="BUT000_CRDAT"/>
+      <viewAttribute id="BUT000_CRTIM"/>
+      <viewAttribute id="BUT000_CHUSR"/>
+      <viewAttribute id="BUT000_CHDAT"/>
+      <viewAttribute id="BUT000_CHTIM"/>
+      <viewAttribute id="BUT000_PARTNER_GUID"/>
+      <viewAttribute id="BUT000_ADDRCOMM"/>
+      <viewAttribute id="BUT000_TD_SWITCH"/>
+      <viewAttribute id="BUT000_IS_ORG_CENTRE"/>
+      <viewAttribute id="BUT000_DB_KEY"/>
+      <viewAttribute id="BUT000_VALID_FROM" aggregationType="sum"/>
+      <viewAttribute id="BUT000_VALID_TO" aggregationType="sum"/>
+      <viewAttribute id="BUT000_XPCPT"/>
+      <viewAttribute id="BUT000_NATPERS"/>
+      <viewAttribute id="BUT000_PAR_REL"/>
+      <viewAttribute id="BUT000_BP_SORT"/>
+      <viewAttribute id="BUT000_KBANKS"/>
+      <viewAttribute id="BUT000_KBANKL"/>
+      <viewAttribute id="BUT000_ZSHFUND" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZTE_TO_STTE_RATIO" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZABSTRM_SETTLEMENT_LIMIT" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZSHFUND_PERCENT" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZCHFIABSTMLIMIT" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZDPABSTMLIMIT" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZSETEXPALERT" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZCHTERMSDSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZCHTERMCDPSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZCHSETTLESUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZDPTERMSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZDPSETSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZFITERMSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZEMCTERMSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZEMCSETSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZBALTERMSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZBALSETSUB" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZNONSETTLEMENT"/>
+      <viewAttribute id="BUT000_ZCUSTODIAN"/>
+      <viewAttribute id="BUT000_ZRRBK"/>
+      <viewAttribute id="BUT000_ZHBKID1"/>
+      <viewAttribute id="BUT000_ZHBKID2"/>
+      <viewAttribute id="BUT000_ZHBKID3"/>
+      <viewAttribute id="BUT000_ZHBKID4"/>
+      <viewAttribute id="BUT000_ZHBKID5"/>
+      <viewAttribute id="BUT000_ZHBKID6"/>
+      <viewAttribute id="BUT000_ZHBKID7"/>
+      <viewAttribute id="BUT000_ZHBKID8"/>
+      <viewAttribute id="BUT000_ZHBKID9"/>
+      <viewAttribute id="BUT000_ZHBKID10"/>
+      <viewAttribute id="BUT000_ZBKID2"/>
+      <viewAttribute id="BUT000_ZBKID3"/>
+      <viewAttribute id="BUT000_ZBKID4"/>
+      <viewAttribute id="BUT000_ZBKID5"/>
+      <viewAttribute id="BUT000_ZBKID6"/>
+      <viewAttribute id="BUT000_ZBKID7"/>
+      <viewAttribute id="BUT000_ZBKID8"/>
+      <viewAttribute id="BUT000_ZBKID9"/>
+      <viewAttribute id="BUT000_ZBKID10"/>
+      <viewAttribute id="BUT000_ZSETTLEMENT"/>
+      <viewAttribute id="BUT000_ZRRTERM" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZRRSETTLEMENT" aggregationType="sum"/>
+      <viewAttribute id="BP1012_GRADE_METHOD_MOODY_FSA"/>
+      <viewAttribute id="BP1012_GRADE_METHOD_MOODY_BCA"/>
+      <viewAttribute id="BP1012_GRADE_METHOD_MOODY_LTDR"/>
+      <viewAttribute id="BP1012_PARTNER_BCA"/>
+      <viewAttribute id="BP1012_PARTNER_FSA"/>
+      <viewAttribute id="BP1012_PARTNER_LTDR"/>
+      <viewAttribute id="BP1012_GRADE_LTDR"/>
+      <viewAttribute id="BP1012_GRADE_FSA"/>
+      <viewAttribute id="BUT000_ZCLEARLC_SGXDC" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZCLEARLC_CDP" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZFINLC" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZDEPOLC" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZBALTICLC" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZEMCLC" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZREGION"/>
+      <viewAttribute id="BUT000_ZCNTRCONLIM" aggregationType="sum"/>
+      <viewAttribute id="TRACV_ACCITEM_ISSUER"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT" aggregationType="sum"/>
+      <viewAttribute hidden="true" id="JOIN$BUT000_PARTNER$TRACV_ACCITEM_ISSUER"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_47">
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="BUT000_PARTNER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="BUT000_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_DATE_TO_E" source="BP1012_DATE_TO_E"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_DATE_FROM_E" source="BP1012_DATE_FROM_E"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_TIMESTAMP" source="BP1012_TIMESTAMP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_DIFTVAL" source="BP1012_DIFTVAL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_DATE_TO" source="BP1012_DATE_TO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_DATE_FROM" source="BP1012_DATE_FROM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_FLG_PERMIT" source="BP1012_FLG_PERMIT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_GRADE_BCA" source="BP1012_GRADE_BCA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_TENDENCY" source="BP1012_TENDENCY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_DATE_WHEN" source="BP1012_DATE_WHEN"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_FLG_DEFAULT" source="BP1012_FLG_DEFAULT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_TEXT" source="BP1012_TEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPKIND" source="BUT000_BPKIND"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_GROUP" source="BUT000_BU_GROUP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPEXT" source="BUT000_BPEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_SOURCE" source="BUT000_SOURCE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TITLE" source="BUT000_TITLE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_XDELE" source="BUT000_XDELE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_XBLCK" source="BUT000_XBLCK"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_AUGRP" source="BUT000_AUGRP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TITLE_LET" source="BUT000_TITLE_LET"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_LOGSYS" source="BUT000_BU_LOGSYS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CONTACT" source="BUT000_CONTACT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NOT_RELEASED" source="BUT000_NOT_RELEASED"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NOT_LG_COMPETENT" source="BUT000_NOT_LG_COMPETENT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PRINT_MODE" source="BUT000_PRINT_MODE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BP_EEW_DUMMY" source="BUT000_BP_EEW_DUMMY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_ORG1" source="BUT000_NAME_ORG1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_ORG2" source="BUT000_NAME_ORG2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_ORG3" source="BUT000_NAME_ORG3"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_ORG4" source="BUT000_NAME_ORG4"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_LEGAL_ENTY" source="BUT000_LEGAL_ENTY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_IND_SECTOR" source="BUT000_IND_SECTOR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_LEGAL_ORG" source="BUT000_LEGAL_ORG"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_FOUND_DAT" source="BUT000_FOUND_DAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_LIQUID_DAT" source="BUT000_LIQUID_DAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_LOCATION_1" source="BUT000_LOCATION_1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_LOCATION_2" source="BUT000_LOCATION_2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_LOCATION_3" source="BUT000_LOCATION_3"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_LAST" source="BUT000_NAME_LAST"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_FIRST" source="BUT000_NAME_FIRST"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_LST2" source="BUT000_NAME_LST2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_LAST2" source="BUT000_NAME_LAST2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAMEMIDDLE" source="BUT000_NAMEMIDDLE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TITLE_ACA1" source="BUT000_TITLE_ACA1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TITLE_ACA2" source="BUT000_TITLE_ACA2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TITLE_ROYL" source="BUT000_TITLE_ROYL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PREFIX1" source="BUT000_PREFIX1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PREFIX2" source="BUT000_PREFIX2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME1_TEXT" source="BUT000_NAME1_TEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NICKNAME" source="BUT000_NICKNAME"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_INITIALS" source="BUT000_INITIALS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAMEFORMAT" source="BUT000_NAMEFORMAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAMCOUNTRY" source="BUT000_NAMCOUNTRY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_LANGU_CORR" source="BUT000_LANGU_CORR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_XSEXM" source="BUT000_XSEXM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_XSEXF" source="BUT000_XSEXF"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BIRTHPL" source="BUT000_BIRTHPL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_MARST" source="BUT000_MARST"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_EMPLO" source="BUT000_EMPLO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_JOBGR" source="BUT000_JOBGR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NATIO" source="BUT000_NATIO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CNTAX" source="BUT000_CNTAX"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CNDSC" source="BUT000_CNDSC"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PERSNUMBER" source="BUT000_PERSNUMBER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_XSEXU" source="BUT000_XSEXU"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_XUBNAME" source="BUT000_XUBNAME"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_LANGU" source="BUT000_BU_LANGU"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BIRTHDT" source="BUT000_BIRTHDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_DEATHDT" source="BUT000_DEATHDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PERNO" source="BUT000_PERNO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CHILDREN" source="BUT000_CHILDREN"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_MEM_HOUSE" source="BUT000_MEM_HOUSE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTGRPTYP" source="BUT000_PARTGRPTYP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_GRP1" source="BUT000_NAME_GRP1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NAME_GRP2" source="BUT000_NAME_GRP2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_MC_NAME1" source="BUT000_MC_NAME1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_MC_NAME2" source="BUT000_MC_NAME2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CRUSR" source="BUT000_CRUSR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CRDAT" source="BUT000_CRDAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CRTIM" source="BUT000_CRTIM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CHUSR" source="BUT000_CHUSR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CHDAT" source="BUT000_CHDAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_CHTIM" source="BUT000_CHTIM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER_GUID" source="BUT000_PARTNER_GUID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ADDRCOMM" source="BUT000_ADDRCOMM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TD_SWITCH" source="BUT000_TD_SWITCH"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_IS_ORG_CENTRE" source="BUT000_IS_ORG_CENTRE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_DB_KEY" source="BUT000_DB_KEY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_VALID_FROM" source="BUT000_VALID_FROM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_VALID_TO" source="BUT000_VALID_TO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_XPCPT" source="BUT000_XPCPT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_NATPERS" source="BUT000_NATPERS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PAR_REL" source="BUT000_PAR_REL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BP_SORT" source="BUT000_BP_SORT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_KBANKS" source="BUT000_KBANKS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_KBANKL" source="BUT000_KBANKL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZSHFUND" source="BUT000_ZSHFUND"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZTE_TO_STTE_RATIO" source="BUT000_ZTE_TO_STTE_RATIO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZABSTRM_SETTLEMENT_LIMIT" source="BUT000_ZABSTRM_SETTLEMENT_LIMIT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZSHFUND_PERCENT" source="BUT000_ZSHFUND_PERCENT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCHFIABSTMLIMIT" source="BUT000_ZCHFIABSTMLIMIT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZDPABSTMLIMIT" source="BUT000_ZDPABSTMLIMIT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZSETEXPALERT" source="BUT000_ZSETEXPALERT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCHTERMSDSUB" source="BUT000_ZCHTERMSDSUB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCHTERMCDPSUB" source="BUT000_ZCHTERMCDPSUB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCHSETTLESUB" source="BUT000_ZCHSETTLESUB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZDPTERMSUB" source="BUT000_ZDPTERMSUB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZDPSETSUB" source="BUT000_ZDPSETSUB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZFITERMSUB" source="BUT000_ZFITERMSUB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZEMCTERMSUB" source="BUT000_ZEMCTERMSUB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZEMCSETSUB" source="BUT000_ZEMCSETSUB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBALTERMSUB" source="BUT000_ZBALTERMSUB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBALSETSUB" source="BUT000_ZBALSETSUB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZNONSETTLEMENT" source="BUT000_ZNONSETTLEMENT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCUSTODIAN" source="BUT000_ZCUSTODIAN"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZRRBK" source="BUT000_ZRRBK"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID1" source="BUT000_ZHBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID2" source="BUT000_ZHBKID2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID3" source="BUT000_ZHBKID3"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID4" source="BUT000_ZHBKID4"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID5" source="BUT000_ZHBKID5"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID6" source="BUT000_ZHBKID6"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID7" source="BUT000_ZHBKID7"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID8" source="BUT000_ZHBKID8"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID9" source="BUT000_ZHBKID9"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZHBKID10" source="BUT000_ZHBKID10"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID2" source="BUT000_ZBKID2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID3" source="BUT000_ZBKID3"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID4" source="BUT000_ZBKID4"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID5" source="BUT000_ZBKID5"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID6" source="BUT000_ZBKID6"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID7" source="BUT000_ZBKID7"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID8" source="BUT000_ZBKID8"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID9" source="BUT000_ZBKID9"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID10" source="BUT000_ZBKID10"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZSETTLEMENT" source="BUT000_ZSETTLEMENT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZRRTERM" source="BUT000_ZRRTERM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZRRSETTLEMENT" source="BUT000_ZRRSETTLEMENT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_GRADE_METHOD_MOODY_FSA" source="BP1012_GRADE_METHOD_MOODY_FSA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_GRADE_METHOD_MOODY_BCA" source="BP1012_GRADE_METHOD_MOODY_BCA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_GRADE_METHOD_MOODY_LTDR" source="BP1012_GRADE_METHOD_MOODY_LTDR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_PARTNER_BCA" source="BP1012_PARTNER_BCA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_PARTNER_FSA" source="BP1012_PARTNER_FSA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_PARTNER_LTDR" source="BP1012_PARTNER_LTDR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_GRADE_LTDR" source="BP1012_GRADE_LTDR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_GRADE_FSA" source="BP1012_GRADE_FSA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCLEARLC_SGXDC" source="BUT000_ZCLEARLC_SGXDC"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCLEARLC_CDP" source="BUT000_ZCLEARLC_CDP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZFINLC" source="BUT000_ZFINLC"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZDEPOLC" source="BUT000_ZDEPOLC"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBALTICLC" source="BUT000_ZBALTICLC"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZEMCLC" source="BUT000_ZEMCLC"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZREGION" source="BUT000_ZREGION"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM" source="BUT000_ZCNTRCONLIM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_PARTNER$TRACV_ACCITEM_ISSUER" source="BUT000_PARTNER"/>
+    </input>
+    <input node="Aggregation_20">
+      <mapping xsi:type="Calculation:AttributeMapping" target="TRACV_ACCITEM_ISSUER" source="TRACV_ACCITEM_ISSUER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="TRACV_ACCITEM_LOCAL_AMT" source="TRACV_ACCITEM_LOCAL_AMT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_PARTNER$TRACV_ACCITEM_ISSUER" source="TRACV_ACCITEM_ISSUER"/>
+    </input>
+    <joinAttribute name="JOIN$BUT000_PARTNER$TRACV_ACCITEM_ISSUER"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_26">
+    <descriptions/>
+    <viewAttributes>
+        <viewAttribute id="ACDOCA_WSL"/>
+        <viewAttribute id="ACDOCA_KSL"/>
+        <viewAttribute id="V_T012K_BAM_HBKID"/>
+        <viewAttribute id="TCURR_H4X_UKURS"/>
+        <viewAttribute id="V_T012K_BAM_WAERS"/>
+        <viewAttribute id="ACDOCA_RTCUR"/>
+        <viewAttribute id="ACDOCA_TSL"/>
+        <viewAttribute id="Z_HANA_GDATE"/>
+      </viewAttributes>
+    <calculatedViewAttributes>
+        <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_FINANCE_CASH" length="23" scale="2" expressionLanguage="COLUMN_ENGINE">
+          <formula>Round(if( &quot;ACDOCA_RTCUR&quot;!='SGD',
+if(&quot;TCURR_H4X_UKURS&quot;&gt;0,
+if(&quot;ACDOCA_RTCUR&quot;='JPY',&quot;ACDOCA_TSL&quot;*100,&quot;ACDOCA_WSL&quot;)  *abs(&quot;TCURR_H4X_UKURS&quot;),if(&quot;V_T012K_BAM_WAERS&quot;='JPY',&quot;ACDOCA_TSL&quot;*100,&quot;ACDOCA_TSL&quot;)  /abs(&quot;TCURR_H4X_UKURS&quot;)),&quot;ACDOCA_TSL&quot;),2)
+</formula>
+        </calculatedViewAttribute>
+      </calculatedViewAttributes>
+      <input node="Join_32"/>
+    </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_63">
+    <descriptions/>
+    <viewAttributes>
+        <viewAttribute id="VTBFHAZU_RFHA"/>
+        <viewAttribute id="VTBFHAZU_DELFZ_E"/>
+        <viewAttribute id="VTBFHAZU_BUKRS"/>
+        <viewAttribute id="VTBFHA_KONTRH"/>
+        <viewAttribute id="VTBFHAZU_WLWAERS"/>
+        <viewAttribute id="VTBFHAZU_WFWAERS"/>
+        <viewAttribute id="Z_HANA_BUY_VALUE"/>
+        <viewAttribute id="Z_HANA_BUY_CURRENCY"/>
+        <viewAttribute id="Z_HANA_SELL_VALUE"/>
+        <viewAttribute id="Z_HANA_SELL_CURRENCY"/>
+        <viewAttribute id="Z_HANA_FRD_RATE"/>
+        <viewAttribute id="Z_HANA_PRICING_DATE"/>
+      </viewAttributes>
+    <calculatedViewAttributes/>
+      <input node="Join_22">
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FRD_RATE" source="Z_HANA_FRD_RATE_FIRST"/></input>
+    </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_80">
+    <viewAttributes>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BP1012_DATE_TO_E"/>
+      <viewAttribute id="BP1012_DATE_FROM_E"/>
+      <viewAttribute id="BP1012_TIMESTAMP"/>
+      <viewAttribute id="BP1012_DIFTVAL"/>
+      <viewAttribute id="BP1012_DATE_TO"/>
+      <viewAttribute id="BP1012_DATE_FROM"/>
+      <viewAttribute id="BP1012_FLG_PERMIT"/>
+      <viewAttribute id="BP1012_GRADE_BCA"/>
+      <viewAttribute id="BP1012_TENDENCY"/>
+      <viewAttribute id="BP1012_DATE_WHEN"/>
+      <viewAttribute id="BP1012_FLG_DEFAULT"/>
+      <viewAttribute id="BP1012_TEXT"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="BUT000_BPKIND"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_SOURCE"/>
+      <viewAttribute id="BUT000_TITLE"/>
+      <viewAttribute id="BUT000_XDELE"/>
+      <viewAttribute id="BUT000_XBLCK"/>
+      <viewAttribute id="BUT000_AUGRP"/>
+      <viewAttribute id="BUT000_TITLE_LET"/>
+      <viewAttribute id="BUT000_BU_LOGSYS"/>
+      <viewAttribute id="BUT000_CONTACT"/>
+      <viewAttribute id="BUT000_NOT_RELEASED"/>
+      <viewAttribute id="BUT000_NOT_LG_COMPETENT"/>
+      <viewAttribute id="BUT000_PRINT_MODE"/>
+      <viewAttribute id="BUT000_BP_EEW_DUMMY"/>
+      <viewAttribute id="BUT000_NAME_ORG1"/>
+      <viewAttribute id="BUT000_NAME_ORG2"/>
+      <viewAttribute id="BUT000_NAME_ORG3"/>
+      <viewAttribute id="BUT000_NAME_ORG4"/>
+      <viewAttribute id="BUT000_LEGAL_ENTY"/>
+      <viewAttribute id="BUT000_IND_SECTOR"/>
+      <viewAttribute id="BUT000_LEGAL_ORG"/>
+      <viewAttribute id="BUT000_FOUND_DAT"/>
+      <viewAttribute id="BUT000_LIQUID_DAT"/>
+      <viewAttribute id="BUT000_LOCATION_1"/>
+      <viewAttribute id="BUT000_LOCATION_2"/>
+      <viewAttribute id="BUT000_LOCATION_3"/>
+      <viewAttribute id="BUT000_NAME_LAST"/>
+      <viewAttribute id="BUT000_NAME_FIRST"/>
+      <viewAttribute id="BUT000_NAME_LST2"/>
+      <viewAttribute id="BUT000_NAME_LAST2"/>
+      <viewAttribute id="BUT000_NAMEMIDDLE"/>
+      <viewAttribute id="BUT000_TITLE_ACA1"/>
+      <viewAttribute id="BUT000_TITLE_ACA2"/>
+      <viewAttribute id="BUT000_TITLE_ROYL"/>
+      <viewAttribute id="BUT000_PREFIX1"/>
+      <viewAttribute id="BUT000_PREFIX2"/>
+      <viewAttribute id="BUT000_NAME1_TEXT"/>
+      <viewAttribute id="BUT000_NICKNAME"/>
+      <viewAttribute id="BUT000_INITIALS"/>
+      <viewAttribute id="BUT000_NAMEFORMAT"/>
+      <viewAttribute id="BUT000_NAMCOUNTRY"/>
+      <viewAttribute id="BUT000_LANGU_CORR"/>
+      <viewAttribute id="BUT000_XSEXM"/>
+      <viewAttribute id="BUT000_XSEXF"/>
+      <viewAttribute id="BUT000_BIRTHPL"/>
+      <viewAttribute id="BUT000_MARST"/>
+      <viewAttribute id="BUT000_EMPLO"/>
+      <viewAttribute id="BUT000_JOBGR"/>
+      <viewAttribute id="BUT000_NATIO"/>
+      <viewAttribute id="BUT000_CNTAX"/>
+      <viewAttribute id="BUT000_CNDSC"/>
+      <viewAttribute id="BUT000_PERSNUMBER"/>
+      <viewAttribute id="BUT000_XSEXU"/>
+      <viewAttribute id="BUT000_XUBNAME"/>
+      <viewAttribute id="BUT000_BU_LANGU"/>
+      <viewAttribute id="BUT000_BIRTHDT"/>
+      <viewAttribute id="BUT000_DEATHDT"/>
+      <viewAttribute id="BUT000_PERNO"/>
+      <viewAttribute id="BUT000_CHILDREN"/>
+      <viewAttribute id="BUT000_MEM_HOUSE"/>
+      <viewAttribute id="BUT000_PARTGRPTYP"/>
+      <viewAttribute id="BUT000_NAME_GRP1"/>
+      <viewAttribute id="BUT000_NAME_GRP2"/>
+      <viewAttribute id="BUT000_MC_NAME1"/>
+      <viewAttribute id="BUT000_MC_NAME2"/>
+      <viewAttribute id="BUT000_CRUSR"/>
+      <viewAttribute id="BUT000_CRDAT"/>
+      <viewAttribute id="BUT000_CRTIM"/>
+      <viewAttribute id="BUT000_CHUSR"/>
+      <viewAttribute id="BUT000_CHDAT"/>
+      <viewAttribute id="BUT000_CHTIM"/>
+      <viewAttribute id="BUT000_PARTNER_GUID"/>
+      <viewAttribute id="BUT000_ADDRCOMM"/>
+      <viewAttribute id="BUT000_TD_SWITCH"/>
+      <viewAttribute id="BUT000_IS_ORG_CENTRE"/>
+      <viewAttribute id="BUT000_DB_KEY"/>
+      <viewAttribute id="BUT000_VALID_FROM"/>
+      <viewAttribute id="BUT000_VALID_TO"/>
+      <viewAttribute id="BUT000_XPCPT"/>
+      <viewAttribute id="BUT000_NATPERS"/>
+      <viewAttribute id="BUT000_PAR_REL"/>
+      <viewAttribute id="BUT000_BP_SORT"/>
+      <viewAttribute id="BUT000_KBANKS"/>
+      <viewAttribute id="BUT000_KBANKL"/>
+      <viewAttribute id="BUT000_ZSHFUND"/>
+      <viewAttribute id="BUT000_ZTE_TO_STTE_RATIO"/>
+      <viewAttribute id="BUT000_ZABSTRM_SETTLEMENT_LIMIT"/>
+      <viewAttribute id="BUT000_ZSHFUND_PERCENT"/>
+      <viewAttribute id="BUT000_ZCHFIABSTMLIMIT"/>
+      <viewAttribute id="BUT000_ZDPABSTMLIMIT"/>
+      <viewAttribute id="BUT000_ZSETEXPALERT"/>
+      <viewAttribute id="BUT000_ZCHTERMSDSUB"/>
+      <viewAttribute id="BUT000_ZCHTERMCDPSUB"/>
+      <viewAttribute id="BUT000_ZCHSETTLESUB"/>
+      <viewAttribute id="BUT000_ZDPTERMSUB"/>
+      <viewAttribute id="BUT000_ZDPSETSUB"/>
+      <viewAttribute id="BUT000_ZFITERMSUB"/>
+      <viewAttribute id="BUT000_ZEMCTERMSUB"/>
+      <viewAttribute id="BUT000_ZEMCSETSUB"/>
+      <viewAttribute id="BUT000_ZBALTERMSUB"/>
+      <viewAttribute id="BUT000_ZBALSETSUB"/>
+      <viewAttribute id="BUT000_ZNONSETTLEMENT"/>
+      <viewAttribute id="BUT000_ZCUSTODIAN"/>
+      <viewAttribute id="BUT000_ZRRBK"/>
+      <viewAttribute id="BUT000_ZHBKID1"/>
+      <viewAttribute id="BUT000_ZHBKID2"/>
+      <viewAttribute id="BUT000_ZHBKID3"/>
+      <viewAttribute id="BUT000_ZHBKID4"/>
+      <viewAttribute id="BUT000_ZHBKID5"/>
+      <viewAttribute id="BUT000_ZHBKID6"/>
+      <viewAttribute id="BUT000_ZHBKID7"/>
+      <viewAttribute id="BUT000_ZHBKID8"/>
+      <viewAttribute id="BUT000_ZHBKID9"/>
+      <viewAttribute id="BUT000_ZHBKID10"/>
+      <viewAttribute id="BUT000_ZBKID2"/>
+      <viewAttribute id="BUT000_ZBKID3"/>
+      <viewAttribute id="BUT000_ZBKID4"/>
+      <viewAttribute id="BUT000_ZBKID5"/>
+      <viewAttribute id="BUT000_ZBKID6"/>
+      <viewAttribute id="BUT000_ZBKID7"/>
+      <viewAttribute id="BUT000_ZBKID8"/>
+      <viewAttribute id="BUT000_ZBKID9"/>
+      <viewAttribute id="BUT000_ZBKID10"/>
+      <viewAttribute id="BUT000_ZSETTLEMENT"/>
+      <viewAttribute id="BUT000_ZRRTERM"/>
+      <viewAttribute id="BUT000_ZRRSETTLEMENT"/>
+      <viewAttribute id="BP1012_GRADE_METHOD_MOODY_FSA"/>
+      <viewAttribute id="BP1012_GRADE_METHOD_MOODY_BCA"/>
+      <viewAttribute id="BP1012_GRADE_METHOD_MOODY_LTDR"/>
+      <viewAttribute id="BP1012_PARTNER_BCA"/>
+      <viewAttribute id="BP1012_PARTNER_FSA"/>
+      <viewAttribute id="BP1012_PARTNER_LTDR"/>
+      <viewAttribute id="BP1012_GRADE_LTDR"/>
+      <viewAttribute id="BP1012_GRADE_FSA"/>
+      <viewAttribute id="BUT000_ZCLEARLC_SGXDC"/>
+      <viewAttribute id="BUT000_ZCLEARLC_CDP"/>
+      <viewAttribute id="BUT000_ZFINLC"/>
+      <viewAttribute id="BUT000_ZDEPOLC"/>
+      <viewAttribute id="BUT000_ZBALTICLC"/>
+      <viewAttribute id="BUT000_ZEMCLC"/>
+      <viewAttribute id="BUT000_ZLCLIMIT"/>
+      <viewAttribute id="BUT000_ZREGION"/>
+      <viewAttribute id="BUT000_ZCNTRCONLIM"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Join_34"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_1">
+    <descriptions/>
+    <viewAttributes>
+        <viewAttribute id="V_T012K_BAM_HBKID"/>
+        <viewAttribute aggregationType="sum" id="Z_HANA_FINANCE_CASH"/>
+        <viewAttribute aggregationType="sum" id="ACDOCA_KSL"/>
+      </viewAttributes>
+    <calculatedViewAttributes/>
+    <restrictedViewAttributes/>
+      <input node="Projection_26"/>
+    </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_27" cardinality="C1_N" joinType="leftOuter">
+    <descriptions/>
+    <viewAttributes>
+        <viewAttribute id="VTBFHAZU_RFHA"/>
+        <viewAttribute id="VTBFHAZU_WFWAERS"/>
+        <viewAttribute id="VTBFHAZU_WLWAERS"/>
+        <viewAttribute id="VTBFHA_KONTRH"/>
+        <viewAttribute id="VTBFHAZU_BUKRS"/>
+        <viewAttribute id="Z_HANA_PRICING_DATE"/>
+        <viewAttribute id="Z_HANA_FRD_RATE"/>
+        <viewAttribute id="Z_HANA_SELL_CURRENCY"/>
+        <viewAttribute id="Z_HANA_SELL_VALUE"/>
+        <viewAttribute id="Z_HANA_BUY_CURRENCY"/>
+        <viewAttribute id="Z_HANA_BUY_VALUE"/>
+        <viewAttribute id="Z_HANA_FRD_RATE_SECOND"/>
+      <viewAttribute hidden="true" id="JOIN$VTBFHAZU_WFWAERS$ZTBTRMD00001_FROM_CURRENCY"/>
+      <viewAttribute hidden="true" id="JOIN$VTBFHAZU_WLWAERS$ZTBTRMD00001_TO_CURRENCY"/>
+      <viewAttribute hidden="true" id="JOIN$Z_HANA_PRICING_DATE$Z_HANA_PRICING_DATE"/>
+      <viewAttribute hidden="true" id="JOIN$VTBFHAZU_DELFZ_E$Z_HANA_FORWARD_DATE"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+      <input node="Projection_63">
+        <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_RFHA" source="VTBFHAZU_RFHA"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_WFWAERS" source="VTBFHAZU_WFWAERS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_WLWAERS" source="VTBFHAZU_WLWAERS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_KONTRH" source="VTBFHA_KONTRH"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_BUKRS" source="VTBFHAZU_BUKRS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_PRICING_DATE" source="Z_HANA_PRICING_DATE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FRD_RATE" source="Z_HANA_FRD_RATE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_SELL_CURRENCY" source="Z_HANA_SELL_CURRENCY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_SELL_VALUE" source="Z_HANA_SELL_VALUE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_BUY_CURRENCY" source="Z_HANA_BUY_CURRENCY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_BUY_VALUE" source="Z_HANA_BUY_VALUE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_WFWAERS$ZTBTRMD00001_FROM_CURRENCY" source="VTBFHAZU_WFWAERS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_WLWAERS$ZTBTRMD00001_TO_CURRENCY" source="VTBFHAZU_WLWAERS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$Z_HANA_PRICING_DATE$Z_HANA_PRICING_DATE" source="Z_HANA_PRICING_DATE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_DELFZ_E$Z_HANA_FORWARD_DATE" source="VTBFHAZU_DELFZ_E"/>
+      </input>
+      <input node="Projection_54">
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FRD_RATE_SECOND" source="Z_HANA_FRD_RATE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_WFWAERS$ZTBTRMD00001_FROM_CURRENCY" source="ZTBTRMD00001_FROM_CURRENCY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_WLWAERS$ZTBTRMD00001_TO_CURRENCY" source="ZTBTRMD00001_TO_CURRENCY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$Z_HANA_PRICING_DATE$Z_HANA_PRICING_DATE" source="Z_HANA_PRICING_DATE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_DELFZ_E$Z_HANA_FORWARD_DATE" source="Z_HANA_FORWARD_DATE"/>
+      </input>
+    <joinAttribute name="JOIN$VTBFHAZU_WFWAERS$ZTBTRMD00001_FROM_CURRENCY"/>
+    <joinAttribute name="JOIN$VTBFHAZU_WLWAERS$ZTBTRMD00001_TO_CURRENCY"/>
+    <joinAttribute name="JOIN$Z_HANA_PRICING_DATE$Z_HANA_PRICING_DATE"/>
+    <joinAttribute name="JOIN$VTBFHAZU_DELFZ_E$Z_HANA_FORWARD_DATE"/>
+  </calculationView>
   <calculationView xsi:type="Calculation:JoinView" id="Join_1" cardinality="C1_N" joinType="leftOuter">
     <descriptions/>
     <viewAttributes>
@@ -8310,10 +8978,11 @@ if(&quot;TCURR_H4X_UKURS&quot;!=0, (&quot;VTBFHAPO_BZBETR&quot; / abs(&quot;TCUR
       <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
       <viewAttribute id="BUT000_ZREGION"/>
       <viewAttribute id="BUT000_ZCNTRCONLIM" aggregationType="sum"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT" aggregationType="sum"/>
       <viewAttribute hidden="true" id="JOIN$BUT000_ZBKID1$ZBVTRTX00005_BANK"/>
     </viewAttributes>
     <calculatedViewAttributes/>
-      <input node="Projection_47">
+      <input node="Projection_80">
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="BUT000_PARTNER"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="BUT000_TYPE"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_DATE_TO_E" source="BP1012_DATE_TO_E"/>
@@ -8475,6 +9144,7 @@ if(&quot;TCURR_H4X_UKURS&quot;!=0, (&quot;VTBFHAPO_BZBETR&quot; / abs(&quot;TCUR
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZREGION" source="BUT000_ZREGION"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM" source="BUT000_ZCNTRCONLIM"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="TRACV_ACCITEM_LOCAL_AMT" source="TRACV_ACCITEM_LOCAL_AMT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$ZBVTRTX00005_BANK" source="BUT000_ZBKID1"/>
       </input>
       <input node="Aggregation_15">
@@ -8498,47 +9168,51 @@ if(&quot;TCURR_H4X_UKURS&quot;!=0, (&quot;VTBFHAPO_BZBETR&quot; / abs(&quot;TCUR
       </input>
     <joinAttribute name="JOIN$BUT000_ZBKID1$ZBVTRTX00005_BANK"/>
   </calculationView>
-  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_26">
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_38">
     <descriptions/>
     <viewAttributes>
-        <viewAttribute id="ACDOCA_WSL"/>
-        <viewAttribute id="ACDOCA_KSL"/>
+        <viewAttribute id="Z_HANA_FINANCE_CASH"/>
         <viewAttribute id="V_T012K_BAM_HBKID"/>
-        <viewAttribute id="TCURR_H4X_UKURS"/>
-        <viewAttribute id="V_T012K_BAM_WAERS"/>
-        <viewAttribute id="ACDOCA_RTCUR"/>
-        <viewAttribute id="ACDOCA_TSL"/>
-        <viewAttribute id="Z_HANA_GDATE"/>
+        <viewAttribute id="ACDOCA_KSL"/>
       </viewAttributes>
-    <calculatedViewAttributes>
-        <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_FINANCE_CASH" length="23" scale="2" expressionLanguage="COLUMN_ENGINE">
-          <formula>Round(if( &quot;ACDOCA_RTCUR&quot;!='SGD',
-if(&quot;TCURR_H4X_UKURS&quot;&gt;0,
-if(&quot;ACDOCA_RTCUR&quot;='JPY',&quot;ACDOCA_TSL&quot;*100,&quot;ACDOCA_WSL&quot;)  *abs(&quot;TCURR_H4X_UKURS&quot;),if(&quot;V_T012K_BAM_WAERS&quot;='JPY',&quot;ACDOCA_TSL&quot;*100,&quot;ACDOCA_TSL&quot;)  /abs(&quot;TCURR_H4X_UKURS&quot;)),&quot;ACDOCA_TSL&quot;),2)
-</formula>
-        </calculatedViewAttribute>
-      </calculatedViewAttributes>
-      <input node="Join_32"/>
+    <calculatedViewAttributes/>
+      <input node="Aggregation_1"/>
     </calculationView>
-  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_63">
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_56">
     <descriptions/>
     <viewAttributes>
         <viewAttribute id="VTBFHAZU_RFHA"/>
-        <viewAttribute id="VTBFHAZU_DELFZ_E"/>
-        <viewAttribute id="VTBFHAZU_BUKRS"/>
-        <viewAttribute id="VTBFHA_KONTRH"/>
-        <viewAttribute id="VTBFHAZU_WLWAERS"/>
         <viewAttribute id="VTBFHAZU_WFWAERS"/>
-        <viewAttribute id="Z_HANA_BUY_VALUE"/>
-        <viewAttribute id="Z_HANA_BUY_CURRENCY"/>
-        <viewAttribute id="Z_HANA_SELL_VALUE"/>
-        <viewAttribute id="Z_HANA_SELL_CURRENCY"/>
-        <viewAttribute id="Z_HANA_FRD_RATE"/>
+        <viewAttribute id="VTBFHAZU_WLWAERS"/>
+        <viewAttribute id="VTBFHA_KONTRH"/>
+        <viewAttribute id="VTBFHAZU_BUKRS"/>
         <viewAttribute id="Z_HANA_PRICING_DATE"/>
+        <viewAttribute id="Z_HANA_FRD_RATE_FIRST"/>
+        <viewAttribute id="Z_HANA_SELL_CURRENCY"/>
+        <viewAttribute id="Z_HANA_SELL_VALUE"/>
+        <viewAttribute id="Z_HANA_BUY_CURRENCY"/>
+        <viewAttribute id="Z_HANA_BUY_VALUE"/>
+        <viewAttribute id="Z_HANA_FRD_RATE_SECOND"/>
       </viewAttributes>
-    <calculatedViewAttributes/>
-      <input node="Join_22">
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FRD_RATE" source="Z_HANA_FRD_RATE_FIRST"/></input>
+    <calculatedViewAttributes>
+        <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_HEDGE_AMOUNT" length="23" scale="2" expressionLanguage="COLUMN_ENGINE">
+          <formula>Round(
+if(&quot;VTBFHAZU_BUKRS&quot;='3030',
+if(&quot;Z_HANA_BUY_CURRENCY&quot;='JPY' OR &quot;Z_HANA_SELL_CURRENCY&quot; ='JPY',if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'SGD'),&quot;Z_HANA_SELL_VALUE&quot;*-1,&quot;Z_HANA_BUY_VALUE&quot;)*100,if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'SGD'),&quot;Z_HANA_SELL_VALUE&quot;*-1,&quot;Z_HANA_BUY_VALUE&quot;)),
+if(&quot;Z_HANA_BUY_CURRENCY&quot;='JPY' OR &quot;Z_HANA_SELL_CURRENCY&quot; ='JPY',if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_SELL_VALUE&quot;*-1,&quot;Z_HANA_BUY_VALUE&quot;)*100,if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_SELL_VALUE&quot;*-1,&quot;Z_HANA_BUY_VALUE&quot;))),2)</formula>
+        </calculatedViewAttribute>
+        <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_REPORTING_AMOUNT" length="23" scale="2" expressionLanguage="COLUMN_ENGINE">
+          <formula>Round(
+if(&quot;VTBFHAZU_BUKRS&quot;='3030',
+if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'SGD'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(in(&quot;Z_HANA_SELL_CURRENCY&quot;,'SGD'),&quot;Z_HANA_SELL_VALUE&quot;,0)),
+if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(in(&quot;Z_HANA_SELL_CURRENCY&quot;,'GBP'),&quot;Z_HANA_SELL_VALUE&quot;,0))),2)</formula>
+        </calculatedViewAttribute>
+        <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_FRD_RATE" length="23" scale="6" expressionLanguage="COLUMN_ENGINE">
+          <formula>Round((if(IsNull(&quot;Z_HANA_FRD_RATE_FIRST&quot;),&quot;Z_HANA_FRD_RATE_SECOND&quot;,&quot;Z_HANA_FRD_RATE_FIRST&quot;)),6)</formula>
+        </calculatedViewAttribute>
+      </calculatedViewAttributes>
+      <input node="Join_27">
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FRD_RATE_FIRST" source="Z_HANA_FRD_RATE"/></input>
     </calculationView>
   <calculationView xsi:type="Calculation:ProjectionView" id="Projection_16">
     <descriptions/>
@@ -8723,6 +9397,8 @@ if(&quot;ACDOCA_RTCUR&quot;='JPY',&quot;ACDOCA_TSL&quot;*100,&quot;ACDOCA_WSL&qu
       <viewAttribute id="BUT000_ZREGION"/>
     
       <viewAttribute id="BUT000_ZCNTRCONLIM"/>
+    
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT"/>
     </viewAttributes>
     <calculatedViewAttributes/>
       <input node="Join_1">
@@ -8742,66 +9418,69 @@ if(&quot;ACDOCA_RTCUR&quot;='JPY',&quot;ACDOCA_TSL&quot;*100,&quot;ACDOCA_WSL&qu
         <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00005_SGD" source="ZBVTRTX00005_SGD"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00005_DATE_E" source="ZBVTRTX00005_DATE_E"/></input>
     </calculationView>
-  <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_1">
+  <calculationView xsi:type="Calculation:JoinView" id="Join_30" cardinality="C1_N" joinType="leftOuter">
     <descriptions/>
     <viewAttributes>
+        <viewAttribute id="ACDOCA_KSL"/>
         <viewAttribute id="V_T012K_BAM_HBKID"/>
-        <viewAttribute aggregationType="sum" id="Z_HANA_FINANCE_CASH"/>
-        <viewAttribute aggregationType="sum" id="ACDOCA_KSL"/>
-      </viewAttributes>
-    <calculatedViewAttributes/>
-    <restrictedViewAttributes/>
-      <input node="Projection_26"/>
-    </calculationView>
-  <calculationView xsi:type="Calculation:JoinView" id="Join_27" cardinality="C1_N" joinType="leftOuter">
-    <descriptions/>
-    <viewAttributes>
-        <viewAttribute id="VTBFHAZU_RFHA"/>
-        <viewAttribute id="VTBFHAZU_WFWAERS"/>
-        <viewAttribute id="VTBFHAZU_WLWAERS"/>
-        <viewAttribute id="VTBFHA_KONTRH"/>
-        <viewAttribute id="VTBFHAZU_BUKRS"/>
-        <viewAttribute id="Z_HANA_PRICING_DATE"/>
-        <viewAttribute id="Z_HANA_FRD_RATE"/>
-        <viewAttribute id="Z_HANA_SELL_CURRENCY"/>
-        <viewAttribute id="Z_HANA_SELL_VALUE"/>
-        <viewAttribute id="Z_HANA_BUY_CURRENCY"/>
-        <viewAttribute id="Z_HANA_BUY_VALUE"/>
-        <viewAttribute id="Z_HANA_FRD_RATE_SECOND"/>
-      <viewAttribute hidden="true" id="JOIN$VTBFHAZU_WFWAERS$ZTBTRMD00001_FROM_CURRENCY"/>
-      <viewAttribute hidden="true" id="JOIN$VTBFHAZU_WLWAERS$ZTBTRMD00001_TO_CURRENCY"/>
-      <viewAttribute hidden="true" id="JOIN$Z_HANA_PRICING_DATE$Z_HANA_PRICING_DATE"/>
-      <viewAttribute hidden="true" id="JOIN$VTBFHAZU_DELFZ_E$Z_HANA_FORWARD_DATE"/>
+        <viewAttribute id="Z_HANA_FINANCE_CASH"/>
+        <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute hidden="true" id="JOIN$Z_HANA_ZHBKID$V_T012K_BAM_HBKID"/>
     </viewAttributes>
     <calculatedViewAttributes/>
-      <input node="Projection_63">
+      <input node="Projection_14">
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$Z_HANA_ZHBKID$V_T012K_BAM_HBKID" source="Z_HANA_ZHBKID"/>
+      </input>
+      <input node="Projection_38">
+        <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCA_KSL" source="ACDOCA_KSL"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_HBKID" source="V_T012K_BAM_HBKID"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FINANCE_CASH" source="Z_HANA_FINANCE_CASH"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$Z_HANA_ZHBKID$V_T012K_BAM_HBKID" source="V_T012K_BAM_HBKID"/>
+      </input>
+    <joinAttribute name="JOIN$Z_HANA_ZHBKID$V_T012K_BAM_HBKID"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_23" cardinality="C1_N" joinType="leftOuter">
+    <descriptions/>
+    <viewAttributes>
+        <viewAttribute id="TCURR_H4X_UKURS"/>
+        <viewAttribute id="VTBFHAZU_RFHA"/>
+        <viewAttribute id="VTBFHAZU_BUKRS"/>
+        <viewAttribute id="VTBFHA_KONTRH"/>
+        <viewAttribute id="VTBFHAZU_WLWAERS"/>
+        <viewAttribute id="VTBFHAZU_WFWAERS"/>
+        <viewAttribute id="Z_HANA_BUY_VALUE"/>
+        <viewAttribute id="Z_HANA_BUY_CURRENCY"/>
+        <viewAttribute id="Z_HANA_SELL_VALUE"/>
+        <viewAttribute id="Z_HANA_SELL_CURRENCY"/>
+        <viewAttribute id="Z_HANA_HEDGE_AMOUNT"/>
+        <viewAttribute id="Z_HANA_REPORTING_CURRENCY"/>
+        <viewAttribute id="Z_HANA_FRD_RATE"/>
+        <viewAttribute id="Z_HANA_BUKRS"/>
+      <viewAttribute hidden="true" id="JOIN$VTBFHAZU_BUKRS$Z_HANA_BUKRS"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+      <input node="Projection_56">
         <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_RFHA" source="VTBFHAZU_RFHA"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_WFWAERS" source="VTBFHAZU_WFWAERS"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_WLWAERS" source="VTBFHAZU_WLWAERS"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_KONTRH" source="VTBFHA_KONTRH"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_BUKRS" source="VTBFHAZU_BUKRS"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_PRICING_DATE" source="Z_HANA_PRICING_DATE"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FRD_RATE" source="Z_HANA_FRD_RATE"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_SELL_CURRENCY" source="Z_HANA_SELL_CURRENCY"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_SELL_VALUE" source="Z_HANA_SELL_VALUE"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_BUY_CURRENCY" source="Z_HANA_BUY_CURRENCY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_KONTRH" source="VTBFHA_KONTRH"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_WLWAERS" source="VTBFHAZU_WLWAERS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_WFWAERS" source="VTBFHAZU_WFWAERS"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_BUY_VALUE" source="Z_HANA_BUY_VALUE"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_WFWAERS$ZTBTRMD00001_FROM_CURRENCY" source="VTBFHAZU_WFWAERS"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_WLWAERS$ZTBTRMD00001_TO_CURRENCY" source="VTBFHAZU_WLWAERS"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$Z_HANA_PRICING_DATE$Z_HANA_PRICING_DATE" source="Z_HANA_PRICING_DATE"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_DELFZ_E$Z_HANA_FORWARD_DATE" source="VTBFHAZU_DELFZ_E"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_BUY_CURRENCY" source="Z_HANA_BUY_CURRENCY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_SELL_VALUE" source="Z_HANA_SELL_VALUE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_SELL_CURRENCY" source="Z_HANA_SELL_CURRENCY"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_HEDGE_AMOUNT" source="Z_HANA_HEDGE_AMOUNT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_REPORTING_CURRENCY" source="Z_HANA_REPORTING_AMOUNT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FRD_RATE" source="Z_HANA_FRD_RATE"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_BUKRS$Z_HANA_BUKRS" source="VTBFHAZU_BUKRS"/>
       </input>
-      <input node="Projection_54">
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FRD_RATE_SECOND" source="Z_HANA_FRD_RATE"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_WFWAERS$ZTBTRMD00001_FROM_CURRENCY" source="ZTBTRMD00001_FROM_CURRENCY"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_WLWAERS$ZTBTRMD00001_TO_CURRENCY" source="ZTBTRMD00001_TO_CURRENCY"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$Z_HANA_PRICING_DATE$Z_HANA_PRICING_DATE" source="Z_HANA_PRICING_DATE"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_DELFZ_E$Z_HANA_FORWARD_DATE" source="Z_HANA_FORWARD_DATE"/>
+      <input node="Projection_65">
+        <mapping xsi:type="Calculation:AttributeMapping" target="TCURR_H4X_UKURS" source="TCURR_H4X_UKURS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_BUKRS" source="Z_HANA_BUKRS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_BUKRS$Z_HANA_BUKRS" source="Z_HANA_BUKRS"/>
       </input>
-    <joinAttribute name="JOIN$VTBFHAZU_WFWAERS$ZTBTRMD00001_FROM_CURRENCY"/>
-    <joinAttribute name="JOIN$VTBFHAZU_WLWAERS$ZTBTRMD00001_TO_CURRENCY"/>
-    <joinAttribute name="JOIN$Z_HANA_PRICING_DATE$Z_HANA_PRICING_DATE"/>
-    <joinAttribute name="JOIN$VTBFHAZU_DELFZ_E$Z_HANA_FORWARD_DATE"/>
+    <joinAttribute name="JOIN$VTBFHAZU_BUKRS$Z_HANA_BUKRS"/>
   </calculationView>
   <calculationView xsi:type="Calculation:JoinView" id="Join_3" cardinality="C1_N" joinType="leftOuter">
     <descriptions/>
@@ -8996,7 +9675,8 @@ if(&quot;ACDOCA_RTCUR&quot;='JPY',&quot;ACDOCA_TSL&quot;*100,&quot;ACDOCA_WSL&qu
       <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
       <viewAttribute id="BUT000_ZREGION"/>
       <viewAttribute id="BUT000_ZCNTRCONLIM" aggregationType="sum"/>
-      <viewAttribute hidden="true" id="JOIN$BUT000_ZBKID1$ZTBTRTX00007_BANK"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT" aggregationType="sum"/>
+      <viewAttribute hidden="true" id="JOIN$BUT000_ZBKID1$Z_HANA_BANK_UPPERCASE"/>
     </viewAttributes>
     <calculatedViewAttributes/>
       <input node="Projection_16">
@@ -9176,7 +9856,8 @@ if(&quot;ACDOCA_RTCUR&quot;='JPY',&quot;ACDOCA_TSL&quot;*100,&quot;ACDOCA_WSL&qu
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZREGION" source="BUT000_ZREGION"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM" source="BUT000_ZCNTRCONLIM"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$ZTBTRTX00007_BANK" source="BUT000_ZBKID1"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="TRACV_ACCITEM_LOCAL_AMT" source="TRACV_ACCITEM_LOCAL_AMT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$Z_HANA_BANK_UPPERCASE" source="BUT000_ZBKID1"/>
       </input>
       <input node="Aggregation_13">
         <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00007_BANK_COUNTERPARTY" source="ZTBTRTX00007_BANK_COUNTERPARTY"/>
@@ -9193,56 +9874,60 @@ if(&quot;ACDOCA_RTCUR&quot;='JPY',&quot;ACDOCA_TSL&quot;*100,&quot;ACDOCA_WSL&qu
         <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00007_SUB_LIMIT_TERM" source="ZTBTRTX00007_SUB_LIMIT_TERM"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00007_BANK" source="ZTBTRTX00007_BANK"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00007_EMC_CURRENT_EXPOSURES_LC" source="ZTBTRTX00007_EMC_CURRENT_EXPOSURES_LC"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$ZTBTRTX00007_BANK" source="ZTBTRTX00007_BANK"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$Z_HANA_BANK_UPPERCASE" source="Z_HANA_BANK_UPPERCASE"/>
       </input>
-    <joinAttribute name="JOIN$BUT000_ZBKID1$ZTBTRTX00007_BANK"/>
+    <joinAttribute name="JOIN$BUT000_ZBKID1$Z_HANA_BANK_UPPERCASE"/>
   </calculationView>
-  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_38">
+  <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_9">
     <descriptions/>
     <viewAttributes>
-        <viewAttribute id="Z_HANA_FINANCE_CASH"/>
-        <viewAttribute id="V_T012K_BAM_HBKID"/>
-        <viewAttribute id="ACDOCA_KSL"/>
+        <viewAttribute aggregationType="sum" id="Z_HANA_FINANCE_CASH"/>
+        <viewAttribute aggregationType="sum" id="ACDOCA_KSL"/>
+        <viewAttribute id="BUT000_ZBKID1"/>
       </viewAttributes>
     <calculatedViewAttributes/>
-      <input node="Aggregation_1"/>
+    <restrictedViewAttributes/>
+      <input node="Join_30"/>
     </calculationView>
-  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_56">
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_58" filterExpressionLanguage="COLUMN_ENGINE">
     <descriptions/>
     <viewAttributes>
         <viewAttribute id="VTBFHAZU_RFHA"/>
-        <viewAttribute id="VTBFHAZU_WFWAERS"/>
         <viewAttribute id="VTBFHAZU_WLWAERS"/>
-        <viewAttribute id="VTBFHA_KONTRH"/>
+        <viewAttribute id="VTBFHAZU_WFWAERS"/>
         <viewAttribute id="VTBFHAZU_BUKRS"/>
-        <viewAttribute id="Z_HANA_PRICING_DATE"/>
-        <viewAttribute id="Z_HANA_FRD_RATE_FIRST"/>
+        <viewAttribute id="VTBFHA_KONTRH"/>
+        <viewAttribute id="TCURR_H4X_UKURS"/>
         <viewAttribute id="Z_HANA_SELL_CURRENCY"/>
         <viewAttribute id="Z_HANA_SELL_VALUE"/>
         <viewAttribute id="Z_HANA_BUY_CURRENCY"/>
         <viewAttribute id="Z_HANA_BUY_VALUE"/>
-        <viewAttribute id="Z_HANA_FRD_RATE_SECOND"/>
+        <viewAttribute id="Z_HANA_HEDGE_AMOUNT"/>
+        <viewAttribute id="Z_HANA_REPORTING_CURRENCY"/>
+        <viewAttribute id="Z_HANA_FRD_RATE"/>
       </viewAttributes>
     <calculatedViewAttributes>
-        <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_HEDGE_AMOUNT" length="23" scale="2" expressionLanguage="COLUMN_ENGINE">
-          <formula>Round(
-if(&quot;VTBFHAZU_BUKRS&quot;='3030',
-if(&quot;Z_HANA_BUY_CURRENCY&quot;='JPY' OR &quot;Z_HANA_SELL_CURRENCY&quot; ='JPY',if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'SGD'),&quot;Z_HANA_SELL_VALUE&quot;*-1,&quot;Z_HANA_BUY_VALUE&quot;)*100,if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'SGD'),&quot;Z_HANA_SELL_VALUE&quot;*-1,&quot;Z_HANA_BUY_VALUE&quot;)),
-if(&quot;Z_HANA_BUY_CURRENCY&quot;='JPY' OR &quot;Z_HANA_SELL_CURRENCY&quot; ='JPY',if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_SELL_VALUE&quot;*-1,&quot;Z_HANA_BUY_VALUE&quot;)*100,if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_SELL_VALUE&quot;*-1,&quot;Z_HANA_BUY_VALUE&quot;))),2)</formula>
+        <calculatedViewAttribute datatype="NVARCHAR" id="Z_HANA_HEDGE_CURRENCY" length="3" expressionLanguage="COLUMN_ENGINE">
+          <formula>if(&quot;VTBFHAZU_BUKRS&quot;='3060',if( &quot;Z_HANA_BUY_CURRENCY&quot; ='GBP', &quot;Z_HANA_SELL_CURRENCY&quot;, &quot;Z_HANA_BUY_CURRENCY&quot;)
+,if(&quot;Z_HANA_BUY_CURRENCY&quot;='SGD',&quot;Z_HANA_SELL_CURRENCY&quot;,&quot;Z_HANA_BUY_CURRENCY&quot;))
+
+</formula>
         </calculatedViewAttribute>
-        <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_REPORTING_AMOUNT" length="23" scale="2" expressionLanguage="COLUMN_ENGINE">
-          <formula>Round(
-if(&quot;VTBFHAZU_BUKRS&quot;='3030',
-if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'SGD'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(in(&quot;Z_HANA_SELL_CURRENCY&quot;,'SGD'),&quot;Z_HANA_SELL_VALUE&quot;,0)),
-if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(in(&quot;Z_HANA_SELL_CURRENCY&quot;,'GBP'),&quot;Z_HANA_SELL_VALUE&quot;,0))),2)</formula>
+        <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_GAIN_LOSS" length="23" scale="2" expressionLanguage="COLUMN_ENGINE">
+          <formula>Round(IF(&quot;VTBFHAZU_WLWAERS&quot;=&quot;Z_HANA_HEDGE_CURRENCY&quot;,((&quot;Z_HANA_HEDGE_AMOUNT&quot;*&quot;Z_HANA_FRD_RATE&quot;)-&quot;Z_HANA_REPORTING_CURRENCY&quot;),if(&quot;Z_HANA_HEDGE_CURRENCY&quot;=&quot;VTBFHAZU_WFWAERS&quot;,(&quot;Z_HANA_HEDGE_AMOUNT&quot;/&quot;Z_HANA_FRD_RATE&quot;)-&quot;Z_HANA_REPORTING_CURRENCY&quot;,0)),2)
+
+
+</formula>
         </calculatedViewAttribute>
-        <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_FRD_RATE" length="23" scale="6" expressionLanguage="COLUMN_ENGINE">
-          <formula>Round((if(IsNull(&quot;Z_HANA_FRD_RATE_FIRST&quot;),&quot;Z_HANA_FRD_RATE_SECOND&quot;,&quot;Z_HANA_FRD_RATE_FIRST&quot;)),6)</formula>
+        <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_MTM" length="23" scale="2" expressionLanguage="COLUMN_ENGINE">
+          <formula> IF(&quot;VTBFHAZU_BUKRS&quot;='3060', if(&quot;TCURR_H4X_UKURS&quot;&lt;0,&quot;Z_HANA_GAIN_LOSS&quot;/if(IsNull(&quot;TCURR_H4X_UKURS&quot;),1,abs(&quot;TCURR_H4X_UKURS&quot;)),&quot;Z_HANA_GAIN_LOSS&quot;*&quot;TCURR_H4X_UKURS&quot;),&quot;Z_HANA_GAIN_LOSS&quot;)
+
+ </formula>
         </calculatedViewAttribute>
       </calculatedViewAttributes>
-      <input node="Join_27">
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FRD_RATE_FIRST" source="Z_HANA_FRD_RATE"/></input>
-    </calculationView>
+      <input node="Join_23"/>
+    <filter>&quot;Z_HANA_GAIN_LOSS&quot;&gt;0</filter>
+  </calculationView>
   <calculationView xsi:type="Calculation:ProjectionView" id="Projection_17">
     <descriptions/>
     <viewAttributes>
@@ -9441,74 +10126,23 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZREGION"/>
     
       <viewAttribute id="BUT000_ZCNTRCONLIM"/>
+    
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT"/>
     </viewAttributes>
     <calculatedViewAttributes/>
       <input node="Join_3"/>
     </calculationView>
-  <calculationView xsi:type="Calculation:JoinView" id="Join_30" cardinality="C1_N" joinType="leftOuter">
+  <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_5">
     <descriptions/>
     <viewAttributes>
-        <viewAttribute id="ACDOCA_KSL"/>
-        <viewAttribute id="V_T012K_BAM_HBKID"/>
-        <viewAttribute id="Z_HANA_FINANCE_CASH"/>
-        <viewAttribute id="BUT000_ZBKID1"/>
-      <viewAttribute hidden="true" id="JOIN$Z_HANA_ZHBKID$V_T012K_BAM_HBKID"/>
-    </viewAttributes>
-    <calculatedViewAttributes/>
-      <input node="Projection_14">
-        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$Z_HANA_ZHBKID$V_T012K_BAM_HBKID" source="Z_HANA_ZHBKID"/>
-      </input>
-      <input node="Projection_38">
-        <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCA_KSL" source="ACDOCA_KSL"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_HBKID" source="V_T012K_BAM_HBKID"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FINANCE_CASH" source="Z_HANA_FINANCE_CASH"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$Z_HANA_ZHBKID$V_T012K_BAM_HBKID" source="V_T012K_BAM_HBKID"/>
-      </input>
-    <joinAttribute name="JOIN$Z_HANA_ZHBKID$V_T012K_BAM_HBKID"/>
-  </calculationView>
-  <calculationView xsi:type="Calculation:JoinView" id="Join_23" cardinality="C1_N" joinType="leftOuter">
-    <descriptions/>
-    <viewAttributes>
-        <viewAttribute id="TCURR_H4X_UKURS"/>
-        <viewAttribute id="VTBFHAZU_RFHA"/>
-        <viewAttribute id="VTBFHAZU_BUKRS"/>
         <viewAttribute id="VTBFHA_KONTRH"/>
-        <viewAttribute id="VTBFHAZU_WLWAERS"/>
-        <viewAttribute id="VTBFHAZU_WFWAERS"/>
-        <viewAttribute id="Z_HANA_BUY_VALUE"/>
-        <viewAttribute id="Z_HANA_BUY_CURRENCY"/>
-        <viewAttribute id="Z_HANA_SELL_VALUE"/>
-        <viewAttribute id="Z_HANA_SELL_CURRENCY"/>
-        <viewAttribute id="Z_HANA_HEDGE_AMOUNT"/>
-        <viewAttribute id="Z_HANA_REPORTING_CURRENCY"/>
-        <viewAttribute id="Z_HANA_FRD_RATE"/>
-        <viewAttribute id="Z_HANA_BUKRS"/>
-      <viewAttribute hidden="true" id="JOIN$VTBFHAZU_BUKRS$Z_HANA_BUKRS"/>
-    </viewAttributes>
+        <viewAttribute aggregationType="sum" id="Z_HANA_MTM"/>
+        <viewAttribute aggregationType="sum" id="Z_HANA_GAIN_LOSS"/>
+      </viewAttributes>
     <calculatedViewAttributes/>
-      <input node="Projection_56">
-        <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_RFHA" source="VTBFHAZU_RFHA"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_BUKRS" source="VTBFHAZU_BUKRS"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_KONTRH" source="VTBFHA_KONTRH"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_WLWAERS" source="VTBFHAZU_WLWAERS"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_WFWAERS" source="VTBFHAZU_WFWAERS"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_BUY_VALUE" source="Z_HANA_BUY_VALUE"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_BUY_CURRENCY" source="Z_HANA_BUY_CURRENCY"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_SELL_VALUE" source="Z_HANA_SELL_VALUE"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_SELL_CURRENCY" source="Z_HANA_SELL_CURRENCY"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_HEDGE_AMOUNT" source="Z_HANA_HEDGE_AMOUNT"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_REPORTING_CURRENCY" source="Z_HANA_REPORTING_AMOUNT"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FRD_RATE" source="Z_HANA_FRD_RATE"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_BUKRS$Z_HANA_BUKRS" source="VTBFHAZU_BUKRS"/>
-      </input>
-      <input node="Projection_65">
-        <mapping xsi:type="Calculation:AttributeMapping" target="TCURR_H4X_UKURS" source="TCURR_H4X_UKURS"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_BUKRS" source="Z_HANA_BUKRS"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_BUKRS$Z_HANA_BUKRS" source="Z_HANA_BUKRS"/>
-      </input>
-    <joinAttribute name="JOIN$VTBFHAZU_BUKRS$Z_HANA_BUKRS"/>
-  </calculationView>
+    <restrictedViewAttributes/>
+      <input node="Projection_58"/>
+    </calculationView>
   <calculationView xsi:type="Calculation:JoinView" id="Join_4" cardinality="C1_N" joinType="leftOuter">
     <descriptions/>
     <viewAttributes>
@@ -9713,7 +10347,8 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
       <viewAttribute id="BUT000_ZREGION"/>
       <viewAttribute id="BUT000_ZCNTRCONLIM" aggregationType="sum"/>
-      <viewAttribute hidden="true" id="JOIN$BUT000_ZBKID1$ZTBTRTX00006_BANK"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT" aggregationType="sum"/>
+      <viewAttribute hidden="true" id="JOIN$BUT000_ZBKID1$Z_HANA_BANK_UPPERCASE"/>
     </viewAttributes>
     <calculatedViewAttributes/>
       <input node="Projection_17">
@@ -9907,7 +10542,8 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZREGION" source="BUT000_ZREGION"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM" source="BUT000_ZCNTRCONLIM"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$ZTBTRTX00006_BANK" source="BUT000_ZBKID1"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="TRACV_ACCITEM_LOCAL_AMT" source="TRACV_ACCITEM_LOCAL_AMT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$Z_HANA_BANK_UPPERCASE" source="BUT000_ZBKID1"/>
       </input>
       <input node="Aggregation_16">
         <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00006_BANK" source="ZTBTRTX00006_BANK"/>
@@ -9921,60 +10557,19 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_DEPOSITORY_SUBLIMIT_TERM_DEPOSITORY" source="Z_HANA_DEPOSITORY_SUBLIMIT_TERM_DEPOSITORY"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_DEPOSITORY_SUBLIMIT_SETTLEMENT_DEPOSITORY" source="Z_HANA_DEPOSITORY_SUBLIMIT_SETTLEMENT_DEPOSITORY"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00006_DEPOSITORY_CURRENT_EXPOSURES_L" source="ZTBTRTX00006_DEPOSITORY_CURRENT_EXPOSURES_L"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$ZTBTRTX00006_BANK" source="ZTBTRTX00006_BANK"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$Z_HANA_BANK_UPPERCASE" source="Z_HANA_BANK_UPPERCASE"/>
       </input>
-    <joinAttribute name="JOIN$BUT000_ZBKID1$ZTBTRTX00006_BANK"/>
+    <joinAttribute name="JOIN$BUT000_ZBKID1$Z_HANA_BANK_UPPERCASE"/>
   </calculationView>
-  <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_9">
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_64">
     <descriptions/>
     <viewAttributes>
-        <viewAttribute aggregationType="sum" id="Z_HANA_FINANCE_CASH"/>
-        <viewAttribute aggregationType="sum" id="ACDOCA_KSL"/>
-        <viewAttribute id="BUT000_ZBKID1"/>
+        <viewAttribute id="VTBFHA_KONTRH"/>
+        <viewAttribute id="Z_HANA_MTM"/>
       </viewAttributes>
     <calculatedViewAttributes/>
-    <restrictedViewAttributes/>
-      <input node="Join_30"/>
+      <input node="Aggregation_5"/>
     </calculationView>
-  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_58" filterExpressionLanguage="COLUMN_ENGINE">
-    <descriptions/>
-    <viewAttributes>
-        <viewAttribute id="VTBFHAZU_RFHA"/>
-        <viewAttribute id="VTBFHAZU_WLWAERS"/>
-        <viewAttribute id="VTBFHAZU_WFWAERS"/>
-        <viewAttribute id="VTBFHAZU_BUKRS"/>
-        <viewAttribute id="VTBFHA_KONTRH"/>
-        <viewAttribute id="TCURR_H4X_UKURS"/>
-        <viewAttribute id="Z_HANA_SELL_CURRENCY"/>
-        <viewAttribute id="Z_HANA_SELL_VALUE"/>
-        <viewAttribute id="Z_HANA_BUY_CURRENCY"/>
-        <viewAttribute id="Z_HANA_BUY_VALUE"/>
-        <viewAttribute id="Z_HANA_HEDGE_AMOUNT"/>
-        <viewAttribute id="Z_HANA_REPORTING_CURRENCY"/>
-        <viewAttribute id="Z_HANA_FRD_RATE"/>
-      </viewAttributes>
-    <calculatedViewAttributes>
-        <calculatedViewAttribute datatype="NVARCHAR" id="Z_HANA_HEDGE_CURRENCY" length="3" expressionLanguage="COLUMN_ENGINE">
-          <formula>if(&quot;VTBFHAZU_BUKRS&quot;='3060',if( &quot;Z_HANA_BUY_CURRENCY&quot; ='GBP', &quot;Z_HANA_SELL_CURRENCY&quot;, &quot;Z_HANA_BUY_CURRENCY&quot;)
-,if(&quot;Z_HANA_BUY_CURRENCY&quot;='SGD',&quot;Z_HANA_SELL_CURRENCY&quot;,&quot;Z_HANA_BUY_CURRENCY&quot;))
-
-</formula>
-        </calculatedViewAttribute>
-        <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_GAIN_LOSS" length="23" scale="2" expressionLanguage="COLUMN_ENGINE">
-          <formula>Round(IF(&quot;VTBFHAZU_WLWAERS&quot;=&quot;Z_HANA_HEDGE_CURRENCY&quot;,((&quot;Z_HANA_HEDGE_AMOUNT&quot;*&quot;Z_HANA_FRD_RATE&quot;)-&quot;Z_HANA_REPORTING_CURRENCY&quot;),if(&quot;Z_HANA_HEDGE_CURRENCY&quot;=&quot;VTBFHAZU_WFWAERS&quot;,(&quot;Z_HANA_HEDGE_AMOUNT&quot;/&quot;Z_HANA_FRD_RATE&quot;)-&quot;Z_HANA_REPORTING_CURRENCY&quot;,0)),2)
-
-
-</formula>
-        </calculatedViewAttribute>
-        <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_MTM" length="23" scale="2" expressionLanguage="COLUMN_ENGINE">
-          <formula> IF(&quot;VTBFHAZU_BUKRS&quot;='3060', if(&quot;TCURR_H4X_UKURS&quot;&lt;0,&quot;Z_HANA_GAIN_LOSS&quot;/if(IsNull(&quot;TCURR_H4X_UKURS&quot;),1,abs(&quot;TCURR_H4X_UKURS&quot;)),&quot;Z_HANA_GAIN_LOSS&quot;*&quot;TCURR_H4X_UKURS&quot;),&quot;Z_HANA_GAIN_LOSS&quot;)
-
- </formula>
-        </calculatedViewAttribute>
-      </calculatedViewAttributes>
-      <input node="Join_23"/>
-    <filter>&quot;Z_HANA_GAIN_LOSS&quot;&gt;0</filter>
-  </calculationView>
   <calculationView xsi:type="Calculation:ProjectionView" id="Projection_19">
     <descriptions/>
     <viewAttributes>
@@ -10184,20 +10779,11 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZREGION"/>
     
       <viewAttribute id="BUT000_ZCNTRCONLIM"/>
+    
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT"/>
     </viewAttributes>
     <calculatedViewAttributes/>
       <input node="Join_4"/>
-    </calculationView>
-  <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_5">
-    <descriptions/>
-    <viewAttributes>
-        <viewAttribute id="VTBFHA_KONTRH"/>
-        <viewAttribute aggregationType="sum" id="Z_HANA_MTM"/>
-        <viewAttribute aggregationType="sum" id="Z_HANA_GAIN_LOSS"/>
-      </viewAttributes>
-    <calculatedViewAttributes/>
-    <restrictedViewAttributes/>
-      <input node="Projection_58"/>
     </calculationView>
   <calculationView xsi:type="Calculation:JoinView" id="Join_5" cardinality="C1_N" joinType="leftOuter">
     <descriptions/>
@@ -10417,7 +11003,8 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
       <viewAttribute id="BUT000_ZREGION"/>
       <viewAttribute id="BUT000_ZCNTRCONLIM" aggregationType="sum"/>
-      <viewAttribute hidden="true" id="JOIN$BUT000_ZBKID1$ZTBTRTX00008_BANK"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT" aggregationType="sum"/>
+      <viewAttribute hidden="true" id="JOIN$BUT000_ZBKID1$Z_HANA_BANK_UPPERCASE"/>
     </viewAttributes>
     <calculatedViewAttributes/>
       <input node="Projection_19">
@@ -10622,7 +11209,8 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZREGION" source="BUT000_ZREGION"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM" source="BUT000_ZCNTRCONLIM"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$ZTBTRTX00008_BANK" source="BUT000_ZBKID1"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="TRACV_ACCITEM_LOCAL_AMT" source="TRACV_ACCITEM_LOCAL_AMT"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$Z_HANA_BANK_UPPERCASE" source="BUT000_ZBKID1"/>
       </input>
       <input node="Aggregation_14">
         <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00008_BANK" source="ZTBTRTX00008_BANK"/>
@@ -10639,19 +11227,10 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
         <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00008_SUB_LIMIT_SETTLEMENT" source="ZTBTRTX00008_SUB_LIMIT_SETTLEMENT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00008_SUB_LIMIT_TERM" source="ZTBTRTX00008_SUB_LIMIT_TERM"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="ZTBTRTX00008_BALTIC_CURRENT_EXPOSURES_LC" source="ZTBTRTX00008_BALTIC_CURRENT_EXPOSURES_LC"/>
-        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$ZTBTRTX00008_BANK" source="ZTBTRTX00008_BANK"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$Z_HANA_BANK_UPPERCASE" source="Z_HANA_BANK_UPPERCASE"/>
       </input>
-    <joinAttribute name="JOIN$BUT000_ZBKID1$ZTBTRTX00008_BANK"/>
+    <joinAttribute name="JOIN$BUT000_ZBKID1$Z_HANA_BANK_UPPERCASE"/>
   </calculationView>
-  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_64">
-    <descriptions/>
-    <viewAttributes>
-        <viewAttribute id="VTBFHA_KONTRH"/>
-        <viewAttribute id="Z_HANA_MTM"/>
-      </viewAttributes>
-    <calculatedViewAttributes/>
-      <input node="Aggregation_5"/>
-    </calculationView>
   <calculationView xsi:type="Calculation:ProjectionView" id="Projection_21">
     <descriptions/>
     <viewAttributes>
@@ -10875,6 +11454,8 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZREGION"/>
     
       <viewAttribute id="BUT000_ZCNTRCONLIM"/>
+    
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT"/>
     </viewAttributes>
     <calculatedViewAttributes/>
       <input node="Join_5"/>
@@ -11111,6 +11692,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
       <viewAttribute id="BUT000_ZREGION"/>
       <viewAttribute id="BUT000_ZCNTRCONLIM" aggregationType="sum"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT" aggregationType="sum"/>
       <viewAttribute hidden="true" id="JOIN$BUT000_ZBKID1$ZTBTRTX00004_BANK"/>
     </viewAttributes>
     <calculatedViewAttributes/>
@@ -11330,6 +11912,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZREGION" source="BUT000_ZREGION"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM" source="BUT000_ZCNTRCONLIM"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="TRACV_ACCITEM_LOCAL_AMT" source="TRACV_ACCITEM_LOCAL_AMT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$ZTBTRTX00004_BANK" source="BUT000_ZBKID1"/>
       </input>
       <input node="Aggregation_11">
@@ -11587,6 +12170,8 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZREGION"/>
     
       <viewAttribute id="BUT000_ZCNTRCONLIM"/>
+    
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT"/>
     </viewAttributes>
     <calculatedViewAttributes/>
       <input node="Join_6"/>
@@ -11824,6 +12409,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
       <viewAttribute id="BUT000_ZREGION"/>
       <viewAttribute id="BUT000_ZCNTRCONLIM" aggregationType="sum"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT" aggregationType="sum"/>
       <viewAttribute hidden="true" id="JOIN$BUT000_ZBKID1$ZTBTRTX00004_BANK"/>
     </viewAttributes>
     <calculatedViewAttributes/>
@@ -12056,6 +12642,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZREGION" source="BUT000_ZREGION"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM" source="BUT000_ZCNTRCONLIM"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="TRACV_ACCITEM_LOCAL_AMT" source="TRACV_ACCITEM_LOCAL_AMT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$ZTBTRTX00004_BANK" source="BUT000_ZBKID1"/>
       </input>
       <input node="Aggregation_12">
@@ -12303,6 +12890,8 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZREGION"/>
     
       <viewAttribute id="BUT000_ZCNTRCONLIM"/>
+    
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT"/>
     </viewAttributes>
     <calculatedViewAttributes/>
       <input node="Join_26"/>
@@ -12551,6 +13140,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
       <viewAttribute id="BUT000_ZREGION"/>
       <viewAttribute id="BUT000_ZCNTRCONLIM" aggregationType="sum"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT" aggregationType="sum"/>
       <viewAttribute hidden="true" id="JOIN$BUT000_ZBKID1$ZTBTRTX00004_BANK"/>
     </viewAttributes>
     <calculatedViewAttributes/>
@@ -12784,6 +13374,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZREGION" source="BUT000_ZREGION"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM" source="BUT000_ZCNTRCONLIM"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="TRACV_ACCITEM_LOCAL_AMT" source="TRACV_ACCITEM_LOCAL_AMT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$ZTBTRTX00004_BANK" source="BUT000_ZBKID1"/>
       </input>
       <input node="Aggregation_10">
@@ -13053,6 +13644,8 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZREGION"/>
     
       <viewAttribute id="BUT000_ZCNTRCONLIM"/>
+    
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT"/>
     </viewAttributes>
     <calculatedViewAttributes/>
       <input node="Join_24"/>
@@ -13304,6 +13897,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
       <viewAttribute id="BUT000_ZREGION"/>
       <viewAttribute id="BUT000_ZCNTRCONLIM" aggregationType="sum"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT" aggregationType="sum"/>
       <viewAttribute hidden="true" id="JOIN$BUT000_ZBKID1$BUT000_ZBKID1"/>
     </viewAttributes>
     <calculatedViewAttributes/>
@@ -13549,6 +14143,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZREGION" source="BUT000_ZREGION"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM" source="BUT000_ZCNTRCONLIM"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="TRACV_ACCITEM_LOCAL_AMT" source="TRACV_ACCITEM_LOCAL_AMT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZBKID1$BUT000_ZBKID1" source="BUT000_ZBKID1"/>
       </input>
       <input node="Aggregation_9">
@@ -13811,6 +14406,8 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZREGION"/>
     
       <viewAttribute id="BUT000_ZCNTRCONLIM"/>
+    
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT"/>
     </viewAttributes>
     <calculatedViewAttributes/>
       <input node="Join_7">
@@ -14066,6 +14663,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
       <viewAttribute id="BUT000_ZREGION"/>
       <viewAttribute id="BUT000_ZCNTRCONLIM" aggregationType="sum"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT" aggregationType="sum"/>
       <viewAttribute hidden="true" id="JOIN$BUT000_PARTNER$VTBFHA_KONTRH"/>
     </viewAttributes>
     <calculatedViewAttributes/>
@@ -14313,6 +14911,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZREGION" source="BUT000_ZREGION"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM" source="BUT000_ZCNTRCONLIM"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="TRACV_ACCITEM_LOCAL_AMT" source="TRACV_ACCITEM_LOCAL_AMT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_PARTNER$VTBFHA_KONTRH" source="BUT000_PARTNER"/>
       </input>
       <input node="Aggregation_2">
@@ -14580,6 +15179,8 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZREGION"/>
     
       <viewAttribute id="BUT000_ZCNTRCONLIM"/>
+    
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT"/>
     </viewAttributes>
     <calculatedViewAttributes/>
       <input node="Join_11"/>
@@ -14835,6 +15436,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
       <viewAttribute id="BUT000_ZREGION"/>
       <viewAttribute id="BUT000_ZCNTRCONLIM" aggregationType="sum"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT" aggregationType="sum"/>
       <viewAttribute hidden="true" id="JOIN$BUT000_PARTNER$TWD01_RDPBANK"/>
     </viewAttributes>
     <calculatedViewAttributes/>
@@ -15086,6 +15688,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZREGION" source="BUT000_ZREGION"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM" source="BUT000_ZCNTRCONLIM"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="TRACV_ACCITEM_LOCAL_AMT" source="TRACV_ACCITEM_LOCAL_AMT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_PARTNER$TWD01_RDPBANK" source="BUT000_PARTNER"/>
       </input>
       <input node="Aggregation_3">
@@ -15351,6 +15954,8 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZREGION"/>
     
       <viewAttribute id="BUT000_ZCNTRCONLIM"/>
+    
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT"/>
     </viewAttributes>
     <calculatedViewAttributes/>
       <input node="Join_14">
@@ -15612,6 +16217,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
       <viewAttribute id="BUT000_ZREGION"/>
       <viewAttribute id="BUT000_ZCNTRCONLIM" aggregationType="sum"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT" aggregationType="sum"/>
       <viewAttribute hidden="true" id="JOIN$BUT000_PARTNER$Z_HANA_ZUONR"/>
     </viewAttributes>
     <calculatedViewAttributes/>
@@ -15866,6 +16472,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZREGION" source="BUT000_ZREGION"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM" source="BUT000_ZCNTRCONLIM"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="TRACV_ACCITEM_LOCAL_AMT" source="TRACV_ACCITEM_LOCAL_AMT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_PARTNER$Z_HANA_ZUONR" source="BUT000_PARTNER"/>
       </input>
       <input node="Aggregation_6">
@@ -16135,6 +16742,8 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZREGION"/>
     
       <viewAttribute id="BUT000_ZCNTRCONLIM"/>
+    
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT"/>
     </viewAttributes>
     <calculatedViewAttributes/>
       <input node="Join_28"/>
@@ -16394,6 +17003,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
       <viewAttribute id="BUT000_ZREGION"/>
       <viewAttribute id="BUT000_ZCNTRCONLIM" aggregationType="sum"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT" aggregationType="sum"/>
       <viewAttribute hidden="true" id="JOIN$BUT000_PARTNER$Z_HANA_ZUONR"/>
     </viewAttributes>
     <calculatedViewAttributes/>
@@ -16648,6 +17258,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZREGION" source="BUT000_ZREGION"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM" source="BUT000_ZCNTRCONLIM"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="TRACV_ACCITEM_LOCAL_AMT" source="TRACV_ACCITEM_LOCAL_AMT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_PARTNER$Z_HANA_ZUONR" source="BUT000_PARTNER"/>
       </input>
       <input node="Aggregation_7">
@@ -16917,6 +17528,8 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZREGION"/>
     
       <viewAttribute id="BUT000_ZCNTRCONLIM"/>
+    
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT"/>
     </viewAttributes>
     <calculatedViewAttributes/>
       <input node="Join_12"/>
@@ -17177,6 +17790,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZLCLIMIT" aggregationType="sum"/>
       <viewAttribute id="BUT000_ZREGION"/>
       <viewAttribute id="BUT000_ZCNTRCONLIM" aggregationType="sum"/>
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT" aggregationType="sum"/>
       <viewAttribute hidden="true" id="JOIN$BUT000_PARTNER$VTBFHA_KONTRH"/>
     </viewAttributes>
     <calculatedViewAttributes/>
@@ -17432,6 +18046,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZLCLIMIT" source="BUT000_ZLCLIMIT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZREGION" source="BUT000_ZREGION"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM" source="BUT000_ZCNTRCONLIM"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="TRACV_ACCITEM_LOCAL_AMT" source="TRACV_ACCITEM_LOCAL_AMT"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_PARTNER$VTBFHA_KONTRH" source="BUT000_PARTNER"/>
       </input>
       <input node="Projection_64">
@@ -17702,6 +18317,8 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
       <viewAttribute id="BUT000_ZREGION"/>
     
       <viewAttribute id="BUT000_ZCNTRCONLIM"/>
+    
+      <viewAttribute id="TRACV_ACCITEM_LOCAL_AMT"/>
     </viewAttributes>
     <calculatedViewAttributes>
         <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_TOTAL_TERM_LIMIT" length="23" scale="2" expressionLanguage="COLUMN_ENGINE">
@@ -17889,6 +18506,9 @@ IF(&quot;BUT000_ZCUSTODIAN&quot;='X' AND &quot;BUT000_ZSETTLEMENT&quot;!='X','4.
         <formula>IFNULL(&quot;ZTBTRTX00006_DEPOSITORY_CURRENT_EXPOSURES_L&quot;,0)*1000000</formula>
     
       </calculatedViewAttribute>
+      <calculatedViewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_FINANCE" datatype="DECIMAL" length="23" scale="2" expressionLanguage="SQL">
+        <formula>IFNULL(&quot;BSIK_DMBTR&quot;,0)</formula>
+      </calculatedViewAttribute>
       <calculatedViewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_EMC" datatype="DECIMAL" length="23" scale="2" expressionLanguage="SQL">
         <formula>IFNULL(&quot;ZTBTRTX00007_EMC_CURRENT_EXPOSURES_LC&quot;,0)*1000000</formula>
       </calculatedViewAttribute>
@@ -17930,13 +18550,13 @@ WHEN
     &quot;Z_HANA_BANK_TYPE&quot; = '4. Custodian Banks'
 THEN 0
 WHEN
-    &quot;Z_HANA_TOTAL_LC_LIMIT_EXCLUDE_EMC&quot; = 0
+    &quot;Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC&quot; = 0
 THEN 0
 WHEN
     &quot;Z_HANA_AGGREGATE_TERM_PLUS_SETTLEMENT_LIMIT&quot; = 0
 THEN 0
 ELSE
-    IFNULL(&quot;Z_HANA_TOTAL_LC_LIMIT_EXCLUDE_EMC&quot;, 0)
+    IFNULL(&quot;Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC&quot;, 0)
     / IFNULL(&quot;Z_HANA_AGGREGATE_TERM_PLUS_SETTLEMENT_LIMIT&quot;, 0) * 100
 END</formula>
       </calculatedViewAttribute>
@@ -17947,7 +18567,7 @@ END</formula>
 
 WHEN
 &quot;Z_HANA_BANK_TYPE&quot;='4. Custodian Banks'
-THEN ''
+THEN ' '
 
 WHEN
 &quot;Z_HANA_LC_BANK_AGGREGATE_LIMIT&quot; &gt; &quot;BUT000_ZLCLIMIT&quot; OR &quot;Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC&quot; &gt; 450000000
@@ -17974,14 +18594,7 @@ END</formula>
     
       <calculatedViewAttribute id="Z_HANA_FINANCE" datatype="DECIMAL" length="23" scale="2" expressionLanguage="SQL">
     
-        <formula>CASE
-WHEN
-&quot;Z_HANA_BANK_TYPE&quot; = '4. Custodian Banks'
-THEN 0
-ELSE
-IFNULL(&quot;ACDOCA_KSL&quot;, 0) +
-IFNULL(&quot;VTBFHAPO_BHWBETR&quot;, 0)
-END</formula>
+        <formula>IFNULL(&quot;TRACV_ACCITEM_LOCAL_AMT&quot;, 0) </formula>
     
       </calculatedViewAttribute>
     
@@ -18041,6 +18654,8 @@ END</formula>
       
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2" aggregationType="sum"/>
+    
+      <viewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY" aggregationType="sum"/>
     </viewAttributes>
     <calculatedViewAttributes>
         <calculatedViewAttribute datatype="NVARCHAR" id="Z_HANA_DUMMY" length="2" expressionLanguage="COLUMN_ENGINE">
@@ -18315,6 +18930,8 @@ END</formula>
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_FINANCE" aggregationType="sum"/>
       <viewAttribute hidden="true" id="JOIN$Z_HANA_DUMMY$Z_HANA_DUMMY"/>
     </viewAttributes>
     <calculatedViewAttributes/>
@@ -18573,6 +19190,7 @@ END</formula>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM" source="BUT000_ZCNTRCONLIM"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURRENT_EXPOSURES_LC_FINANCE" source="Z_HANA_CURRENT_EXPOSURES_LC_FINANCE"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$Z_HANA_DUMMY$Z_HANA_DUMMY" source="Z_HANA_DUMMY"/>
       </input>
       <input node="Aggregation_4">
@@ -18584,6 +19202,7 @@ END</formula>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FINANCE_TERM_TOTAL" source="Z_HANA_FINANCE_TERM"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" source="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL" source="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$Z_HANA_DUMMY$Z_HANA_DUMMY" source="Z_HANA_DUMMY"/>
       </input>
     <joinAttribute name="JOIN$Z_HANA_DUMMY$Z_HANA_DUMMY"/>
@@ -18863,6 +19482,9 @@ END</formula>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
     
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC"/>
+      <viewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL"/>
+    
+      <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_FINANCE"/>
     </viewAttributes>
     <calculatedViewAttributes>
         <calculatedViewAttribute datatype="NVARCHAR" id="Z_HANA_DUMMY" length="2" expressionLanguage="COLUMN_ENGINE">
@@ -18876,6 +19498,8 @@ END</formula>
       <viewAttribute id="BUT000_ZREGION"/>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2" aggregationType="sum"/>
+    
+      <viewAttribute id="BUT000_ZCNTRCONLIM" aggregationType="max"/>
     </viewAttributes>
     <calculatedViewAttributes/>
     <restrictedViewAttributes/>
@@ -19149,6 +19773,9 @@ END</formula>
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZCNTRCONLIM_MAX_REG" aggregationType="max"/>
+      <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_FINANCE" aggregationType="sum"/>
       <viewAttribute hidden="true" id="JOIN$BUT000_ZREGION$BUT000_ZREGION"/>
     </viewAttributes>
     <calculatedViewAttributes/>
@@ -19417,11 +20044,14 @@ END</formula>
       <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" source="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL" source="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURRENT_EXPOSURES_LC_FINANCE" source="Z_HANA_CURRENT_EXPOSURES_LC_FINANCE"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZREGION$BUT000_ZREGION" source="BUT000_ZREGION"/>
     </input>
     <input node="Aggregation_18">
       <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOT_REG" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOT_REG" source="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM_MAX_REG" source="BUT000_ZCNTRCONLIM"/>
       <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_ZREGION$BUT000_ZREGION" source="BUT000_ZREGION"/>
     </input>
     <joinAttribute name="JOIN$BUT000_ZREGION$BUT000_ZREGION"/>
@@ -19695,6 +20325,11 @@ END</formula>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
     
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC"/>
+      <viewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL"/>
+    
+      <viewAttribute id="BUT000_ZCNTRCONLIM_MAX_REG"/>
+    
+      <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_FINANCE"/>
     </viewAttributes>
     <calculatedViewAttributes/>
     <input node="Join_33"/>
@@ -19967,6 +20602,9 @@ END</formula>
       <viewAttribute id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" aggregationType="sum"/>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL" aggregationType="sum"/>
+      <viewAttribute id="BUT000_ZCNTRCONLIM_MAX_REG" aggregationType="max"/>
+      <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_FINANCE" aggregationType="sum"/>
       <viewAttribute hidden="true" id="JOIN$Z_HANA_DUMMY$Z_HANA_DUMMY"/>
     </viewAttributes>
     <calculatedViewAttributes/>
@@ -20235,6 +20873,9 @@ END</formula>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" source="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC" source="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL" source="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZCNTRCONLIM_MAX_REG" source="BUT000_ZCNTRCONLIM_MAX_REG"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURRENT_EXPOSURES_LC_FINANCE" source="Z_HANA_CURRENT_EXPOSURES_LC_FINANCE"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$Z_HANA_DUMMY$Z_HANA_DUMMY" source="Z_HANA_DUMMY"/>
       </input>
       <input node="Projection_70">
@@ -20521,11 +21162,16 @@ END</formula>
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL"/>
     
       <viewAttribute id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC"/>
+      <viewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL"/>
+    
+      <viewAttribute id="BUT000_ZCNTRCONLIM_MAX_REG"/>
+    
+      <viewAttribute id="Z_HANA_CURRENT_EXPOSURES_LC_FINANCE"/>
     </viewAttributes>
     <calculatedViewAttributes>
         <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_TERM_EXPOSURE_SGX_TOTAL_TERM_EXPOSURE" length="23" scale="4" expressionLanguage="COLUMN_ENGINE">
-          <formula>IF(&quot;Z_HANA_BANK_TYPE&quot;='4. Custodian Banks',0,if(IsNull(&quot;Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY&quot;/
-If(IsNull(&quot;Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL&quot;) OR &quot;Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL&quot;=0,1,&quot;Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL&quot;)),0,Round(&quot;Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY&quot;/If(IsNull(&quot;Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL&quot;) OR &quot;Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL&quot;=0,1,&quot;Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL&quot;),4)) * 100)</formula>
+          <formula>IF(&quot;Z_HANA_BANK_TYPE&quot;='4. Custodian Banks',0,if(IsNull(&quot;Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY&quot;/
+If(IsNull(&quot;Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL&quot;) OR &quot;Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL&quot;=0,1,&quot;Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL&quot;)),0,Round(&quot;Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY&quot;/If(IsNull(&quot;Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL&quot;) OR &quot;Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL&quot;=0,1,&quot;Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL&quot;),4)) * 100)</formula>
         </calculatedViewAttribute>
         <calculatedViewAttribute datatype="NVARCHAR" id="Z_HANA_TERM_LIMIT_BREACHED" length="10" expressionLanguage="COLUMN_ENGINE">
           <formula>IF(&quot;Z_HANA_BANK_TYPE&quot;='4. Custodian Banks',' ',IF((&quot;Z_HANA_TERM_EXPOSURE_SGX_TOTAL_TERM_EXPOSURE&quot; )&gt;&quot;BUT000_ZTE_TO_STTE_RATIO&quot;,'Yes',
@@ -20613,30 +21259,32 @@ If(IsNull(&quot;Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_TOTAL&quot;) OR
           <formula>IF(&quot;BUT000_TYPE&quot;='2',&quot;BUT000_NAME_ORG1&quot;,IF(&quot;BUT000_TYPE&quot;='3',&quot;BUT000_NAME_GRP1&quot;,''))</formula>
         </calculatedViewAttribute>
       <calculatedViewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION" datatype="DECIMAL" length="23" scale="2" expressionLanguage="SQL">
-        <formula>    IFNULL(&quot;Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOT_REG&quot;, 0)
-    + IFNULL(&quot;Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOT_REG&quot;, 0)</formula>
+        <formula>    IFNULL(&quot;Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2&quot;, 0)
+    + IFNULL(&quot;Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2&quot;, 0)</formula>
       </calculatedViewAttribute>
       <calculatedViewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2" datatype="DECIMAL" length="23" scale="2" expressionLanguage="SQL">
         <formula>    IFNULL(&quot;Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL&quot;, 0)
     + IFNULL(&quot;Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOTAL&quot;, 0)</formula>
       </calculatedViewAttribute>
-      <calculatedViewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION_BY_EXPOSURE" datatype="DECIMAL" length="23" scale="2" expressionLanguage="SQL">
+      <calculatedViewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION_BY_EXPOSURE" datatype="DECIMAL" length="23" scale="20" expressionLanguage="SQL">
         <formula>CASE
 WHEN
-    &quot;Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION&quot; = 0
+    IFNULL(&quot;Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOT_REG&quot;, 0)
+    + IFNULL(&quot;Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOT_REG&quot;, 0) = 0
 THEN 0
 WHEN
     &quot;Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2&quot; = 0
 THEN 0
 ELSE
-    IFNULL(&quot;Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION&quot;, 0)
+    (IFNULL(&quot;Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOT_REG&quot;, 0)
+    + IFNULL(&quot;Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2_TOT_REG&quot;, 0))
     / IFNULL(&quot;Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2&quot;, 0) * 100
 END</formula>
       </calculatedViewAttribute>
       <calculatedViewAttribute id="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_LIMIT_BREACHED" datatype="NVARCHAR" length="3" expressionLanguage="SQL">
         <formula>CASE
 WHEN
-&quot;BUT000_ZCNTRCONLIM&quot; &gt; &quot;Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION_BY_EXPOSURE&quot;
+&quot;BUT000_ZCNTRCONLIM_MAX_REG&quot; &gt; &quot;Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION_BY_EXPOSURE&quot;
 THEN
 'No'
 ELSE
@@ -21591,7 +22239,7 @@ END</formula>
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_MTM" order="189" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="MTM FX"/>
+        <descriptions defaultDescription="MTM FX - Finance"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_MTM"/>
       
         <exceptionAggregationMetadata/>
@@ -21615,7 +22263,7 @@ END</formula>
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_FINANCE_TERM" order="193" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Total Term"/>
+        <descriptions defaultDescription="Term - Finance"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_FINANCE_TERM"/>
       
         <exceptionAggregationMetadata/>
@@ -21681,7 +22329,7 @@ END</formula>
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_FINANCE_CASH" order="204" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Cash"/>
+        <descriptions defaultDescription="Cash - Finance"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_FINANCE_CASH"/>
       
         <exceptionAggregationMetadata/>
@@ -21717,7 +22365,7 @@ END</formula>
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_FINANCE_CUSTODIAN" order="212" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Custodian"/>
+        <descriptions defaultDescription="Custodian - Finance"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_FINANCE_CUSTODIAN"/>
       
         <exceptionAggregationMetadata/>
@@ -21813,163 +22461,163 @@ END</formula>
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_ZTBTRTX00005_DC_LCDC" order="236" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term LCs (SGX-DC)"/>
+        <descriptions defaultDescription="LC - SGX-DC"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_ZTBTRTX00005_DC_LCDC"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_ZTBTRTX00005_SC_CASH" order="237" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term (CDP)"/>
+        <descriptions defaultDescription="Term - CDP"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_ZTBTRTX00005_SC_CASH"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_ZTBTRTX00005_DC_CASH" order="238" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term (SGX-DC)"/>
+        <descriptions defaultDescription="Term - SGX-DC"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_ZTBTRTX00005_DC_CASH"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_ZTBTRTX00005_SC_ADDITIONAL_EXPOSURE" order="239" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term LCs (CDP)"/>
+        <descriptions defaultDescription="LC - CDP"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_ZTBTRTX00005_SC_ADDITIONAL_EXPOSURE"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_ZTBTRTX00005_SC_TOTAL_EXPOSURE" order="240" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement"/>
+        <descriptions defaultDescription="Settlement - CDP &amp; SGX-DC"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_ZTBTRTX00005_SC_TOTAL_EXPOSURE"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_ZTBTRTX00005_CUSTODIAN_EXPOSURE" order="241" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Custodian"/>
+        <descriptions defaultDescription="Custodian - CDP &amp; SGX-DC"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_ZTBTRTX00005_CUSTODIAN_EXPOSURE"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_ZTBTRTX00005_PG1_DC_ADDITIONAL_EXPOSURE" order="242" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement RR"/>
+        <descriptions defaultDescription="RR Settlement - SGX-DC"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_ZTBTRTX00005_PG1_DC_ADDITIONAL_EXPOSURE"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_ZTBTRTX00005_PG2_DC_ADDITIONAL_EXPOSURE" order="243" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term RR"/>
+        <descriptions defaultDescription="RR Term - SGX-DC"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_ZTBTRTX00005_PG2_DC_ADDITIONAL_EXPOSURE"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_DEPOSITORY_TERM_DEPOSITORY" order="244" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term"/>
+        <descriptions defaultDescription="Term - Depository"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_DEPOSITORY_TERM_DEPOSITORY"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_DEPOSITORY_SETTLEMENT_DEPOSITORY" order="245" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement"/>
+        <descriptions defaultDescription="Settlement - Depository"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_DEPOSITORY_SETTLEMENT_DEPOSITORY"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURES_EMC" order="246" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term"/>
+        <descriptions defaultDescription="Term - EMC"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURES_EMC"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURES_EMC" order="247" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement"/>
+        <descriptions defaultDescription="Settlement - EMC"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURES_EMC"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURE_BALTIC" order="248" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term"/>
+        <descriptions defaultDescription="Term - Baltic"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURE_BALTIC"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURE_BALTIC" order="249" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement"/>
+        <descriptions defaultDescription="Settlement - Baltic"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURE_BALTIC"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_EXISTING_SUBLIMIT_CLEARING_HOUSE_TERM_SGX_DC" order="251" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term (SGX-DC)"/>
+        <descriptions defaultDescription="Term - SGX-DC"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_EXISTING_SUBLIMIT_CLEARING_HOUSE_TERM_SGX_DC"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_EXISTING_SUBLIMIT_CLEARING_HOUSE_TERM_CDP" order="252" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term (CDP)"/>
+        <descriptions defaultDescription="Term - CDP"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_EXISTING_SUBLIMIT_CLEARING_HOUSE_TERM_CDP"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_EXISTING_SUBLIMIT_CLEARING_HOUSE_SETTLEMENT_CDP_SGX_DC" order="253" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement (CDP &amp; SGX-DC)"/>
+        <descriptions defaultDescription="Settlement - CDP &amp; SGX-DC"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_EXISTING_SUBLIMIT_CLEARING_HOUSE_SETTLEMENT_CDP_SGX_DC"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_EXISTING_SUBLIMIT_CLEARING_HOUSE_RR_TERM" order="254" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="RR Term"/>
+        <descriptions defaultDescription="RR Term - SGX-DC"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_EXISTING_SUBLIMIT_CLEARING_HOUSE_RR_TERM"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_EXISTING_SUBLIMIT_CLEARING_HOUSE_RR_SETTLEMENT" order="255" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="RR Settlement"/>
+        <descriptions defaultDescription="RR Settlement - SGX-DC"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_EXISTING_SUBLIMIT_CLEARING_HOUSE_RR_SETTLEMENT"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_EXISTING_SUBLIMIT_DEPOSITORY_TERM" order="256" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term"/>
+        <descriptions defaultDescription="Term - Depository"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_EXISTING_SUBLIMIT_DEPOSITORY_TERM"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_EXISTING_SUBLIMIT_DEPOSITORY_SETTLEMENT" order="257" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement"/>
+        <descriptions defaultDescription="Settlement - Depository"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_EXISTING_SUBLIMIT_DEPOSITORY_SETTLEMENT"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_EXISTING_SUBLIMIT_FINANCE_TERM" order="258" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term"/>
+        <descriptions defaultDescription="Term - Finance"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_EXISTING_SUBLIMIT_FINANCE_TERM"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_EXISTING_SUBLIMIT_EMC_TERM" order="259" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term"/>
+        <descriptions defaultDescription="Term - EMC"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_EXISTING_SUBLIMIT_EMC_TERM"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_EXISTING_SUBLIMIT_EMC_SETTLEMENT" order="260" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement"/>
+        <descriptions defaultDescription="Settlement - EMC"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_EXISTING_SUBLIMIT_EMC_SETTLEMENT"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_EXISTING_SUBLIMIT_BALTIC_TERM" order="261" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term"/>
+        <descriptions defaultDescription="Term - Baltic"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_EXISTING_SUBLIMIT_BALTIC_TERM"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_EXISTING_SUBLIMIT_BALTIC_SETTLEMENT" order="262" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement"/>
+        <descriptions defaultDescription="Settlement - Baltic"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_EXISTING_SUBLIMIT_BALTIC_SETTLEMENT"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_FD" order="264" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="FD"/>
+        <descriptions defaultDescription="FD - Finance"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_FD"/>
       
         <exceptionAggregationMetadata/>
@@ -22065,7 +22713,7 @@ END</formula>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_DEPOSITORY_2"/>
         <exceptionAggregationMetadata/>
       </measure>
-      <measure id="BUT000_ZCNTRCONLIM" order="286" aggregationType="sum" measureType="simple">
+      <measure id="BUT000_ZCNTRCONLIM" order="286" aggregationType="max" measureType="simple">
         <descriptions defaultDescription="By Country/Region Term + LC Limit in %"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="BUT000_ZCNTRCONLIM"/>
         <exceptionAggregationMetadata/>
@@ -22076,7 +22724,7 @@ END</formula>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION"/>
         <exceptionAggregationMetadata/>
       </measure>
-      <measure id="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION_BY_EXPOSURE" order="288" aggregationType="sum" measureType="simple">
+      <measure id="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION_BY_EXPOSURE" order="288" aggregationType="max" measureType="simple">
         <descriptions defaultDescription="Region % Based on Exposure"/>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION_BY_EXPOSURE"/>
         <exceptionAggregationMetadata/>
@@ -22087,6 +22735,11 @@ END</formula>
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC"/>
         <exceptionAggregationMetadata/>
       </measure>
+      <measure id="Z_HANA_CURRENT_EXPOSURES_LC_FINANCE" order="291" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="LC - Finance"/>
+        <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_CURRENT_EXPOSURES_LC_FINANCE"/>
+        <exceptionAggregationMetadata/>
+      </measure>
     </baseMeasures>
     <calculatedMeasures/>
     <restrictedMeasures/>
@@ -22095,224 +22748,228 @@ END</formula>
 <layout>
   <shapes>
       <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
-        <upperLeftCorner x="2822" y="112"/>
+        <upperLeftCorner x="2145" y="132"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_1" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="302" y="3891"/>
+        <upperLeftCorner x="1704" y="3971"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_2" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1772" y="3891"/>
+        <upperLeftCorner x="1284" y="3971"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_3" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1142" y="3891"/>
+        <upperLeftCorner x="2754" y="3971"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_4" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1562" y="3891"/>
+        <upperLeftCorner x="1494" y="3971"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_5" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="932" y="3891"/>
+        <upperLeftCorner x="2334" y="3971"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_6" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1352" y="3891"/>
+        <upperLeftCorner x="2124" y="3971"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_7" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1982" y="3891"/>
+        <upperLeftCorner x="1914" y="3971"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_8" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="512" y="3891"/>
+        <upperLeftCorner x="1074" y="3971"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_9" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="722" y="3891"/>
+        <upperLeftCorner x="864" y="3971"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_10" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2192" y="3891"/>
+        <upperLeftCorner x="2544" y="3971"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_12" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2553" y="5501"/>
+        <upperLeftCorner x="1465" y="5621"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_11" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2909" y="6356"/>
+        <upperLeftCorner x="2202" y="6721"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_40" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2488" y="6211"/>
+        <upperLeftCorner x="1780" y="6576"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_15" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2817" y="5236"/>
+        <upperLeftCorner x="1005" y="5356"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_18" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2859" y="4951"/>
+        <upperLeftCorner x="1214" y="5051"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_20" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2916" y="4636"/>
+        <upperLeftCorner x="478" y="4736"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_22" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2501" y="4316"/>
+        <upperLeftCorner x="716" y="4416"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_61" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2345" y="4051"/>
+        <upperLeftCorner x="724" y="4131"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_25" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1940" y="5111"/>
+        <upperLeftCorner x="2521" y="5231"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_23" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1767" y="4636"/>
+        <upperLeftCorner x="2653" y="4736"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_68" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2150" y="5111"/>
+        <upperLeftCorner x="2101" y="5231"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_69" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1707" y="5111"/>
+        <upperLeftCorner x="2311" y="5231"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_75" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="582" y="4316"/>
+        <upperLeftCorner x="2567" y="4416"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_59" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2329" y="3511"/>
+        <upperLeftCorner x="1324" y="3571"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_28" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2556" y="3511"/>
+        <upperLeftCorner x="361" y="3571"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_27" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2985" y="4051"/>
+        <upperLeftCorner x="91" y="4131"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_30" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2775" y="4051"/>
+        <upperLeftCorner x="301" y="4131"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_13" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2794" y="3351"/>
+        <upperLeftCorner x="371" y="3411"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="CopyOfProjection_75" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2354" y="3351"/>
+        <upperLeftCorner x="904" y="3411"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_35" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2523" y="2281"/>
+        <upperLeftCorner x="1574" y="2341"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_33" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2649" y="1996"/>
+        <upperLeftCorner x="1829" y="2056"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_48" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="3214" y="3351"/>
+        <upperLeftCorner x="2848" y="3411"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_52" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="3032" y="3891"/>
+        <upperLeftCorner x="3384" y="3971"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_51" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="3242" y="3891"/>
+        <upperLeftCorner x="3174" y="3971"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_50" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="3185" y="3031"/>
+        <upperLeftCorner x="2561" y="3091"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_54" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2878" y="2726"/>
+        <upperLeftCorner x="2276" y="2786"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_57" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2733" y="2441"/>
+        <upperLeftCorner x="2012" y="2501"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_70" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2896" y="501"/>
+        <upperLeftCorner x="2056" y="541"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
+    <shape expanded="true" modelObjectName="Projection_79" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1797" y="5886"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
   
       <shape expanded="true" modelObjectName="Union_1" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1220" y="3511"/>
+        <upperLeftCorner x="1893" y="3571"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Aggregation_15" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2553" y="5396"/>
+        <upperLeftCorner x="1465" y="5516"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_43" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2700" y="6211"/>
+        <upperLeftCorner x="1992" y="6576"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_44" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2910" y="6211"/>
+        <upperLeftCorner x="2202" y="6576"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_46" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="3120" y="6211"/>
+        <upperLeftCorner x="2412" y="6576"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Aggregation_13" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2817" y="5121"/>
+        <upperLeftCorner x="1005" y="5241"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Aggregation_16" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2859" y="4811"/>
+        <upperLeftCorner x="1214" y="4911"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Aggregation_14" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2899" y="4494"/>
+        <upperLeftCorner x="478" y="4594"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Aggregation_11" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2501" y="4211"/>
+        <upperLeftCorner x="716" y="4291"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Aggregation_12" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2402" y="3909"/>
+        <upperLeftCorner x="654" y="3989"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_41" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1917" y="4969"/>
+        <upperLeftCorner x="2529" y="5069"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_73" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2150" y="4969"/>
+        <upperLeftCorner x="2101" y="5069"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_74" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1707" y="4969"/>
+        <upperLeftCorner x="2319" y="5069"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Rank_2" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="582" y="4211"/>
+        <upperLeftCorner x="2628" y="4291"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Aggregation_10" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2144" y="3369"/>
+        <upperLeftCorner x="1324" y="3429"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_10" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2822" y="3891"/>
+        <upperLeftCorner x="118" y="3971"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
     <shape modelObjectName="Projection_27" modelObjectNameSpace="Join_10" modelObjectType="JoinNodeInput">
@@ -22325,24 +22982,24 @@ END</formula>
     </shape>
     
     <shape expanded="true" modelObjectName="Aggregation_17" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="2851" y="3209"/>
+      <upperLeftCorner x="371" y="3269"/>
       <rectangleSize height="30" width="160"/>
     </shape>
   
       <shape expanded="true" modelObjectName="CopyOfRank_2" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2221" y="3209"/>
+        <upperLeftCorner x="1003" y="3269"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Aggregation_6" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2525" y="2156"/>
+        <upperLeftCorner x="1574" y="2216"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Aggregation_7" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2655" y="1861"/>
+        <upperLeftCorner x="1829" y="1941"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_19" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="3058" y="3578"/>
+        <upperLeftCorner x="3200" y="3638"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
     <shape modelObjectName="Projection_52" modelObjectNameSpace="Join_19" modelObjectType="JoinNodeInput">
@@ -22354,15 +23011,20 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Rank_1" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2733" y="2299"/>
+        <upperLeftCorner x="2012" y="2359"/>
         <rectangleSize height="0" width="160"/>
       </shape>
+    <shape expanded="true" modelObjectName="Aggregation_20" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1797" y="5781"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  
       <shape expanded="true" modelObjectName="Projection_14" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1220" y="3369"/>
+        <upperLeftCorner x="1893" y="3429"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_2" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2674" y="6051"/>
+        <upperLeftCorner x="1966" y="6416"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_40" modelObjectNameSpace="Join_2" modelObjectType="JoinNodeInput">
@@ -22374,31 +23036,31 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Union_2" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1917" y="4796"/>
+        <upperLeftCorner x="2319" y="4896"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_32" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2822" y="3579"/>
+        <upperLeftCorner x="608" y="3639"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_53" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="3004" y="3369"/>
+        <upperLeftCorner x="3059" y="3429"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_65" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2743" y="2156"/>
+        <upperLeftCorner x="2012" y="2216"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_42" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2674" y="5946"/>
+        <upperLeftCorner x="1966" y="6311"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Rank_3" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1557" y="4654"/>
+        <upperLeftCorner x="2443" y="4754"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_9" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2583" y="3351"/>
+        <upperLeftCorner x="582" y="3411"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_32" modelObjectNameSpace="Join_9" modelObjectType="JoinNodeInput">
@@ -22410,7 +23072,7 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Join_20" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="3063" y="3191"/>
+        <upperLeftCorner x="2875" y="3251"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
     <shape modelObjectName="Projection_48" modelObjectNameSpace="Join_20" modelObjectType="JoinNodeInput">
@@ -22422,7 +23084,7 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Join_17" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2788" y="5786"/>
+        <upperLeftCorner x="2091" y="6151"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_42" modelObjectNameSpace="Join_17" modelObjectType="JoinNodeInput">
@@ -22434,7 +23096,7 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Join_8" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1584" y="4476"/>
+        <upperLeftCorner x="2470" y="4576"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
     <shape modelObjectName="Rank_3" modelObjectNameSpace="Join_8" modelObjectType="JoinNodeInput">
@@ -22446,27 +23108,27 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Projection_31" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2431" y="3199"/>
+        <upperLeftCorner x="793" y="3259"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="false" modelObjectName="Projection_36" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2641" y="3199"/>
+        <upperLeftCorner x="583" y="3259"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_49" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2975" y="3049"/>
+        <upperLeftCorner x="2771" y="3109"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_45" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2811" y="5661"/>
+        <upperLeftCorner x="2091" y="6046"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_77" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1584" y="4334"/>
+        <upperLeftCorner x="2777" y="4434"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_16" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2247" y="3031"/>
+        <upperLeftCorner x="976" y="3091"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_31" modelObjectNameSpace="Join_16" modelObjectType="JoinNodeInput">
@@ -22478,7 +23140,7 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Join_13" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2667" y="3031"/>
+        <upperLeftCorner x="556" y="3091"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_36" modelObjectNameSpace="Join_13" modelObjectType="JoinNodeInput">
@@ -22490,7 +23152,7 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Join_21" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="3002" y="2871"/>
+        <upperLeftCorner x="2588" y="2931"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
     <shape modelObjectName="Projection_49" modelObjectNameSpace="Join_21" modelObjectType="JoinNodeInput">
@@ -22502,7 +23164,7 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Join_18" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2837" y="5501"/>
+        <upperLeftCorner x="2118" y="5886"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_45" modelObjectNameSpace="Join_18" modelObjectType="JoinNodeInput">
@@ -22514,27 +23176,27 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Aggregation_8" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1584" y="4211"/>
+        <upperLeftCorner x="2838" y="4291"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_76" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2173" y="2889"/>
+        <upperLeftCorner x="1176" y="2949"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_66" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2508" y="2889"/>
+        <upperLeftCorner x="904" y="2949"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_55" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="3088" y="2736"/>
+        <upperLeftCorner x="2513" y="2796"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_47" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2837" y="5396"/>
+        <upperLeftCorner x="2118" y="5781"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_32" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="608" y="4051"/>
+        <upperLeftCorner x="2655" y="4131"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Aggregation_8" modelObjectNameSpace="Join_32" modelObjectType="JoinNodeInput">
@@ -22546,15 +23208,15 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Aggregation_2" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2173" y="2736"/>
+        <upperLeftCorner x="1176" y="2796"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Aggregation_3" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2508" y="2736"/>
+        <upperLeftCorner x="904" y="2796"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_22" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2992" y="2566"/>
+        <upperLeftCorner x="2366" y="2626"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
     <shape modelObjectName="Projection_55" modelObjectNameSpace="Join_22" modelObjectType="JoinNodeInput">
@@ -22565,36 +23227,36 @@ END</formula>
       <upperLeftCorner x="320" y="30"/>
       <rectangleSize width="250"/>
     </shape>
-      <shape expanded="true" modelObjectName="Join_1" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2579" y="5236"/>
-        <rectangleSize height="0" width="160"/>
-      </shape>
-    <shape modelObjectName="Projection_47" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput">
+    <shape expanded="true" modelObjectName="Join_34" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1823" y="5621"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Projection_47" modelObjectNameSpace="Join_34" modelObjectType="JoinNodeInput">
       <upperLeftCorner x="20" y="30"/>
       <rectangleSize width="250"/>
     </shape>
-    <shape modelObjectName="Aggregation_15" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput">
+    <shape modelObjectName="Aggregation_20" modelObjectNameSpace="Join_34" modelObjectType="JoinNodeInput">
       <upperLeftCorner x="320" y="30"/>
-      <rectangleSize width="250"/>
+      <rectangleSize width="271"/>
     </shape>
       <shape expanded="true" modelObjectName="Projection_26" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="92" y="3909"/>
+        <upperLeftCorner x="2964" y="3989"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_63" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2992" y="2451"/>
+        <upperLeftCorner x="2366" y="2511"/>
         <rectangleSize height="0" width="160"/>
       </shape>
-      <shape expanded="true" modelObjectName="Projection_16" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2579" y="5121"/>
-        <rectangleSize height="0" width="160"/>
-      </shape>
+    <shape expanded="true" modelObjectName="Projection_80" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1823" y="5516"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
       <shape expanded="true" modelObjectName="Aggregation_1" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="793" y="3579"/>
+        <upperLeftCorner x="2336" y="3639"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_27" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2943" y="2281"/>
+        <upperLeftCorner x="2276" y="2341"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_63" modelObjectNameSpace="Join_27" modelObjectType="JoinNodeInput">
@@ -22605,32 +23267,33 @@ END</formula>
       <upperLeftCorner x="320" y="30"/>
       <rectangleSize width="250"/>
     </shape>
-      <shape expanded="true" modelObjectName="Join_3" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2628" y="4951"/>
+      <shape expanded="true" modelObjectName="Join_1" modelObjectNameSpace="CalculationView">
+        <upperLeftCorner x="1492" y="5356"/>
         <rectangleSize height="0" width="160"/>
       </shape>
-    <shape modelObjectName="Projection_16" modelObjectNameSpace="Join_3" modelObjectType="JoinNodeInput">
+    <shape modelObjectName="Projection_80" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput">
       <upperLeftCorner x="20" y="30"/>
-      <rectangleSize width="250"/>
+      <rectangleSize width="305"/>
     </shape>
-    <shape modelObjectName="Aggregation_13" modelObjectNameSpace="Join_3" modelObjectType="JoinNodeInput">
+    <shape modelObjectName="Aggregation_15" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput">
       <upperLeftCorner x="320" y="30"/>
       <rectangleSize width="250"/>
     </shape>
+  
       <shape expanded="true" modelObjectName="Projection_38" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="793" y="3369"/>
+        <upperLeftCorner x="2336" y="3429"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_56" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2953" y="2156"/>
+        <upperLeftCorner x="2233" y="2216"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
-      <shape expanded="true" modelObjectName="Projection_17" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2628" y="4811"/>
+      <shape expanded="true" modelObjectName="Projection_16" modelObjectNameSpace="CalculationView">
+        <upperLeftCorner x="1492" y="5241"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_30" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1155" y="3191"/>
+        <upperLeftCorner x="1919" y="3251"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_14" modelObjectNameSpace="Join_30" modelObjectType="JoinNodeInput">
@@ -22642,7 +23305,7 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Join_23" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2865" y="1996"/>
+        <upperLeftCorner x="2094" y="2056"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_56" modelObjectNameSpace="Join_23" modelObjectType="JoinNodeInput">
@@ -22653,8 +23316,36 @@ END</formula>
       <upperLeftCorner x="320" y="30"/>
       <rectangleSize width="250"/>
     </shape>
+      <shape expanded="true" modelObjectName="Join_3" modelObjectNameSpace="CalculationView">
+        <upperLeftCorner x="915" y="5051"/>
+        <rectangleSize height="0" width="160"/>
+      </shape>
+    <shape modelObjectName="Projection_16" modelObjectNameSpace="Join_3" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="250"/>
+    </shape>
+    <shape modelObjectName="Aggregation_13" modelObjectNameSpace="Join_3" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="250"/>
+    </shape>
+      <shape expanded="true" modelObjectName="Aggregation_9" modelObjectNameSpace="CalculationView">
+        <upperLeftCorner x="1919" y="3109"/>
+        <rectangleSize height="0" width="160"/>
+      </shape>
+      <shape expanded="true" modelObjectName="Projection_58" modelObjectNameSpace="CalculationView">
+        <upperLeftCorner x="2094" y="1931"/>
+        <rectangleSize height="0" width="160"/>
+      </shape>
+      <shape expanded="true" modelObjectName="Projection_17" modelObjectNameSpace="CalculationView">
+        <upperLeftCorner x="915" y="4911"/>
+        <rectangleSize height="0" width="160"/>
+      </shape>
+      <shape expanded="true" modelObjectName="Aggregation_5" modelObjectNameSpace="CalculationView">
+        <upperLeftCorner x="2058" y="1789"/>
+        <rectangleSize height="0" width="160"/>
+      </shape>
       <shape expanded="true" modelObjectName="Join_4" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2689" y="4636"/>
+        <upperLeftCorner x="941" y="4736"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_17" modelObjectNameSpace="Join_4" modelObjectType="JoinNodeInput">
@@ -22665,24 +23356,16 @@ END</formula>
       <upperLeftCorner x="320" y="30"/>
       <rectangleSize width="250"/>
     </shape>
-      <shape expanded="true" modelObjectName="Aggregation_9" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1155" y="3049"/>
-        <rectangleSize height="0" width="160"/>
-      </shape>
-      <shape expanded="true" modelObjectName="Projection_58" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2865" y="1851"/>
+      <shape expanded="true" modelObjectName="Projection_64" modelObjectNameSpace="CalculationView">
+        <upperLeftCorner x="2058" y="1666"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_19" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2689" y="4494"/>
-        <rectangleSize height="0" width="160"/>
-      </shape>
-      <shape expanded="true" modelObjectName="Aggregation_5" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2865" y="1709"/>
+        <upperLeftCorner x="941" y="4594"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_5" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2715" y="4316"/>
+        <upperLeftCorner x="504" y="4416"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_19" modelObjectNameSpace="Join_5" modelObjectType="JoinNodeInput">
@@ -22693,16 +23376,12 @@ END</formula>
       <upperLeftCorner x="320" y="30"/>
       <rectangleSize width="250"/>
     </shape>
-      <shape expanded="true" modelObjectName="Projection_64" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2865" y="1586"/>
-        <rectangleSize height="0" width="160"/>
-      </shape>
       <shape expanded="true" modelObjectName="Projection_21" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2715" y="4211"/>
+        <upperLeftCorner x="487" y="4291"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_6" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2565" y="4051"/>
+        <upperLeftCorner x="514" y="4131"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_21" modelObjectNameSpace="Join_6" modelObjectType="JoinNodeInput">
@@ -22714,11 +23393,11 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Projection_62" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2612" y="3909"/>
+        <upperLeftCorner x="444" y="3989"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_26" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1934" y="3578"/>
+        <upperLeftCorner x="1114" y="3638"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_62" modelObjectNameSpace="Join_26" modelObjectType="JoinNodeInput">
@@ -22730,11 +23409,11 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Projection_24" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1934" y="3369"/>
+        <upperLeftCorner x="1114" y="3429"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_24" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1960" y="3191"/>
+        <upperLeftCorner x="1298" y="3251"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_24" modelObjectNameSpace="Join_24" modelObjectType="JoinNodeInput">
@@ -22746,11 +23425,11 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Projection_72" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1879" y="3049"/>
+        <upperLeftCorner x="1411" y="3109"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_7" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1852" y="2871"/>
+        <upperLeftCorner x="1438" y="2931"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_72" modelObjectNameSpace="Join_7" modelObjectType="JoinNodeInput">
@@ -22762,11 +23441,11 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Projection_29" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1852" y="2736"/>
+        <upperLeftCorner x="1438" y="2796"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_11" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2146" y="2566"/>
+        <upperLeftCorner x="1289" y="2626"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_29" modelObjectNameSpace="Join_11" modelObjectType="JoinNodeInput">
@@ -22778,11 +23457,11 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Projection_37" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2146" y="2451"/>
+        <upperLeftCorner x="1289" y="2511"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_14" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2304" y="2281"/>
+        <upperLeftCorner x="1263" y="2341"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_37" modelObjectNameSpace="Join_14" modelObjectType="JoinNodeInput">
@@ -22794,11 +23473,11 @@ END</formula>
       <rectangleSize width="206"/>
     </shape>
       <shape expanded="true" modelObjectName="Projection_67" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2315" y="2156"/>
+        <upperLeftCorner x="1263" y="2216"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_28" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2342" y="1996"/>
+        <upperLeftCorner x="1547" y="2056"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_67" modelObjectNameSpace="Join_28" modelObjectType="JoinNodeInput">
@@ -22810,11 +23489,11 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Projection_34" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2342" y="1861"/>
+        <upperLeftCorner x="1547" y="1941"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_12" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2611" y="1691"/>
+        <upperLeftCorner x="1802" y="1771"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_34" modelObjectNameSpace="Join_12" modelObjectType="JoinNodeInput">
@@ -22826,11 +23505,11 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Projection_39" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2611" y="1586"/>
+        <upperLeftCorner x="1801" y="1666"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_15" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2751" y="1426"/>
+        <upperLeftCorner x="2030" y="1506"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_39" modelObjectNameSpace="Join_15" modelObjectType="JoinNodeInput">
@@ -22842,15 +23521,15 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Projection_60" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2751" y="1321"/>
+        <upperLeftCorner x="2036" y="1381"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Aggregation_4" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2814" y="1196"/>
+        <upperLeftCorner x="2009" y="1256"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Join_25" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2748" y="1036"/>
+        <upperLeftCorner x="2098" y="1096"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_60" modelObjectNameSpace="Join_25" modelObjectType="JoinNodeInput">
@@ -22862,15 +23541,15 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Projection_71" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2748" y="931"/>
+        <upperLeftCorner x="2149" y="971"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape expanded="true" modelObjectName="Aggregation_18" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="2797" y="806"/>
+      <upperLeftCorner x="2119" y="846"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape expanded="true" modelObjectName="Join_33" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="2708" y="646"/>
+      <upperLeftCorner x="2206" y="686"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape modelObjectName="Projection_71" modelObjectNameSpace="Join_33" modelObjectType="JoinNodeInput">
@@ -22883,11 +23562,11 @@ END</formula>
     </shape>
   
     <shape expanded="true" modelObjectName="Projection_78" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="2686" y="511"/>
+      <upperLeftCorner x="2265" y="551"/>
       <rectangleSize height="30" width="160"/>
     </shape>
       <shape expanded="true" modelObjectName="Join_29" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2813" y="341"/>
+        <upperLeftCorner x="2156" y="381"/>
         <rectangleSize height="0" width="160"/>
       </shape>
     <shape modelObjectName="Projection_78" modelObjectNameSpace="Join_29" modelObjectType="JoinNodeInput">
@@ -22899,7 +23578,7 @@ END</formula>
       <rectangleSize width="250"/>
     </shape>
       <shape expanded="true" modelObjectName="Projection_Semantics" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="2813" y="236"/>
+        <upperLeftCorner x="2149" y="257"/>
         <rectangleSize height="0" width="160"/>
       </shape></shapes>
 </layout>
