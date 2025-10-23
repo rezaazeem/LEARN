@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="3.0" id="ZBVTRTX00010" applyPrivilegeType="NONE" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" dataCategory="CUBE" enforceSqlExecution="false" executionSemantic="UNDEFINED" outputViewType="Aggregation" xscCompatibilityMode="true">
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="3.0" id="ZBVTRTX00010" applyPrivilegeType="NONE" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" dataCategory="CUBE" enforceSqlExecution="false" executionSemantic="UNDEFINED" outputViewType="Aggregation" xscCompatibilityMode="true" mdsCubeConversionExecution="AT_LOADING_TIME">
 <origin/>
   <descriptions defaultDescription="[TRANSACTION] Bank Counterparty Limit Snapshot Report"/>
   <metadata changedAt="2024-03-28 13:25:16.902"/>
@@ -204,6 +204,9 @@
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_SETTLEMENT_EXPOSURE_EXCEEDS_TRIGGER_OF_15B" source="Z_HANA_SETTLEMENT_EXPOSURE_EXC"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TERM_EXPOSURE_EXCEEDS_ABSOLUTE_TERM_LIMIT_DEPOSITORY_BREACH" source="Z_HANA_TRM_EXP_EXC_ABS_TRM_DEP"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_SUB_LIMIT_BREACH_CHECK_FINANCE" source="Z_HANA_SUB_LIMIT_BREACH_CHECK_"/>
+      
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_LC_FINANCE_EXPOSURE" source="BSIK_DMBTR"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CUSTODIAN_EXPOSURE" source="Z_HANA_FINANCE_CUSTODIAN"/>
       </input>
     <filter>&quot;Z_HANA_DATE_E&quot; &gt;= '$$Z_IP_FR_DATE$$' AND &quot;Z_HANA_DATE_E&quot; &lt;= '$$Z_IP_TO_DATE$$' AND 
 (CASE WHEN '$$Z_IP_BANK_TYPE$$' = 'ALL' THEN (&quot;Z_HANA_BANK_TYPE&quot; != '') ELSE (&quot;Z_HANA_BANK_TYPE&quot; = '$$Z_IP_BANK_TYPE$$') END)</filter>
@@ -294,8 +297,10 @@
       </attribute>
     
       <attribute id="Z_HANA_SUB_LC_LIMIT_BREACH_CHE" order="101" displayAttribute="false" attributeHierarchyActive="false">
-        <descriptions defaultDescription="Sub-LC Limit Breach Check"/>
+        <descriptions defaultDescription="LC Limit Breached?"/>
+    
         <keyMapping columnObjectName="Projection_1" columnName="Z_HANA_SUB_LC_LIMIT_BREACH_CHE"/>
+    
       </attribute>
     </attributes>
     <calculatedAttributes/>
@@ -368,73 +373,73 @@
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BUT000_ZCHTERMSDSUB" order="18" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term (SGX-DC)"/>
+        <descriptions defaultDescription="Term - SGX-DC"/>
         <measureMapping columnObjectName="Projection_1" columnName="BUT000_ZCHTERMSDSUB"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BUT000_ZCHTERMCDPSUB" order="19" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term (CDP)"/>
+        <descriptions defaultDescription="Term - CDP"/>
         <measureMapping columnObjectName="Projection_1" columnName="BUT000_ZCHTERMCDPSUB"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BUT000_ZCHSETTLESUB" order="20" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement (CDP &amp; SGX-DC)"/>
+        <descriptions defaultDescription="Settlement - CDP &amp; SGX-DC"/>
         <measureMapping columnObjectName="Projection_1" columnName="BUT000_ZCHSETTLESUB"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BUT000_ZDPTERMSUB" order="21" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term"/>
+        <descriptions defaultDescription="Term - Depository"/>
         <measureMapping columnObjectName="Projection_1" columnName="BUT000_ZDPTERMSUB"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BUT000_ZDPSETSUB" order="22" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement"/>
+        <descriptions defaultDescription="Settlement - Depository"/>
         <measureMapping columnObjectName="Projection_1" columnName="BUT000_ZDPSETSUB"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BUT000_ZFITERMSUB" order="23" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term"/>
+        <descriptions defaultDescription="Term - Finance"/>
         <measureMapping columnObjectName="Projection_1" columnName="BUT000_ZFITERMSUB"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BUT000_ZEMCTERMSUB" order="24" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term"/>
+        <descriptions defaultDescription="Term - EMC"/>
         <measureMapping columnObjectName="Projection_1" columnName="BUT000_ZEMCTERMSUB"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BUT000_ZEMCSETSUB" order="25" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement"/>
+        <descriptions defaultDescription="Settlement - EMC"/>
         <measureMapping columnObjectName="Projection_1" columnName="BUT000_ZEMCSETSUB"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BUT000_ZBALTERMSUB" order="26" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term"/>
+        <descriptions defaultDescription="Term - Baltic"/>
         <measureMapping columnObjectName="Projection_1" columnName="BUT000_ZBALTERMSUB"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BUT000_ZBALSETSUB" order="27" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement"/>
+        <descriptions defaultDescription="Settlement - Baltic"/>
         <measureMapping columnObjectName="Projection_1" columnName="BUT000_ZBALSETSUB"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BUT000_ZRRTERM" order="28" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="RR Term"/>
+        <descriptions defaultDescription="RR Term - SGX-DC"/>
         <measureMapping columnObjectName="Projection_1" columnName="BUT000_ZRRTERM"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="BUT000_ZRRSETTLEMENT" order="29" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="RR Settlement"/>
+        <descriptions defaultDescription="RR Settlement - SGX-DC"/>
         <measureMapping columnObjectName="Projection_1" columnName="BUT000_ZRRSETTLEMENT"/>
       
         <exceptionAggregationMetadata/>
@@ -446,49 +451,49 @@
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="ZTBTRTX00005_DC_CASH" order="32" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term (SGX-DC)"/>
+        <descriptions defaultDescription="Term - SGX-DC"/>
         <measureMapping columnObjectName="Projection_1" columnName="ZTBTRTX00005_DC_CASH"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="ZTBTRTX00005_DC_LCDC" order="33" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term LCs (SGX-DC)"/>
+        <descriptions defaultDescription="LC - SGX-DC"/>
         <measureMapping columnObjectName="Projection_1" columnName="ZTBTRTX00005_DC_LCDC"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="ZTBTRTX00005_SC_CASH" order="34" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term (CDP)"/>
+        <descriptions defaultDescription="Term - CDP"/>
         <measureMapping columnObjectName="Projection_1" columnName="ZTBTRTX00005_SC_CASH"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="ZTBTRTX00005_SC_ADDITIONAL_EXPOSURE" order="35" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term LCs (CDP)"/>
+        <descriptions defaultDescription="LC - CDP"/>
         <measureMapping columnObjectName="Projection_1" columnName="ZTBTRTX00005_SC_ADDITIONAL_EXPOSURE"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="ZTBTRTX00005_SC_TOTAL_EXPOSURE" order="36" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement"/>
+        <descriptions defaultDescription="Settlement - CDP &amp; SGX-DC"/>
         <measureMapping columnObjectName="Projection_1" columnName="ZTBTRTX00005_SC_TOTAL_EXPOSURE"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="ZTBTRTX00005_CUSTODIAN_EXPOSURE" order="37" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Custodian"/>
+        <descriptions defaultDescription="Custodian - CDP &amp; SGX-DC"/>
         <measureMapping columnObjectName="Projection_1" columnName="ZTBTRTX00005_CUSTODIAN_EXPOSURE"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="ZTBTRTX00005_PG1_DC_ADDITIONAL_EXPOSURE" order="38" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement RR"/>
+        <descriptions defaultDescription="RR Settlement - SGX-DC"/>
         <measureMapping columnObjectName="Projection_1" columnName="ZTBTRTX00005_PG1_DC_ADDITIONAL_EXPOSURE"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="ZTBTRTX00005_PG2_DC_ADDITIONAL_EXPOSURE" order="39" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term RR"/>
+        <descriptions defaultDescription="RR Term - SGX-DC"/>
         <measureMapping columnObjectName="Projection_1" columnName="ZTBTRTX00005_PG2_DC_ADDITIONAL_EXPOSURE"/>
       
         <exceptionAggregationMetadata/>
@@ -518,7 +523,7 @@
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_FINANCE_TERM" order="44" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term"/>
+        <descriptions defaultDescription="Term - Finance"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_FINANCE_TERM"/>
       
         <exceptionAggregationMetadata/>
@@ -644,74 +649,75 @@
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_DEPOSITORY_TERM_DEPOSITORY" order="65" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term"/>
+        <descriptions defaultDescription="Term - Depository"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_DEPOSITORY_TERM_DEPOSITORY"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_DEPOSITORY_SETTLEMENT_DEPOSITORY" order="66" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement"/>
+        <descriptions defaultDescription="Settlement - Depository"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_DEPOSITORY_SETTLEMENT_DEPOSITORY"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURES_EMC" order="67" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term"/>
+        <descriptions defaultDescription="Term - EMC"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURES_EMC"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURES_EMC" order="68" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement"/>
+        <descriptions defaultDescription="Settlement - EMC"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURES_EMC"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURE_BALTIC" order="69" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Term"/>
+        <descriptions defaultDescription="Term - Baltic"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURE_BALTIC"/>
       
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURE_BALTIC" order="70" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Settlement"/>
+        <descriptions defaultDescription="Settlement - Baltic"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_CURRENT_EXPOSURES_TOTAL_SETTLEMENT_EXPOSURE_BALTIC"/>
       
         <exceptionAggregationMetadata/>
       </measure>
     
       <measure id="Z_HANA_RISK_LC_LIMIT_IN_PER" order="83" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Risk LC Limit in %"/>
+        <descriptions defaultDescription="LC Limit in %"/>
+    
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_RISK_LC_LIMIT_IN_PER"/>
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_LC_SGX_DC" order="84" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="LC – SGX-DC"/>
+        <descriptions defaultDescription="LC - SGX-DC"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_LC_SGX_DC"/>
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_LC_CDP" order="85" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="LC-CDP"/>
+        <descriptions defaultDescription="LC - CDP"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_LC_CDP"/>
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_LC_DEPOSITORY" order="86" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="LC-Depository"/>
+        <descriptions defaultDescription="LC - Depository"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_LC_DEPOSITORY"/>
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_LC_EMC" order="87" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="LC-EMC"/>
+        <descriptions defaultDescription="LC - EMC"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_LC_EMC"/>
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_LC_BALTIC" order="88" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="LC-Baltic"/>
+        <descriptions defaultDescription="LC - Baltic"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_LC_BALTIC"/>
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_LC_FINANCE" order="89" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="LC-Finance"/>
+        <descriptions defaultDescription="LC - Finance"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_LC_FINANCE"/>
         <exceptionAggregationMetadata/>
       </measure>
@@ -721,27 +727,27 @@
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_LC_DEPOSITORY_EXPOSURE" order="91" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="LC – Depository Exposure"/>
+        <descriptions defaultDescription="LC - Depository"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_LC_DEPOSITORY_EXPOSURE"/>
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_LC_FINANCE_EXPOSURE" order="92" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="LC – Finance Exposure"/>
+        <descriptions defaultDescription="LC - Finance"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_LC_FINANCE_EXPOSURE"/>
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_LC_BALTIC_EXPOSURE" order="93" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="LC – Baltic Exposure"/>
+        <descriptions defaultDescription="LC - Baltic"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_LC_BALTIC_EXPOSURE"/>
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_LC_EMC_EXPOSURE" order="94" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="LC – EMC Exposure"/>
+        <descriptions defaultDescription="LC - EMC"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_LC_EMC_EXPOSURE"/>
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_CUSTODIAN_EXPOSURE" order="95" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Custodian Exposure"/>
+        <descriptions defaultDescription="Custodian - Finance"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_CUSTODIAN_EXPOSURE"/>
         <exceptionAggregationMetadata/>
       </measure>
@@ -751,7 +757,7 @@
         <exceptionAggregationMetadata/>
       </measure>
       <measure id="Z_HANA_TOTAL_TERM_EXCLUDING_DE" order="97" aggregationType="sum" measureType="simple">
-        <descriptions defaultDescription="Total Term (excluding Depository) + LC Exposure"/>
+        <descriptions defaultDescription="Total Term (excluding Depository)+LC Exposure"/>
         <measureMapping columnObjectName="Projection_1" columnName="Z_HANA_TOTAL_TERM_EXCLUDING_DE"/>
         <exceptionAggregationMetadata/>
       </measure>
@@ -778,6 +784,8 @@
           <attribute attributeName="BUT000_PARTNER"/>
         </exceptionAggregation>
         <formula>1</formula>
+        
+        
         
         
         

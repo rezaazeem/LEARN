@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="3.0" id="ZBVTRTX00011" applyPrivilegeType="NONE" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" dataCategory="CUBE" enforceSqlExecution="false" executionSemantic="UNDEFINED" outputViewType="Aggregation" xscCompatibilityMode="false">
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="3.0" id="ZBVTRTX00011" applyPrivilegeType="NONE" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" dataCategory="CUBE" enforceSqlExecution="false" executionSemantic="UNDEFINED" outputViewType="Aggregation" xscCompatibilityMode="false" mdsCubeConversionExecution="AT_LOADING_TIME">
 <origin/>
   <descriptions defaultDescription="[TRANSACTION] Bank Counterparty Limit Snapshot for Alert"/>
   <metadata changedAt="2024-03-28 13:25:16.902"/>
@@ -204,6 +204,9 @@
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_SETTLEMENT_EXPOSURE_EXCEEDS_TRIGGER_OF_15B" source="Z_HANA_SETTLEMENT_EXPOSURE_EXC"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_TERM_EXPOSURE_EXCEEDS_ABSOLUTE_TERM_LIMIT_DEPOSITORY_BREACH" source="Z_HANA_TRM_EXP_EXC_ABS_TRM_DEP"/>
         <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_SUB_LIMIT_BREACH_CHECK_FINANCE" source="Z_HANA_SUB_LIMIT_BREACH_CHECK_"/>
+      
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_LC_FINANCE_EXPOSURE" source="BSIK_DMBTR"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CUSTODIAN_EXPOSURE" source="Z_HANA_FINANCE_CUSTODIAN"/>
       </input>
     <filter>&quot;Z_HANA_DATE_E&quot; &gt;= '$$Z_IP_FR_DATE$$' AND &quot;Z_HANA_DATE_E&quot; &lt;= '$$Z_IP_TO_DATE$$' AND 
 (CASE WHEN '$$Z_IP_BANK_TYPE$$' = 'ALL' THEN (&quot;Z_HANA_BANK_TYPE&quot; != '') ELSE (&quot;Z_HANA_BANK_TYPE&quot; = '$$Z_IP_BANK_TYPE$$') END)</filter>
@@ -799,6 +802,7 @@
     
       <measure id="Z_HANA_RISK_LC_LIMIT_IN_PER" order="83" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="Risk LC Limit in %"/>
+    
         <measureMapping columnObjectName="Rank_1" columnName="Z_HANA_RISK_LC_LIMIT_IN_PER"/>
         <exceptionAggregationMetadata/>
       </measure>

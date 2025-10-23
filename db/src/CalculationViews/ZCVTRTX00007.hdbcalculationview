@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="3.0" id="ZCVTRTX00007" applyPrivilegeType="NONE" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" dataCategory="CUBE" enforceSqlExecution="false" executionSemantic="UNDEFINED" outputViewType="Aggregation" xscCompatibilityMode="false" mdsCubeConversionExecution="AT_LOADING_TIME">
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" schemaVersion="3.0" id="ZCVTRTX00007" applyPrivilegeType="NONE" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" dataCategory="CUBE" enforceSqlExecution="true" executionSemantic="UNDEFINED" outputViewType="Aggregation" xscCompatibilityMode="false" mdsCubeConversionExecution="AT_LOADING_TIME">
 <origin/>
   <descriptions defaultDescription="[TRANSACTION] Bank Counterparty Limt Report"/>
   <metadata changedAt="2024-03-28 13:26:01.263"/>
@@ -18345,7 +18345,7 @@ if(in(&quot;Z_HANA_BUY_CURRENCY&quot;,'GBP'),&quot;Z_HANA_BUY_VALUE&quot;*-1,if(
 </formula>
         </calculatedViewAttribute>
         <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_TOTAL_TERM_EXPOSURES_EXCLUDING_DEPOSITORY" length="23" scale="2" expressionLanguage="COLUMN_ENGINE">
-          <formula>IF(&quot;Z_HANA_BANK_TYPE&quot;='4. Custodian Banks',0,If(IsNull(&quot;Z_HANA_FINANCE_TERM&quot;+ &quot;Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURES_EMC&quot;+ &quot;Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURE_BALTIC&quot;+&quot;ZTBTRTX00005_PG2_DC_ADDITIONAL_EXPOSURE&quot; + &quot;ZTBTRTX00005_SC_CASH&quot; +&quot;ZTBTRTX00005_SC_ADDITIONAL_EXPOSURE&quot;+&quot;ZTBTRTX00005_DC_CASH&quot;),0,&quot;Z_HANA_FINANCE_TERM&quot;+ &quot;Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURES_EMC&quot;+ &quot;Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURE_BALTIC&quot;+&quot;ZTBTRTX00005_PG2_DC_ADDITIONAL_EXPOSURE&quot; + &quot;ZTBTRTX00005_SC_CASH&quot; +&quot;ZTBTRTX00005_SC_ADDITIONAL_EXPOSURE&quot;+&quot;ZTBTRTX00005_DC_CASH&quot;))</formula>
+          <formula>IF(&quot;Z_HANA_BANK_TYPE&quot;='4. Custodian Banks',0,If(IsNull(&quot;Z_HANA_FINANCE_TERM&quot;+ &quot;Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURES_EMC&quot;+ &quot;Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURE_BALTIC&quot;+&quot;ZTBTRTX00005_PG2_DC_ADDITIONAL_EXPOSURE&quot; + &quot;ZTBTRTX00005_SC_CASH&quot; +&quot;ZTBTRTX00005_DC_CASH&quot;),0,&quot;Z_HANA_FINANCE_TERM&quot;+ &quot;Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURES_EMC&quot;+ &quot;Z_HANA_CURRENT_EXPOSURES_TOTAL_TERM_EXPOSURE_BALTIC&quot; + &quot;ZTBTRTX00005_PG2_DC_ADDITIONAL_EXPOSURE&quot; + &quot;ZTBTRTX00005_SC_CASH&quot; + &quot;ZTBTRTX00005_DC_CASH&quot;))</formula>
         </calculatedViewAttribute>
         <calculatedViewAttribute datatype="DECIMAL" id="Z_HANA_TERM_SETTL_EXPOSURES_EXCLUDING_DEPOSITORY" length="23" scale="2" expressionLanguage="COLUMN_ENGINE">
           <formula>IF(&quot;Z_HANA_BANK_TYPE&quot;='4. Custodian Banks',0,If(IsNull(&quot;Z_HANA_TOTAL_SETTL_EXPOSURES_EXCLUDING_DEPOSITORY&quot;+&quot;Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY&quot;),0,&quot;Z_HANA_TOTAL_SETTL_EXPOSURES_EXCLUDING_DEPOSITORY&quot;+&quot;Z_HANA_TOTAL_TERM_LC_EXPOSURES_EXCLUDING_DEPOSITORY&quot;))</formula>
@@ -22631,6 +22631,7 @@ END</formula>
     
       <measure id="Z_HANA_EXISTING_SUBLIMIT_CLEARING_HOUSE_LC_SGX_DC" order="267" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="LC - SGX-DC"/>
+    
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_EXISTING_SUBLIMIT_CLEARING_HOUSE_LC_SGX_DC"/>
         <exceptionAggregationMetadata/>
       </measure>
@@ -22662,6 +22663,7 @@ END</formula>
     
       <measure id="Z_HANA_CURRENT_EXPOSURES_LC_DEPOSITORY" order="273" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="LC - Depository"/>
+    
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_CURRENT_EXPOSURES_LC_DEPOSITORY"/>
         <exceptionAggregationMetadata/>
       </measure>
@@ -22678,6 +22680,7 @@ END</formula>
     
       <measure id="BUT000_ZLCLIMIT" order="276" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="LC Limit in %"/>
+    
         <measureMapping columnObjectName="Projection_Semantics" columnName="BUT000_ZLCLIMIT"/>
         <exceptionAggregationMetadata/>
       </measure>
@@ -22694,12 +22697,14 @@ END</formula>
     
       <measure id="Z_HANA_FINANCE" order="281" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="Bond Exposure from Bank Issuer"/>
+    
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_FINANCE"/>
         <exceptionAggregationMetadata/>
       </measure>
     
       <measure id="Z_HANA_TOTAL_LC_LIMIT_EXCLUDE_EMC" order="282" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="Total LC Limit (excluding EMC)"/>
+    
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_TOTAL_LC_LIMIT_EXCLUDE_EMC"/>
         <exceptionAggregationMetadata/>
       </measure>
@@ -22721,6 +22726,7 @@ END</formula>
     
       <measure id="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION" order="287" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="Total Country/Region Term + LC Exposure"/>
+    
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_TOTAL_TERM_LC_EXPOSURE_EXCLUDING_DEPOSITORY_2_REGION"/>
         <exceptionAggregationMetadata/>
       </measure>
@@ -22732,6 +22738,7 @@ END</formula>
     
       <measure id="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC" order="290" aggregationType="sum" measureType="simple">
         <descriptions defaultDescription="Total LC Exposures (excluding EMC)"/>
+    
         <measureMapping columnObjectName="Projection_Semantics" columnName="Z_HANA_TOTAL_LC_EXPOSURES_EXCLUDING_EMC"/>
         <exceptionAggregationMetadata/>
       </measure>
