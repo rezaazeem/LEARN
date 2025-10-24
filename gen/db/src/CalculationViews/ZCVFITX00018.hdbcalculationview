@@ -1,0 +1,1658 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" xmlns:DataFoundation="http://www.sap.com/ndb/BiModelDataFoundation.ecore" xmlns:Dimension="http://www.sap.com/ndb/BiModelDimension.ecore" schemaVersion="3.0" id="ZCVFITX00018" applyPrivilegeType="NONE" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" dataCategory="CUBE" enforceSqlExecution="false" executionSemantic="UNDEFINED" outputViewType="Aggregation" xscCompatibilityMode="false" mdsCubeConversionExecution="AT_LOADING_TIME">
+<origin/>
+  <descriptions defaultDescription="[TRANSACTION] New MAS Capital - Bank Balance"/>
+  <metadata changedAt="2024-03-28 13:25:38.434"/>
+  <localVariables>
+  
+    <variable id="Z_IP_KEY_DATE" parameter="true">
+      <descriptions defaultDescription="Report Date"/>
+      <variableProperties datatype="DATE" mandatory="false" defaultExpressionLanguage="SQL">
+        <valueDomain type="Date"/>
+        <selection multiLine="false" type="SingleValue"/>
+        <defaultExpression>LAST_DAY(ADD_MONTHS(CURRENT_DATE, -1))</defaultExpression>
+      </variableProperties>
+    </variable>
+  </localVariables>
+  <variableMappings/>
+  <informationModelLayout relativeWidthScenario="37"/>
+  <dataSources>
+    <DataSource id="ZCVBCTX00002">
+      <resourceUri>ZCVBCTX00002</resourceUri>
+    </DataSource>
+    <DataSource id="V_T012K_BAM">
+      <resourceUri>V_T012K_BAM</resourceUri>
+    </DataSource>
+    <DataSource id="Projection_34$$$$V_T012K_BAM$$">
+      <resourceUri>V_T012K_BAM</resourceUri>
+    </DataSource>
+    <DataSource id="Projection_35$$$$V_T012K_BAM$$">
+      <resourceUri>V_T012K_BAM</resourceUri>
+    </DataSource>
+    <DataSource id="ZRTC_RATE">
+      <resourceUri>ZRTC_RATE</resourceUri>
+    </DataSource>
+    <DataSource id="BUT000">
+      <resourceUri>BUT000</resourceUri>
+    </DataSource>
+    <DataSource id="BP1012">
+      <resourceUri>BP1012</resourceUri>
+    </DataSource>
+    <DataSource id="ZCVCAMD00013">
+      <resourceUri>ZCVCAMD00013</resourceUri>
+    </DataSource>
+  </dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_2" filterExpressionLanguage="SQL">
+    <descriptions/>
+    <viewAttributes>
+        <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+        <viewAttribute id="ACDOCC_ANLN1"/>
+        <viewAttribute id="ACDOCC_AUDIT_TRA"/>
+        <viewAttribute id="ACDOCC_BPC_CATG"/>
+        <viewAttribute id="ACDOCC_CONS_CUR"/>
+        <viewAttribute id="ACDOCC_CONS_SL"/>
+        <viewAttribute id="ACDOCC_RYEAR"/>
+        <viewAttribute id="ACDOCC_FISCYEARPER"/>
+        <viewAttribute id="ACDOCC_POPER"/>
+        <viewAttribute id="ACDOCC_PERIV"/>
+        <viewAttribute id="ACDOCC_GLACCOUNT_TYPE"/>
+        <viewAttribute id="ACDOCC_HSL"/>
+        <viewAttribute id="ACDOCC_KDGRP"/>
+        <viewAttribute id="ACDOCC_KOKRS"/>
+        <viewAttribute id="ACDOCC_KSL"/>
+        <viewAttribute id="ACDOCC_KTOPL"/>
+        <viewAttribute id="ACDOCC_KUNNR"/>
+        <viewAttribute id="ACDOCC_MATNR"/>
+        <viewAttribute id="ACDOCC_MODEL"/>
+        <viewAttribute id="ACDOCC_MSL"/>
+        <viewAttribute id="ACDOCC_PBUKRS"/>
+        <viewAttribute id="ACDOCC_PPRCTR"/>
+        <viewAttribute id="ACDOCC_PRCTR"/>
+        <viewAttribute id="ACDOCC_SEGMENT"/>
+        <viewAttribute id="ACDOCC_RACCT"/>
+        <viewAttribute id="ACDOCC_RBUKRS"/>
+        <viewAttribute id="ACDOCC_RBUSA"/>
+        <viewAttribute id="ACDOCC_RCNTR"/>
+        <viewAttribute id="ACDOCC_RCONGR1"/>
+        <viewAttribute id="ACDOCC_RFAREA"/>
+        <viewAttribute id="ACDOCC_RHCUR"/>
+        <viewAttribute id="ACDOCC_RKCUR"/>
+        <viewAttribute id="ACDOCC_RMVCT"/>
+        <viewAttribute id="ACDOCC_RUNIT"/>
+        <viewAttribute id="ACDOCC_RWCUR"/>
+        <viewAttribute id="ACDOCC_SBUSA"/>
+        <viewAttribute id="ACDOCC_SCNTR"/>
+        <viewAttribute id="ACDOCC_PSEGMENT"/>
+        <viewAttribute id="ACDOCC_SFAREA"/>
+        <viewAttribute id="ACDOCC_WSL"/>
+        <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY1"/>
+        <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY2"/>
+        <viewAttribute id="ZTB_GLOBAL_DATA_PARTEXT"/>
+        <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
+        <viewAttribute id="Z_HANA_PENTITY"/>
+      
+      <viewAttribute id="ACDOCC_BUDAT"/></viewAttributes>
+    <calculatedViewAttributes/>
+      <input node="ZCVBCTX00002"/>
+    <filter>--&quot;ACDOCC_RCONGR1&quot;='G_SGX' 
+&quot;ACDOCC_RCONGR1&quot; = 'G_NONE' 
+AND &quot;ZTB_GLOBAL_DATA_SUBKEY1&quot;='AUDIT'
+AND &quot;ACDOCC_CONS_CUR&quot; = 'SGD'</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_33" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="V_T012K_BAM_BUKRS"/>
+      <viewAttribute id="V_T012K_BAM_HBKID"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="V_T012K_BAM_HKONT"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="Z_HANA_HKONT" datatype="NVARCHAR" length="10" expressionLanguage="SQL">
+        <formula>LEFT(&quot;V_T012K_BAM_HKONT&quot;,9) || '3'</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="V_T012K_BAM"/>
+    <filter>&quot;V_T012K_BAM_BUKRS&quot; !='3060' and &quot;V_T012K_BAM_BUKRS&quot;!='3100' and &quot;V_T012K_BAM_BUKRS&quot; != '5010'  and &quot;V_T012K_BAM_BUKRS&quot; !='3520' and  &quot;V_T012K_BAM_HKONT&quot;!=''</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_34" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="V_T012K_BAM_BUKRS"/>
+      <viewAttribute id="V_T012K_BAM_HBKID"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="V_T012K_BAM_HKONT"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="Z_HANA_HKONT" datatype="NVARCHAR" length="10" expressionLanguage="SQL">
+        <formula>LEFT(&quot;V_T012K_BAM_HKONT&quot;,9) || '2'</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Projection_34$$$$V_T012K_BAM$$"/>
+    <filter>&quot;V_T012K_BAM_BUKRS&quot; !='3060' and &quot;V_T012K_BAM_BUKRS&quot;!='3100' and &quot;V_T012K_BAM_BUKRS&quot; != '5010'  and &quot;V_T012K_BAM_BUKRS&quot; !='3520' and  &quot;V_T012K_BAM_HKONT&quot;!=''</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_35" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="V_T012K_BAM_BUKRS"/>
+      <viewAttribute id="V_T012K_BAM_HBKID"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="V_T012K_BAM_HKONT"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_35$$$$V_T012K_BAM$$"/>
+    <filter>&quot;V_T012K_BAM_BUKRS&quot; !='3060' and &quot;V_T012K_BAM_BUKRS&quot;!='3100' and &quot;V_T012K_BAM_BUKRS&quot; != '5010'  and &quot;V_T012K_BAM_BUKRS&quot; !='3520' and  &quot;V_T012K_BAM_HKONT&quot;!=''</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_43" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="CATEGORY"/>
+      <viewAttribute id="CURTYPE"/>
+      <viewAttribute id="EXRATE"/>
+      <viewAttribute id="FISCPERIOD"/>
+      <viewAttribute id="FPERIOD"/>
+      <viewAttribute id="FVARIANT"/>
+      <viewAttribute id="FYEAR"/>
+      <viewAttribute id="RTCDATE_OUTPUT"/>
+      <viewAttribute id="R_ACCT"/>
+      <viewAttribute id="R_ENTITY"/>
+      <viewAttribute id="R_ENTITY_1"/>
+      <viewAttribute id="TCURR_DATE_OUTPUT"/>
+      <viewAttribute id="TO_CURR"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="ZRTC_RATE"/>
+    <filter>&quot;CURTYPE&quot; = 'C'
+AND &quot;FYEAR&quot; = (CASE WHEN MONTH('$$Z_IP_KEY_DATE$$')&lt;7 THEN YEAR('$$Z_IP_KEY_DATE$$') ELSE (YEAR('$$Z_IP_KEY_DATE$$') + 1) END) </filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_44" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_ZHBKID1"/>
+      <viewAttribute id="BUT000_ZHBKID2"/>
+      <viewAttribute id="BUT000_ZHBKID3"/>
+      <viewAttribute id="BUT000_ZHBKID4"/>
+      <viewAttribute id="BUT000_ZHBKID5"/>
+      <viewAttribute id="BUT000_ZHBKID6"/>
+      <viewAttribute id="BUT000_ZHBKID7"/>
+      <viewAttribute id="BUT000_ZHBKID8"/>
+      <viewAttribute id="BUT000_ZHBKID9"/>
+      <viewAttribute id="BUT000_ZHBKID10"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="BUT000_ZBKID2"/>
+      <viewAttribute id="BUT000_ZBKID3"/>
+      <viewAttribute id="BUT000_ZBKID4"/>
+      <viewAttribute id="BUT000_ZBKID5"/>
+      <viewAttribute id="BUT000_ZBKID6"/>
+      <viewAttribute id="BUT000_ZBKID7"/>
+      <viewAttribute id="BUT000_ZBKID8"/>
+      <viewAttribute id="BUT000_ZBKID9"/>
+      <viewAttribute id="BUT000_ZBKID10"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="BUT000"/>
+    <filter>&quot;BUT000_PARTNER&quot; &gt;= '0006200000' 
+AND &quot;BUT000_PARTNER&quot; &lt; '0006300000'</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_55" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="BP1012_PARTNER"/>
+      <viewAttribute id="BP1012_DATE_TO"/>
+      <viewAttribute id="BP1012_GRADE_METHOD"/>
+      <viewAttribute id="BP1012_DATE_FROM"/>
+      <viewAttribute id="BP1012_GRADE"/>
+      <viewAttribute id="BP1012_DATE_TO_E"/>
+      <viewAttribute id="BP1012_DATE_FROM_E"/>
+      <viewAttribute id="BP1012_DATE_WHEN"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="BP1012"/>
+    <filter>&quot;BP1012_GRADE_METHOD&quot; = 'Moody BCA'
+AND &quot;BP1012_DATE_FROM_E&quot; &lt;= '$$Z_IP_KEY_DATE$$'
+AND &quot;BP1012_DATE_TO_E&quot; &gt;= '$$Z_IP_KEY_DATE$$'</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_56" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="ZTB_GLOBAL_DATA_USAGEID"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_STATUS"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY1"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY2"/>
+      <viewAttribute id="Z_HANA_DATAE_E"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_DATAB_E"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="ZCVCAMD00013"/>
+    <filter>&quot;ZTB_GLOBAL_DATA_USAGEID&quot; ='HDGL_RCC2'
+AND &quot;ZTB_GLOBAL_DATA_SUBKEY1&quot; = 'WEIGHT'
+AND &quot;ZTB_GLOBAL_DATA_STATUS&quot; ='02' 
+AND &quot;ZTB_GLOBAL_DATA_DATAB_E&quot; &lt;= '$$Z_IP_KEY_DATE$$'</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_39" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="ACDOCC_ANLN1"/>
+      <viewAttribute id="ACDOCC_AUDIT_TRA"/>
+      <viewAttribute id="ACDOCC_BPC_CATG"/>
+      <viewAttribute id="ACDOCC_CONS_CUR"/>
+      <viewAttribute id="ACDOCC_CONS_SL"/>
+      <viewAttribute id="ACDOCC_RYEAR"/>
+      <viewAttribute id="ACDOCC_FISCYEARPER"/>
+      <viewAttribute id="ACDOCC_POPER"/>
+      <viewAttribute id="ACDOCC_PERIV"/>
+      <viewAttribute id="ACDOCC_GLACCOUNT_TYPE"/>
+      <viewAttribute id="ACDOCC_HSL"/>
+      <viewAttribute id="ACDOCC_KDGRP"/>
+      <viewAttribute id="ACDOCC_KOKRS"/>
+      <viewAttribute id="ACDOCC_KSL"/>
+      <viewAttribute id="ACDOCC_KTOPL"/>
+      <viewAttribute id="ACDOCC_KUNNR"/>
+      <viewAttribute id="ACDOCC_MATNR"/>
+      <viewAttribute id="ACDOCC_MODEL"/>
+      <viewAttribute id="ACDOCC_MSL"/>
+      <viewAttribute id="ACDOCC_PBUKRS"/>
+      <viewAttribute id="ACDOCC_PPRCTR"/>
+      <viewAttribute id="ACDOCC_PRCTR"/>
+      <viewAttribute id="ACDOCC_SEGMENT"/>
+      <viewAttribute id="ACDOCC_RACCT"/>
+      <viewAttribute id="ACDOCC_RBUKRS"/>
+      <viewAttribute id="ACDOCC_RBUSA"/>
+      <viewAttribute id="ACDOCC_RCNTR"/>
+      <viewAttribute id="ACDOCC_RCONGR1"/>
+      <viewAttribute id="ACDOCC_RFAREA"/>
+      <viewAttribute id="ACDOCC_RHCUR"/>
+      <viewAttribute id="ACDOCC_RKCUR"/>
+      <viewAttribute id="ACDOCC_RMVCT"/>
+      <viewAttribute id="ACDOCC_RUNIT"/>
+      <viewAttribute id="ACDOCC_RWCUR"/>
+      <viewAttribute id="ACDOCC_SBUSA"/>
+      <viewAttribute id="ACDOCC_SCNTR"/>
+      <viewAttribute id="ACDOCC_PSEGMENT"/>
+      <viewAttribute id="ACDOCC_SFAREA"/>
+      <viewAttribute id="ACDOCC_WSL"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY1"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY2"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARTEXT"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
+      <viewAttribute id="Z_HANA_PENTITY"/>
+    
+      <viewAttribute id="ACDOCC_BUDAT"/></viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_2"/>
+    <filter>(&quot;ACDOCC_RYEAR&quot; = (CASE WHEN MONTH('$$Z_IP_KEY_DATE$$')&lt;7 THEN YEAR('$$Z_IP_KEY_DATE$$') ELSE (YEAR('$$Z_IP_KEY_DATE$$') + 1) END) ) 
+AND &quot;ACDOCC_BUDAT&quot; &lt;= REPLACE('$$Z_IP_KEY_DATE$$','-','')
+--AND &quot;ACDOCC_CONS_CUR&quot; = 'SGD'
+AND (&quot;ACDOCC_RACCT&quot; BETWEEN '0001100000' AND '0001199999')</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_36">
+    <viewAttributes>
+      <viewAttribute id="V_T012K_BAM_HBKID"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="V_T012K_BAM_HKONT"/>
+    
+      <viewAttribute id="V_T012K_BAM_BUKRS"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_33">
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_HKONT" source="Z_HANA_HKONT"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_37">
+    <viewAttributes>
+      <viewAttribute id="V_T012K_BAM_HBKID"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="V_T012K_BAM_HKONT"/>
+    
+      <viewAttribute id="V_T012K_BAM_BUKRS"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_34">
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_HKONT" source="Z_HANA_HKONT"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_38">
+    <viewAttributes>
+      <viewAttribute id="V_T012K_BAM_HBKID"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="V_T012K_BAM_HKONT"/>
+    
+      <viewAttribute id="V_T012K_BAM_BUKRS"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_35"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_45">
+    <viewAttributes>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_44">
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="BUT000_ZHBKID1"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_46">
+    <viewAttributes>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_44">
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="BUT000_ZHBKID2"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_47">
+    <viewAttributes>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_44">
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="BUT000_ZHBKID3"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_48">
+    <viewAttributes>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_44">
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="BUT000_ZHBKID4"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_49">
+    <viewAttributes>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_44">
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="BUT000_ZHBKID5"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_50">
+    <viewAttributes>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_44">
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="BUT000_ZHBKID6"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_51">
+    <viewAttributes>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_44">
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="BUT000_ZHBKID7"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_52">
+    <viewAttributes>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_44">
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="BUT000_ZHBKID8"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_53">
+    <viewAttributes>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_44">
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="BUT000_ZHBKID9"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_54">
+    <viewAttributes>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_44">
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="BUT000_ZHBKID10"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_41" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="ACDOCC_ANLN1"/>
+      <viewAttribute id="ACDOCC_AUDIT_TRA"/>
+      <viewAttribute id="ACDOCC_BPC_CATG"/>
+      <viewAttribute id="ACDOCC_CONS_CUR"/>
+      <viewAttribute id="ACDOCC_CONS_SL"/>
+      <viewAttribute id="ACDOCC_RYEAR"/>
+      <viewAttribute id="ACDOCC_FISCYEARPER"/>
+      <viewAttribute id="ACDOCC_POPER"/>
+      <viewAttribute id="ACDOCC_PERIV"/>
+      <viewAttribute id="ACDOCC_GLACCOUNT_TYPE"/>
+      <viewAttribute id="ACDOCC_HSL"/>
+      <viewAttribute id="ACDOCC_KDGRP"/>
+      <viewAttribute id="ACDOCC_KOKRS"/>
+      <viewAttribute id="ACDOCC_KSL"/>
+      <viewAttribute id="ACDOCC_KTOPL"/>
+      <viewAttribute id="ACDOCC_KUNNR"/>
+      <viewAttribute id="ACDOCC_MATNR"/>
+      <viewAttribute id="ACDOCC_MODEL"/>
+      <viewAttribute id="ACDOCC_MSL"/>
+      <viewAttribute id="ACDOCC_PBUKRS"/>
+      <viewAttribute id="ACDOCC_PPRCTR"/>
+      <viewAttribute id="ACDOCC_PRCTR"/>
+      <viewAttribute id="ACDOCC_SEGMENT"/>
+      <viewAttribute id="ACDOCC_RACCT"/>
+      <viewAttribute id="ACDOCC_RBUKRS"/>
+      <viewAttribute id="ACDOCC_RBUSA"/>
+      <viewAttribute id="ACDOCC_RCNTR"/>
+      <viewAttribute id="ACDOCC_RCONGR1"/>
+      <viewAttribute id="ACDOCC_RFAREA"/>
+      <viewAttribute id="ACDOCC_RHCUR"/>
+      <viewAttribute id="ACDOCC_RKCUR"/>
+      <viewAttribute id="ACDOCC_RMVCT"/>
+      <viewAttribute id="ACDOCC_RUNIT"/>
+      <viewAttribute id="ACDOCC_RWCUR"/>
+      <viewAttribute id="ACDOCC_SBUSA"/>
+      <viewAttribute id="ACDOCC_SCNTR"/>
+      <viewAttribute id="ACDOCC_PSEGMENT"/>
+      <viewAttribute id="ACDOCC_SFAREA"/>
+      <viewAttribute id="ACDOCC_WSL"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY1"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY2"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARTEXT"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
+      <viewAttribute id="Z_HANA_PENTITY"/>
+      <viewAttribute id="ACDOCC_BUDAT"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_39"/>
+    <filter>&quot;RTC_ENTITY_M_ENTITY&quot; = '3510'</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_42" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="ACDOCC_ANLN1"/>
+      <viewAttribute id="ACDOCC_AUDIT_TRA"/>
+      <viewAttribute id="ACDOCC_BPC_CATG"/>
+      <viewAttribute id="ACDOCC_CONS_CUR"/>
+      <viewAttribute id="ACDOCC_CONS_SL"/>
+      <viewAttribute id="ACDOCC_RYEAR"/>
+      <viewAttribute id="ACDOCC_FISCYEARPER"/>
+      <viewAttribute id="ACDOCC_POPER"/>
+      <viewAttribute id="ACDOCC_PERIV"/>
+      <viewAttribute id="ACDOCC_GLACCOUNT_TYPE"/>
+      <viewAttribute id="ACDOCC_HSL"/>
+      <viewAttribute id="ACDOCC_KDGRP"/>
+      <viewAttribute id="ACDOCC_KOKRS"/>
+      <viewAttribute id="ACDOCC_KSL"/>
+      <viewAttribute id="ACDOCC_KTOPL"/>
+      <viewAttribute id="ACDOCC_KUNNR"/>
+      <viewAttribute id="ACDOCC_MATNR"/>
+      <viewAttribute id="ACDOCC_MODEL"/>
+      <viewAttribute id="ACDOCC_MSL"/>
+      <viewAttribute id="ACDOCC_PBUKRS"/>
+      <viewAttribute id="ACDOCC_PPRCTR"/>
+      <viewAttribute id="ACDOCC_PRCTR"/>
+      <viewAttribute id="ACDOCC_SEGMENT"/>
+      <viewAttribute id="ACDOCC_RACCT"/>
+      <viewAttribute id="ACDOCC_RBUKRS"/>
+      <viewAttribute id="ACDOCC_RBUSA"/>
+      <viewAttribute id="ACDOCC_RCNTR"/>
+      <viewAttribute id="ACDOCC_RCONGR1"/>
+      <viewAttribute id="ACDOCC_RFAREA"/>
+      <viewAttribute id="ACDOCC_RHCUR"/>
+      <viewAttribute id="ACDOCC_RKCUR"/>
+      <viewAttribute id="ACDOCC_RMVCT"/>
+      <viewAttribute id="ACDOCC_RUNIT"/>
+      <viewAttribute id="ACDOCC_RWCUR"/>
+      <viewAttribute id="ACDOCC_SBUSA"/>
+      <viewAttribute id="ACDOCC_SCNTR"/>
+      <viewAttribute id="ACDOCC_PSEGMENT"/>
+      <viewAttribute id="ACDOCC_SFAREA"/>
+      <viewAttribute id="ACDOCC_WSL"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY1"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY2"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARTEXT"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
+      <viewAttribute id="Z_HANA_PENTITY"/>
+      <viewAttribute id="ACDOCC_BUDAT"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="Z_HANA_HSL" datatype="DECIMAL" length="23" scale="2" expressionLanguage="SQL">
+        <formula>&quot;ACDOCC_CONS_SL&quot;</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Projection_39"/>
+    <filter>&quot;RTC_ENTITY_M_ENTITY&quot; NOT IN ('3510','') 
+AND &quot;RTC_ENTITY_M_ENTITY&quot; IS NOT NULL</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:UnionView" id="Union_5">
+    <viewAttributes>
+      <viewAttribute id="V_T012K_BAM_HBKID"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="V_T012K_BAM_HKONT"/>
+    
+      <viewAttribute id="V_T012K_BAM_BUKRS"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_38" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_HBKID" source="V_T012K_BAM_HBKID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_WAERS" source="V_T012K_BAM_WAERS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_HKONT" source="V_T012K_BAM_HKONT"/>
+    
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_BUKRS" source="V_T012K_BAM_BUKRS"/>
+    </input>
+    <input node="Projection_37" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_HBKID" source="V_T012K_BAM_HBKID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_WAERS" source="V_T012K_BAM_WAERS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_HKONT" source="V_T012K_BAM_HKONT"/>
+    
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_BUKRS" source="V_T012K_BAM_BUKRS"/>
+    </input>
+    <input node="Projection_36" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_HBKID" source="V_T012K_BAM_HBKID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_WAERS" source="V_T012K_BAM_WAERS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_HKONT" source="V_T012K_BAM_HKONT"/>
+    
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_BUKRS" source="V_T012K_BAM_BUKRS"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:UnionView" id="Union_7">
+    <viewAttributes>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_45" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="BUT000_PARTNER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="BUT000_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_GROUP" source="BUT000_BU_GROUP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPEXT" source="BUT000_BPEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="Z_HANA_ZHKBID"/>
+    </input>
+    <input node="Projection_46" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="BUT000_PARTNER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="BUT000_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_GROUP" source="BUT000_BU_GROUP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPEXT" source="BUT000_BPEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="Z_HANA_ZHKBID"/>
+    </input>
+    <input node="Projection_47" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="BUT000_PARTNER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="BUT000_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_GROUP" source="BUT000_BU_GROUP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPEXT" source="BUT000_BPEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="Z_HANA_ZHKBID"/>
+    </input>
+    <input node="Projection_48" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="BUT000_PARTNER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="BUT000_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_GROUP" source="BUT000_BU_GROUP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPEXT" source="BUT000_BPEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="Z_HANA_ZHKBID"/>
+    </input>
+    <input node="Projection_49" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="BUT000_PARTNER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="BUT000_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_GROUP" source="BUT000_BU_GROUP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPEXT" source="BUT000_BPEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="Z_HANA_ZHKBID"/>
+    </input>
+    <input node="Projection_50" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="BUT000_PARTNER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="BUT000_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_GROUP" source="BUT000_BU_GROUP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPEXT" source="BUT000_BPEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="Z_HANA_ZHKBID"/>
+    </input>
+    <input node="Projection_51" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="BUT000_PARTNER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="BUT000_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_GROUP" source="BUT000_BU_GROUP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPEXT" source="BUT000_BPEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="Z_HANA_ZHKBID"/>
+    </input>
+    <input node="Projection_52" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="BUT000_PARTNER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="BUT000_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_GROUP" source="BUT000_BU_GROUP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPEXT" source="BUT000_BPEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="Z_HANA_ZHKBID"/>
+    </input>
+    <input node="Projection_53" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="BUT000_PARTNER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="BUT000_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_GROUP" source="BUT000_BU_GROUP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPEXT" source="BUT000_BPEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="Z_HANA_ZHKBID"/>
+    </input>
+    <input node="Projection_54" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="BUT000_PARTNER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="BUT000_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_GROUP" source="BUT000_BU_GROUP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPEXT" source="BUT000_BPEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="Z_HANA_ZHKBID"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_26" cardinality="CN_1" joinType="leftOuter">
+    <viewAttributes>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="ACDOCC_ANLN1"/>
+      <viewAttribute id="ACDOCC_AUDIT_TRA"/>
+      <viewAttribute id="ACDOCC_BPC_CATG"/>
+      <viewAttribute id="ACDOCC_CONS_CUR"/>
+      <viewAttribute id="ACDOCC_CONS_SL" aggregationType="sum"/>
+      <viewAttribute id="ACDOCC_RYEAR"/>
+      <viewAttribute id="ACDOCC_FISCYEARPER"/>
+      <viewAttribute id="ACDOCC_POPER"/>
+      <viewAttribute id="ACDOCC_PERIV"/>
+      <viewAttribute id="ACDOCC_GLACCOUNT_TYPE"/>
+      <viewAttribute id="ACDOCC_HSL" aggregationType="sum"/>
+      <viewAttribute id="ACDOCC_KDGRP"/>
+      <viewAttribute id="ACDOCC_KOKRS"/>
+      <viewAttribute id="ACDOCC_KSL" aggregationType="sum"/>
+      <viewAttribute id="ACDOCC_KTOPL"/>
+      <viewAttribute id="ACDOCC_KUNNR"/>
+      <viewAttribute id="ACDOCC_MATNR"/>
+      <viewAttribute id="ACDOCC_MODEL"/>
+      <viewAttribute id="ACDOCC_MSL" aggregationType="sum"/>
+      <viewAttribute id="ACDOCC_PBUKRS"/>
+      <viewAttribute id="ACDOCC_PPRCTR"/>
+      <viewAttribute id="ACDOCC_PRCTR"/>
+      <viewAttribute id="ACDOCC_SEGMENT"/>
+      <viewAttribute id="ACDOCC_RACCT"/>
+      <viewAttribute id="ACDOCC_RBUKRS"/>
+      <viewAttribute id="ACDOCC_RBUSA"/>
+      <viewAttribute id="ACDOCC_RCNTR"/>
+      <viewAttribute id="ACDOCC_RCONGR1"/>
+      <viewAttribute id="ACDOCC_RFAREA"/>
+      <viewAttribute id="ACDOCC_RHCUR"/>
+      <viewAttribute id="ACDOCC_RKCUR"/>
+      <viewAttribute id="ACDOCC_RMVCT"/>
+      <viewAttribute id="ACDOCC_RUNIT"/>
+      <viewAttribute id="ACDOCC_RWCUR"/>
+      <viewAttribute id="ACDOCC_SBUSA"/>
+      <viewAttribute id="ACDOCC_SCNTR"/>
+      <viewAttribute id="ACDOCC_PSEGMENT"/>
+      <viewAttribute id="ACDOCC_SFAREA"/>
+      <viewAttribute id="ACDOCC_WSL" aggregationType="sum"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY1"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY2"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARTEXT"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
+      <viewAttribute id="Z_HANA_PENTITY"/>
+      <viewAttribute id="ACDOCC_BUDAT"/>
+      <viewAttribute id="ZRTC_RATE_CURTYPE"/>
+      <viewAttribute id="ZRTC_RATE_EXRATE" aggregationType="sum"/>
+      <viewAttribute id="ZRTC_RATE_TO_CURR"/>
+      <viewAttribute hidden="true" id="JOIN$ACDOCC_FISCYEARPER$FISCPERIOD"/>
+      <viewAttribute hidden="true" id="JOIN$ACDOCC_RHCUR$TO_CURR"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="Z_HANA_HSL" datatype="DECIMAL" length="23" expressionLanguage="SQL" scale="2">
+        <formula>&quot;ACDOCC_CONS_SL&quot; * &quot;ZRTC_RATE_EXRATE&quot;</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Projection_41">
+      <mapping xsi:type="Calculation:AttributeMapping" target="RTC_ENTITY_M_ENTITY" source="RTC_ENTITY_M_ENTITY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_ANLN1" source="ACDOCC_ANLN1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_AUDIT_TRA" source="ACDOCC_AUDIT_TRA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_BPC_CATG" source="ACDOCC_BPC_CATG"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_CONS_CUR" source="ACDOCC_CONS_CUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_CONS_SL" source="ACDOCC_CONS_SL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RYEAR" source="ACDOCC_RYEAR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_FISCYEARPER" source="ACDOCC_FISCYEARPER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_POPER" source="ACDOCC_POPER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PERIV" source="ACDOCC_PERIV"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_GLACCOUNT_TYPE" source="ACDOCC_GLACCOUNT_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_HSL" source="ACDOCC_HSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KDGRP" source="ACDOCC_KDGRP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KOKRS" source="ACDOCC_KOKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KSL" source="ACDOCC_KSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KTOPL" source="ACDOCC_KTOPL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KUNNR" source="ACDOCC_KUNNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_MATNR" source="ACDOCC_MATNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_MODEL" source="ACDOCC_MODEL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_MSL" source="ACDOCC_MSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PBUKRS" source="ACDOCC_PBUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PPRCTR" source="ACDOCC_PPRCTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PRCTR" source="ACDOCC_PRCTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SEGMENT" source="ACDOCC_SEGMENT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RACCT" source="ACDOCC_RACCT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RBUKRS" source="ACDOCC_RBUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RBUSA" source="ACDOCC_RBUSA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RCNTR" source="ACDOCC_RCNTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RCONGR1" source="ACDOCC_RCONGR1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RFAREA" source="ACDOCC_RFAREA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RHCUR" source="ACDOCC_RHCUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RKCUR" source="ACDOCC_RKCUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RMVCT" source="ACDOCC_RMVCT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RUNIT" source="ACDOCC_RUNIT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RWCUR" source="ACDOCC_RWCUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SBUSA" source="ACDOCC_SBUSA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SCNTR" source="ACDOCC_SCNTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PSEGMENT" source="ACDOCC_PSEGMENT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SFAREA" source="ACDOCC_SFAREA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_WSL" source="ACDOCC_WSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_SUBKEY1" source="ZTB_GLOBAL_DATA_SUBKEY1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_SUBKEY2" source="ZTB_GLOBAL_DATA_SUBKEY2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_PARTEXT" source="ZTB_GLOBAL_DATA_PARTEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_PARVA1" source="ZTB_GLOBAL_DATA_PARVA1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_PENTITY" source="Z_HANA_PENTITY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_BUDAT" source="ACDOCC_BUDAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$ACDOCC_FISCYEARPER$FISCPERIOD" source="ACDOCC_FISCYEARPER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$ACDOCC_RHCUR$TO_CURR" source="ACDOCC_RHCUR"/>
+    </input>
+    <input node="Projection_43">
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZRTC_RATE_CURTYPE" source="CURTYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZRTC_RATE_EXRATE" source="EXRATE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZRTC_RATE_TO_CURR" source="TO_CURR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$ACDOCC_FISCYEARPER$FISCPERIOD" source="FISCPERIOD"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$ACDOCC_RHCUR$TO_CURR" source="TO_CURR"/>
+    </input>
+    <joinAttribute name="JOIN$ACDOCC_FISCYEARPER$FISCPERIOD"/>
+    <joinAttribute name="JOIN$ACDOCC_RHCUR$TO_CURR"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:RankView" id="Rank_2">
+    <viewAttributes>
+      <viewAttribute id="V_T012K_BAM_HBKID"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="V_T012K_BAM_HKONT"/>
+    
+      <viewAttribute id="V_T012K_BAM_BUKRS"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Union_5"/>
+    <rankingFilter type="ROW_NUMBER" offsetReference="FRONT" dynamicPartitionAttributes="false">
+      <partitionViewAttributeName id="V_T012K_BAM_HBKID"/>
+      <partitionViewAttributeName id="V_T012K_BAM_WAERS"/>
+      <partitionViewAttributeName id="V_T012K_BAM_HKONT"/>
+      <partitionViewAttributeName id="V_T012K_BAM_BUKRS"/>
+      <order byViewAttributeName="V_T012K_BAM_HKONT" direction="DESC"/>
+      <rankThreshold>
+        <value>1</value>
+      </rankThreshold>
+    </rankingFilter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:UnionView" id="Union_6">
+    <viewAttributes>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="ACDOCC_ANLN1"/>
+      <viewAttribute id="ACDOCC_AUDIT_TRA"/>
+      <viewAttribute id="ACDOCC_BPC_CATG"/>
+      <viewAttribute id="ACDOCC_CONS_CUR"/>
+      <viewAttribute id="ACDOCC_CONS_SL" aggregationType="sum"/>
+      <viewAttribute id="ACDOCC_RYEAR"/>
+      <viewAttribute id="ACDOCC_FISCYEARPER"/>
+      <viewAttribute id="ACDOCC_POPER"/>
+      <viewAttribute id="ACDOCC_PERIV"/>
+      <viewAttribute id="ACDOCC_GLACCOUNT_TYPE"/>
+      <viewAttribute id="ACDOCC_HSL" aggregationType="sum"/>
+      <viewAttribute id="ACDOCC_KDGRP"/>
+      <viewAttribute id="ACDOCC_KOKRS"/>
+      <viewAttribute id="ACDOCC_KSL" aggregationType="sum"/>
+      <viewAttribute id="ACDOCC_KTOPL"/>
+      <viewAttribute id="ACDOCC_KUNNR"/>
+      <viewAttribute id="ACDOCC_MATNR"/>
+      <viewAttribute id="ACDOCC_MODEL"/>
+      <viewAttribute id="ACDOCC_MSL" aggregationType="sum"/>
+      <viewAttribute id="ACDOCC_PBUKRS"/>
+      <viewAttribute id="ACDOCC_PPRCTR"/>
+      <viewAttribute id="ACDOCC_PRCTR"/>
+      <viewAttribute id="ACDOCC_SEGMENT"/>
+      <viewAttribute id="ACDOCC_RACCT"/>
+      <viewAttribute id="ACDOCC_RBUKRS"/>
+      <viewAttribute id="ACDOCC_RBUSA"/>
+      <viewAttribute id="ACDOCC_RCNTR"/>
+      <viewAttribute id="ACDOCC_RCONGR1"/>
+      <viewAttribute id="ACDOCC_RFAREA"/>
+      <viewAttribute id="ACDOCC_RHCUR"/>
+      <viewAttribute id="ACDOCC_RKCUR"/>
+      <viewAttribute id="ACDOCC_RMVCT"/>
+      <viewAttribute id="ACDOCC_RUNIT"/>
+      <viewAttribute id="ACDOCC_RWCUR"/>
+      <viewAttribute id="ACDOCC_SBUSA"/>
+      <viewAttribute id="ACDOCC_SCNTR"/>
+      <viewAttribute id="ACDOCC_PSEGMENT"/>
+      <viewAttribute id="ACDOCC_SFAREA"/>
+      <viewAttribute id="ACDOCC_WSL" aggregationType="sum"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY1"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY2"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARTEXT"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
+      <viewAttribute id="Z_HANA_PENTITY"/>
+      <viewAttribute id="ACDOCC_BUDAT"/>
+      <viewAttribute id="Z_HANA_HSL" aggregationType="sum"/>
+    
+      <viewAttribute id="Z_HANA_CURR"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_42" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="RTC_ENTITY_M_ENTITY" source="RTC_ENTITY_M_ENTITY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_ANLN1" source="ACDOCC_ANLN1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_AUDIT_TRA" source="ACDOCC_AUDIT_TRA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_BPC_CATG" source="ACDOCC_BPC_CATG"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_CONS_CUR" source="ACDOCC_CONS_CUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_CONS_SL" source="ACDOCC_CONS_SL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RYEAR" source="ACDOCC_RYEAR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_FISCYEARPER" source="ACDOCC_FISCYEARPER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_POPER" source="ACDOCC_POPER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PERIV" source="ACDOCC_PERIV"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_GLACCOUNT_TYPE" source="ACDOCC_GLACCOUNT_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_HSL" source="ACDOCC_HSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KDGRP" source="ACDOCC_KDGRP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KOKRS" source="ACDOCC_KOKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KSL" source="ACDOCC_KSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KTOPL" source="ACDOCC_KTOPL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KUNNR" source="ACDOCC_KUNNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_MATNR" source="ACDOCC_MATNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_MODEL" source="ACDOCC_MODEL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_MSL" source="ACDOCC_MSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PBUKRS" source="ACDOCC_PBUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PPRCTR" source="ACDOCC_PPRCTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PRCTR" source="ACDOCC_PRCTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SEGMENT" source="ACDOCC_SEGMENT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RACCT" source="ACDOCC_RACCT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RBUKRS" source="ACDOCC_RBUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RBUSA" source="ACDOCC_RBUSA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RCNTR" source="ACDOCC_RCNTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RCONGR1" source="ACDOCC_RCONGR1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RFAREA" source="ACDOCC_RFAREA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RHCUR" source="ACDOCC_RHCUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RKCUR" source="ACDOCC_RKCUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RMVCT" source="ACDOCC_RMVCT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RUNIT" source="ACDOCC_RUNIT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RWCUR" source="ACDOCC_RWCUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SBUSA" source="ACDOCC_SBUSA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SCNTR" source="ACDOCC_SCNTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PSEGMENT" source="ACDOCC_PSEGMENT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SFAREA" source="ACDOCC_SFAREA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_WSL" source="ACDOCC_WSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_SUBKEY1" source="ZTB_GLOBAL_DATA_SUBKEY1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_SUBKEY2" source="ZTB_GLOBAL_DATA_SUBKEY2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_PARTEXT" source="ZTB_GLOBAL_DATA_PARTEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_PARVA1" source="ZTB_GLOBAL_DATA_PARVA1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_PENTITY" source="Z_HANA_PENTITY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_BUDAT" source="ACDOCC_BUDAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_HSL" source="Z_HANA_HSL"/>
+    
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURR" source="ACDOCC_CONS_CUR"/>
+    </input>
+    <input node="Join_26" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="RTC_ENTITY_M_ENTITY" source="RTC_ENTITY_M_ENTITY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_ANLN1" source="ACDOCC_ANLN1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_AUDIT_TRA" source="ACDOCC_AUDIT_TRA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_BPC_CATG" source="ACDOCC_BPC_CATG"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_CONS_CUR" source="ACDOCC_CONS_CUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_CONS_SL" source="ACDOCC_CONS_SL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RYEAR" source="ACDOCC_RYEAR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_FISCYEARPER" source="ACDOCC_FISCYEARPER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_POPER" source="ACDOCC_POPER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PERIV" source="ACDOCC_PERIV"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_GLACCOUNT_TYPE" source="ACDOCC_GLACCOUNT_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_HSL" source="ACDOCC_HSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KDGRP" source="ACDOCC_KDGRP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KOKRS" source="ACDOCC_KOKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KSL" source="ACDOCC_KSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KTOPL" source="ACDOCC_KTOPL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KUNNR" source="ACDOCC_KUNNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_MATNR" source="ACDOCC_MATNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_MODEL" source="ACDOCC_MODEL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_MSL" source="ACDOCC_MSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PBUKRS" source="ACDOCC_PBUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PPRCTR" source="ACDOCC_PPRCTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PRCTR" source="ACDOCC_PRCTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SEGMENT" source="ACDOCC_SEGMENT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RACCT" source="ACDOCC_RACCT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RBUKRS" source="ACDOCC_RBUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RBUSA" source="ACDOCC_RBUSA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RCNTR" source="ACDOCC_RCNTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RCONGR1" source="ACDOCC_RCONGR1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RFAREA" source="ACDOCC_RFAREA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RHCUR" source="ACDOCC_RHCUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RKCUR" source="ACDOCC_RKCUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RMVCT" source="ACDOCC_RMVCT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RUNIT" source="ACDOCC_RUNIT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RWCUR" source="ACDOCC_RWCUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SBUSA" source="ACDOCC_SBUSA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SCNTR" source="ACDOCC_SCNTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PSEGMENT" source="ACDOCC_PSEGMENT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SFAREA" source="ACDOCC_SFAREA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_WSL" source="ACDOCC_WSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_SUBKEY1" source="ZTB_GLOBAL_DATA_SUBKEY1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_SUBKEY2" source="ZTB_GLOBAL_DATA_SUBKEY2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_PARTEXT" source="ZTB_GLOBAL_DATA_PARTEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_PARVA1" source="ZTB_GLOBAL_DATA_PARVA1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_PENTITY" source="Z_HANA_PENTITY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_BUDAT" source="ACDOCC_BUDAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_HSL" source="Z_HANA_HSL"/>
+    
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURR" source="ACDOCC_RHCUR"/>
+    </input>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_25" cardinality="CN_1" joinType="leftOuter">
+    <viewAttributes>
+      <viewAttribute id="V_T012K_BAM_HBKID"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="V_T012K_BAM_HKONT"/>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="ACDOCC_ANLN1"/>
+      <viewAttribute id="ACDOCC_AUDIT_TRA"/>
+      <viewAttribute id="ACDOCC_BPC_CATG"/>
+      <viewAttribute id="ACDOCC_CONS_CUR"/>
+      <viewAttribute id="ACDOCC_CONS_SL" aggregationType="sum"/>
+      <viewAttribute id="ACDOCC_RYEAR"/>
+      <viewAttribute id="ACDOCC_FISCYEARPER"/>
+      <viewAttribute id="ACDOCC_POPER"/>
+      <viewAttribute id="ACDOCC_PERIV"/>
+      <viewAttribute id="ACDOCC_GLACCOUNT_TYPE"/>
+      <viewAttribute id="ACDOCC_HSL" aggregationType="sum"/>
+      <viewAttribute id="ACDOCC_KDGRP"/>
+      <viewAttribute id="ACDOCC_KOKRS"/>
+      <viewAttribute id="ACDOCC_KSL" aggregationType="sum"/>
+      <viewAttribute id="ACDOCC_KTOPL"/>
+      <viewAttribute id="ACDOCC_KUNNR"/>
+      <viewAttribute id="ACDOCC_MATNR"/>
+      <viewAttribute id="ACDOCC_MODEL"/>
+      <viewAttribute id="ACDOCC_MSL" aggregationType="sum"/>
+      <viewAttribute id="ACDOCC_PBUKRS"/>
+      <viewAttribute id="ACDOCC_PPRCTR"/>
+      <viewAttribute id="ACDOCC_PRCTR"/>
+      <viewAttribute id="ACDOCC_SEGMENT"/>
+      <viewAttribute id="ACDOCC_RACCT"/>
+      <viewAttribute id="ACDOCC_RBUKRS"/>
+      <viewAttribute id="ACDOCC_RBUSA"/>
+      <viewAttribute id="ACDOCC_RCNTR"/>
+      <viewAttribute id="ACDOCC_RCONGR1"/>
+      <viewAttribute id="ACDOCC_RFAREA"/>
+      <viewAttribute id="ACDOCC_RHCUR"/>
+      <viewAttribute id="ACDOCC_RKCUR"/>
+      <viewAttribute id="ACDOCC_RMVCT"/>
+      <viewAttribute id="ACDOCC_RUNIT"/>
+      <viewAttribute id="ACDOCC_RWCUR"/>
+      <viewAttribute id="ACDOCC_SBUSA"/>
+      <viewAttribute id="ACDOCC_SCNTR"/>
+      <viewAttribute id="ACDOCC_PSEGMENT"/>
+      <viewAttribute id="ACDOCC_SFAREA"/>
+      <viewAttribute id="ACDOCC_WSL" aggregationType="sum"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY1"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY2"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARTEXT"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
+      <viewAttribute id="Z_HANA_PENTITY"/>
+      <viewAttribute id="ACDOCC_BUDAT"/>
+      <viewAttribute id="Z_HANA_HSL" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_CURR"/>
+      <viewAttribute hidden="true" id="JOIN$ACDOCC_RACCT$V_T012K_BAM_HKONT"/>
+      <viewAttribute hidden="true" id="JOIN$RTC_ENTITY_M_ENTITY$V_T012K_BAM_BUKRS"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Union_6">
+      <mapping xsi:type="Calculation:AttributeMapping" target="RTC_ENTITY_M_ENTITY" source="RTC_ENTITY_M_ENTITY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_ANLN1" source="ACDOCC_ANLN1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_AUDIT_TRA" source="ACDOCC_AUDIT_TRA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_BPC_CATG" source="ACDOCC_BPC_CATG"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_CONS_CUR" source="ACDOCC_CONS_CUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_CONS_SL" source="ACDOCC_CONS_SL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RYEAR" source="ACDOCC_RYEAR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_FISCYEARPER" source="ACDOCC_FISCYEARPER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_POPER" source="ACDOCC_POPER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PERIV" source="ACDOCC_PERIV"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_GLACCOUNT_TYPE" source="ACDOCC_GLACCOUNT_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_HSL" source="ACDOCC_HSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KDGRP" source="ACDOCC_KDGRP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KOKRS" source="ACDOCC_KOKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KSL" source="ACDOCC_KSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KTOPL" source="ACDOCC_KTOPL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KUNNR" source="ACDOCC_KUNNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_MATNR" source="ACDOCC_MATNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_MODEL" source="ACDOCC_MODEL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_MSL" source="ACDOCC_MSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PBUKRS" source="ACDOCC_PBUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PPRCTR" source="ACDOCC_PPRCTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PRCTR" source="ACDOCC_PRCTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SEGMENT" source="ACDOCC_SEGMENT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RACCT" source="ACDOCC_RACCT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RBUKRS" source="ACDOCC_RBUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RBUSA" source="ACDOCC_RBUSA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RCNTR" source="ACDOCC_RCNTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RCONGR1" source="ACDOCC_RCONGR1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RFAREA" source="ACDOCC_RFAREA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RHCUR" source="ACDOCC_RHCUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RKCUR" source="ACDOCC_RKCUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RMVCT" source="ACDOCC_RMVCT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RUNIT" source="ACDOCC_RUNIT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RWCUR" source="ACDOCC_RWCUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SBUSA" source="ACDOCC_SBUSA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SCNTR" source="ACDOCC_SCNTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PSEGMENT" source="ACDOCC_PSEGMENT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SFAREA" source="ACDOCC_SFAREA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_WSL" source="ACDOCC_WSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_SUBKEY1" source="ZTB_GLOBAL_DATA_SUBKEY1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_SUBKEY2" source="ZTB_GLOBAL_DATA_SUBKEY2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_PARTEXT" source="ZTB_GLOBAL_DATA_PARTEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_PARVA1" source="ZTB_GLOBAL_DATA_PARVA1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_PENTITY" source="Z_HANA_PENTITY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_BUDAT" source="ACDOCC_BUDAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_HSL" source="Z_HANA_HSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURR" source="Z_HANA_CURR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$ACDOCC_RACCT$V_T012K_BAM_HKONT" source="ACDOCC_RACCT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$RTC_ENTITY_M_ENTITY$V_T012K_BAM_BUKRS" source="RTC_ENTITY_M_ENTITY"/>
+    </input>
+    <input node="Rank_2">
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_HBKID" source="V_T012K_BAM_HBKID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_WAERS" source="V_T012K_BAM_WAERS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_HKONT" source="V_T012K_BAM_HKONT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$ACDOCC_RACCT$V_T012K_BAM_HKONT" source="V_T012K_BAM_HKONT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$RTC_ENTITY_M_ENTITY$V_T012K_BAM_BUKRS" source="V_T012K_BAM_BUKRS"/>
+    </input>
+    <joinAttribute name="JOIN$ACDOCC_RACCT$V_T012K_BAM_HKONT"/>
+    <joinAttribute name="JOIN$RTC_ENTITY_M_ENTITY$V_T012K_BAM_BUKRS"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_40" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="V_T012K_BAM_HBKID"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="Z_HANA_HSL"/>
+    
+      <viewAttribute id="Z_HANA_CURR"/>
+    
+      <viewAttribute id="ACDOCC_RACCT"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Join_25"/>
+    <filter>&quot;V_T012K_BAM_HBKID&quot; IS NOT NULL</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_2">
+    <viewAttributes>
+      <viewAttribute id="V_T012K_BAM_HBKID"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="Z_HANA_HSL" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_CURR"/>
+      <viewAttribute id="ACDOCC_RACCT"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <restrictedViewAttributes/>
+    <input node="Projection_40"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_27" cardinality="CN_1" joinType="leftOuter">
+    <viewAttributes>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="ACDOCC_RACCT"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="Z_HANA_HSL" aggregationType="sum"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="Z_HANA_CURR"/>
+      <viewAttribute hidden="true" id="JOIN$V_T012K_BAM_HBKID$Z_HANA_ZHKBID"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Aggregation_2">
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_WAERS" source="V_T012K_BAM_WAERS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="RTC_ENTITY_M_ENTITY" source="RTC_ENTITY_M_ENTITY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_HSL" source="Z_HANA_HSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURR" source="Z_HANA_CURR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RACCT" source="ACDOCC_RACCT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$V_T012K_BAM_HBKID$Z_HANA_ZHKBID" source="V_T012K_BAM_HBKID"/>
+    </input>
+    <input node="Union_7">
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="BUT000_PARTNER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="BUT000_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_GROUP" source="BUT000_BU_GROUP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPEXT" source="BUT000_BPEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="Z_HANA_ZHKBID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$V_T012K_BAM_HBKID$Z_HANA_ZHKBID" source="Z_HANA_ZHKBID"/>
+    </input>
+    <joinAttribute name="JOIN$V_T012K_BAM_HBKID$Z_HANA_ZHKBID"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_28" cardinality="CN_N" joinType="inner">
+    <viewAttributes>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="ACDOCC_RACCT"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="Z_HANA_HSL" aggregationType="sum"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="Z_HANA_CURR"/>
+      <viewAttribute id="BP1012_GRADE_METHOD"/>
+      <viewAttribute id="BP1012_GRADE"/>
+      <viewAttribute hidden="true" id="JOIN$BUT000_PARTNER$BP1012_PARTNER"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="Z_HANA_RATING" datatype="NVARCHAR" length="10" expressionLanguage="SQL">
+        <formula>ABAP_UPPER(&quot;BP1012_GRADE&quot;)</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Join_27">
+      <mapping xsi:type="Calculation:AttributeMapping" target="RTC_ENTITY_M_ENTITY" source="RTC_ENTITY_M_ENTITY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RACCT" source="ACDOCC_RACCT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="Z_HANA_ZHKBID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="BUT000_PARTNER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_HSL" source="Z_HANA_HSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_WAERS" source="V_T012K_BAM_WAERS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="BUT000_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_GROUP" source="BUT000_BU_GROUP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPEXT" source="BUT000_BPEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURR" source="Z_HANA_CURR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_PARTNER$BP1012_PARTNER" source="BUT000_PARTNER"/>
+    </input>
+    <input node="Projection_55">
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_GRADE_METHOD" source="BP1012_GRADE_METHOD"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_GRADE" source="BP1012_GRADE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$BUT000_PARTNER$BP1012_PARTNER" source="BP1012_PARTNER"/>
+    </input>
+    <joinAttribute name="JOIN$BUT000_PARTNER$BP1012_PARTNER"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_29" joinType="leftOuter">
+    <viewAttributes>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="ACDOCC_RACCT"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="Z_HANA_HSL" aggregationType="sum"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="Z_HANA_CURR"/>
+      <viewAttribute id="BP1012_GRADE_METHOD"/>
+      <viewAttribute id="BP1012_GRADE"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
+      <viewAttribute id="Z_HANA_RATING"/>
+      <viewAttribute hidden="true" id="JOIN$Z_HANA_RATING$ZTB_GLOBAL_DATA_SUBKEY2"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="Z_HANA_RISK_PERC" datatype="DECIMAL" length="13" scale="2" expressionLanguage="SQL">
+        <formula>TO_DECIMAL(&quot;ZTB_GLOBAL_DATA_PARVA1&quot;)/100</formula>
+      </calculatedViewAttribute>
+    
+      <calculatedViewAttribute id="Z_HANA_DUMMY" datatype="DECIMAL" length="13" scale="1" expressionLanguage="SQL">
+    
+        <formula>0</formula>
+    
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Join_28">
+      <mapping xsi:type="Calculation:AttributeMapping" target="RTC_ENTITY_M_ENTITY" source="RTC_ENTITY_M_ENTITY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RACCT" source="ACDOCC_RACCT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="Z_HANA_ZHKBID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="BUT000_PARTNER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_HSL" source="Z_HANA_HSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_WAERS" source="V_T012K_BAM_WAERS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="BUT000_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_GROUP" source="BUT000_BU_GROUP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPEXT" source="BUT000_BPEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURR" source="Z_HANA_CURR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_GRADE_METHOD" source="BP1012_GRADE_METHOD"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_GRADE" source="BP1012_GRADE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_RATING" source="Z_HANA_RATING"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$Z_HANA_RATING$ZTB_GLOBAL_DATA_SUBKEY2" source="Z_HANA_RATING"/>
+    </input>
+    <input node="Projection_56">
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_PARVA1" source="ZTB_GLOBAL_DATA_PARVA1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$Z_HANA_RATING$ZTB_GLOBAL_DATA_SUBKEY2" source="ZTB_GLOBAL_DATA_SUBKEY2"/>
+    </input>
+    <joinAttribute name="JOIN$Z_HANA_RATING$ZTB_GLOBAL_DATA_SUBKEY2"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_1">
+    <viewAttributes>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="ACDOCC_RACCT"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="Z_HANA_HSL" aggregationType="sum"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+    
+      <viewAttribute id="Z_HANA_CURR"/>
+    
+      <viewAttribute id="BP1012_GRADE_METHOD"/>
+      <viewAttribute id="BP1012_GRADE"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
+    
+      <viewAttribute id="Z_HANA_RISK_PERC" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_DUMMY" aggregationType="sum"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <restrictedViewAttributes/>
+    <input node="Join_29"/>
+  </calculationView>
+</calculationViews>
+  <logicalModel id="Aggregation_1">
+    <descriptions/>
+    <attributes>
+      <attribute id="RTC_ENTITY_M_ENTITY" order="1" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Company Code"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="RTC_ENTITY_M_ENTITY"/>
+      </attribute>
+      <attribute id="BUT000_ZBKID1" order="2" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Bank Short Name"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="BUT000_ZBKID1"/>
+      </attribute>
+      <attribute id="Z_HANA_ZHKBID" order="3" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Z_HANA_ZHKBID"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="Z_HANA_ZHKBID"/>
+      </attribute>
+      <attribute id="BUT000_PARTNER" order="4" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="BUT000_PARTNER"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="BUT000_PARTNER"/>
+      </attribute>
+      <attribute id="V_T012K_BAM_WAERS" order="5" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="V_T012K_BAM_WAERS"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="V_T012K_BAM_WAERS"/>
+      </attribute>
+    
+      <attribute id="Z_HANA_CURR" order="6" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Currency"/>
+    
+        <keyMapping columnObjectName="Aggregation_1" columnName="Z_HANA_CURR"/>
+    
+      </attribute>
+    
+      <attribute id="ACDOCC_RACCT" order="7" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Account"/>
+    
+        <keyMapping columnObjectName="Aggregation_1" columnName="ACDOCC_RACCT"/>
+    
+      </attribute>
+      <attribute id="BUT000_TYPE" order="9" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="BUT000_TYPE"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="BUT000_TYPE"/>
+      </attribute>
+      <attribute id="BUT000_BU_SORT1" order="10" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="BUT000_BU_SORT1"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="BUT000_BU_SORT1"/>
+      </attribute>
+      <attribute id="BUT000_BU_GROUP" order="11" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="BUT000_BU_GROUP"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="BUT000_BU_GROUP"/>
+      </attribute>
+      <attribute id="BUT000_BPEXT" order="12" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="BUT000_BPEXT"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="BUT000_BPEXT"/>
+      </attribute>
+      <attribute id="BUT000_BU_SORT2" order="13" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="BUT000_BU_SORT2"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="BUT000_BU_SORT2"/>
+      </attribute>
+      <attribute id="BP1012_GRADE_METHOD" order="14" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Rating Procedure"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="BP1012_GRADE_METHOD"/>
+      </attribute>
+      <attribute id="BP1012_GRADE" order="15" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Rating"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="BP1012_GRADE"/>
+      </attribute>
+    
+      <attribute id="ZTB_GLOBAL_DATA_PARVA1" order="16" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="Risk Weight"/>
+    
+        <keyMapping columnObjectName="Aggregation_1" columnName="ZTB_GLOBAL_DATA_PARVA1"/>
+    
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <privateDataFoundation>
+      <tableProxies/>
+      <joins/>
+      <layout>
+        <shapes/>
+      </layout>
+    </privateDataFoundation>
+    <baseMeasures>
+      <measure id="Z_HANA_HSL" order="8" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Amount"/>
+        <measureMapping columnObjectName="Aggregation_1" columnName="Z_HANA_HSL"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_RISK_PERC" order="17" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Z_HANA_RISK_PERC"/>
+        <measureMapping columnObjectName="Aggregation_1" columnName="Z_HANA_RISK_PERC"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="Z_HANA_DUMMY" order="18" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Z_HANA_DUMMY"/>
+        <measureMapping columnObjectName="Aggregation_1" columnName="Z_HANA_DUMMY"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+    </baseMeasures>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+<layout>
+  <shapes>
+      <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+        <upperLeftCorner x="1600" y="112"/>
+        <rectangleSize height="0" width="160"/>
+      </shape>
+      <shape expanded="true" modelObjectName="Projection_2" modelObjectNameSpace="CalculationView">
+        <upperLeftCorner x="1237" y="2136"/>
+        <rectangleSize height="-1" width="160"/>
+      </shape>
+    
+    <shape expanded="true" modelObjectName="Projection_33" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1561" y="2011"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_34" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1981" y="2011"/>
+      <rectangleSize width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_35" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1771" y="2011"/>
+      <rectangleSize width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_43" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="898" y="1866"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_44" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1134" y="1386"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_55" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1504" y="661"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_56" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1461" y="501"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_39" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1237" y="2011"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_36" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1581" y="1876"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_37" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="2001" y="1876"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_38" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1791" y="1876"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_45" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="931" y="1171"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_46" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1142" y="1171"/>
+      <rectangleSize width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_47" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1982" y="1171"/>
+      <rectangleSize width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_48" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="512" y="1171"/>
+      <rectangleSize width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_49" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="721" y="1171"/>
+      <rectangleSize width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_50" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="302" y="1171"/>
+      <rectangleSize width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_51" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1352" y="1171"/>
+      <rectangleSize width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_52" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="92" y="1171"/>
+      <rectangleSize width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_53" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1562" y="1171"/>
+      <rectangleSize width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_54" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1772" y="1171"/>
+      <rectangleSize width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_41" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1161" y="1866"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_42" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1371" y="1866"/>
+      <rectangleSize width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Union_5" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1621" y="1690"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Union_7" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1134" y="821"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_26" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1134" y="1686"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Projection_41" modelObjectNameSpace="Join_26" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="247"/>
+    </shape>
+    <shape modelObjectName="Projection_43" modelObjectNameSpace="Join_26" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="334" y="221"/>
+      <rectangleSize width="210"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Rank_2" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1621" y="1554"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Union_6" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1344" y="1546"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Join_25" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1594" y="1386"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Union_6" modelObjectNameSpace="Join_25" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="16" y="16"/>
+      <rectangleSize width="247"/>
+    </shape>
+    <shape modelObjectName="Rank_2" modelObjectNameSpace="Join_25" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="363" y="207"/>
+      <rectangleSize width="207"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_40" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="2192" y="1161"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Aggregation_2" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1741" y="889"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Join_27" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1714" y="661"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Aggregation_2" modelObjectNameSpace="Join_27" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="214"/>
+    </shape>
+    <shape modelObjectName="Union_7" modelObjectNameSpace="Join_27" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="250"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_28" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1671" y="501"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Join_27" modelObjectNameSpace="Join_28" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="250"/>
+    </shape>
+    <shape modelObjectName="Projection_55" modelObjectNameSpace="Join_28" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="224"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_29" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1581" y="341"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Join_28" modelObjectNameSpace="Join_29" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="224"/>
+    </shape>
+    <shape modelObjectName="Projection_56" modelObjectNameSpace="Join_29" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="247"/>
+    </shape>
+  
+  
+  
+    <shape expanded="true" modelObjectName="Aggregation_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1581" y="236"/>
+      <rectangleSize height="30" width="160"/>
+    </shape></shapes>
+</layout>
+</Calculation:scenario>
