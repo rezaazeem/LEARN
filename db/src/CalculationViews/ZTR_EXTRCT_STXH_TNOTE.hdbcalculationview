@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="ZTR_EXTRCT_STXH_TNOTE" applyPrivilegeType="NONE" dataCategory="DIMENSION" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Aggregation" application="BAS" cacheInvalidationPeriod="NONE" enforceSqlExecution="true" mdsCubeConversionExecution="AT_LOADING_TIME">
+<descriptions defaultDescription="TR Transaction Notes"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="ZVTZTR_EXTRCT_STXH_TNOTE">
+    <resourceUri>ZVTZTR_EXTRCT_STXH_TNOTE</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_1">
+    <viewAttributes>
+      <viewAttribute id="TDOBJECT"/>
+      <viewAttribute id="TDNAME"/>
+      <viewAttribute id="TDID"/>
+      <viewAttribute id="TDSPRAS"/>
+      <viewAttribute id="STEXT"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="Z_HANA_BUKRS" datatype="NVARCHAR" length="4" expressionLanguage="SQL">
+        <formula>LEFT(&quot;TDNAME&quot;,4)</formula>
+      </calculatedViewAttribute>
+      <calculatedViewAttribute id="Z_HANA_RFHA" datatype="NVARCHAR" length="13" expressionLanguage="SQL">
+        <formula>RIGHT(&quot;TDNAME&quot;,13)</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="ZVTZTR_EXTRCT_STXH_TNOTE"/>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Projection_1">
+  <attributes>
+    <attribute id="Z_HANA_BUKRS" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Z_HANA_BUKRS"/>
+      <keyMapping columnObjectName="Projection_1" columnName="Z_HANA_BUKRS"/>
+    </attribute>
+    <attribute id="Z_HANA_RFHA" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Z_HANA_RFHA"/>
+      <keyMapping columnObjectName="Projection_1" columnName="Z_HANA_RFHA"/>
+    </attribute>
+    <attribute id="TDOBJECT" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="TDOBJECT"/>
+      <keyMapping columnObjectName="Projection_1" columnName="TDOBJECT"/>
+    </attribute>
+    <attribute id="TDNAME" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="TDNAME"/>
+      <keyMapping columnObjectName="Projection_1" columnName="TDNAME"/>
+    </attribute>
+    <attribute id="TDID" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="TDID"/>
+      <keyMapping columnObjectName="Projection_1" columnName="TDID"/>
+    </attribute>
+    <attribute id="TDSPRAS" order="6" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="TDSPRAS"/>
+      <keyMapping columnObjectName="Projection_1" columnName="TDSPRAS"/>
+    </attribute>
+    <attribute id="STEXT" order="7" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="STEXT"/>
+      <keyMapping columnObjectName="Projection_1" columnName="STEXT"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/></logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Projection_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="100" y="202"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

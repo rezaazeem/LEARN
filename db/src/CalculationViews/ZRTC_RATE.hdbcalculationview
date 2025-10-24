@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="ZRTC_RATE" applyPrivilegeType="NONE" dataCategory="CUBE" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Aggregation" application="BAS" cacheInvalidationPeriod="NONE" enforceSqlExecution="true" mdsCubeConversionExecution="AT_LOADING_TIME">
+<descriptions defaultDescription="ZRTC_RATE"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="ZVT_ZRTC_RATE">
+    <resourceUri>ZVT_ZRTC_RATE</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_1" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="CATEGORY"/>
+      <viewAttribute id="CURTYPE"/>
+      <viewAttribute id="EXRATE"/>
+      <viewAttribute id="FISCPERIOD"/>
+      <viewAttribute id="FPERIOD"/>
+      <viewAttribute id="FVARIANT"/>
+      <viewAttribute id="FYEAR"/>
+      <viewAttribute id="RTCDATE_OUTPUT"/>
+      <viewAttribute id="R_ACCT"/>
+      <viewAttribute id="R_ENTITY"/>
+      <viewAttribute id="R_ENTITY_1"/>
+      <viewAttribute id="TCURR_DATE_OUTPUT"/>
+      <viewAttribute id="TO_CURR"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="ZVT_ZRTC_RATE"/>
+    <filter>&quot;CATEGORY&quot; = 'FINAL'</filter>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Projection_1">
+  <attributes>
+    <attribute id="CATEGORY" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="CATEGORY"/>
+      <keyMapping columnObjectName="Projection_1" columnName="CATEGORY"/>
+    </attribute>
+    <attribute id="CURTYPE" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="CURTYPE"/>
+      <keyMapping columnObjectName="Projection_1" columnName="CURTYPE"/>
+    </attribute>
+    <attribute id="FISCPERIOD" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="FISCPERIOD"/>
+      <keyMapping columnObjectName="Projection_1" columnName="FISCPERIOD"/>
+    </attribute>
+    <attribute id="FPERIOD" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="FPERIOD"/>
+      <keyMapping columnObjectName="Projection_1" columnName="FPERIOD"/>
+    </attribute>
+    <attribute id="FVARIANT" order="6" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="FVARIANT"/>
+      <keyMapping columnObjectName="Projection_1" columnName="FVARIANT"/>
+    </attribute>
+    <attribute id="FYEAR" order="7" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="FYEAR"/>
+      <keyMapping columnObjectName="Projection_1" columnName="FYEAR"/>
+    </attribute>
+    <attribute id="RTCDATE_OUTPUT" order="8" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="RTCDATE_OUTPUT"/>
+      <keyMapping columnObjectName="Projection_1" columnName="RTCDATE_OUTPUT"/>
+    </attribute>
+    <attribute id="R_ACCT" order="9" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="R_ACCT"/>
+      <keyMapping columnObjectName="Projection_1" columnName="R_ACCT"/>
+    </attribute>
+    <attribute id="R_ENTITY" order="10" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="R_ENTITY"/>
+      <keyMapping columnObjectName="Projection_1" columnName="R_ENTITY"/>
+    </attribute>
+    <attribute id="R_ENTITY_1" order="11" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="R_ENTITY_1"/>
+      <keyMapping columnObjectName="Projection_1" columnName="R_ENTITY_1"/>
+    </attribute>
+    <attribute id="TCURR_DATE_OUTPUT" order="12" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="TCURR_DATE_OUTPUT"/>
+      <keyMapping columnObjectName="Projection_1" columnName="TCURR_DATE_OUTPUT"/>
+    </attribute>
+    <attribute id="TO_CURR" order="13" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="TO_CURR"/>
+      <keyMapping columnObjectName="Projection_1" columnName="TO_CURR"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures>
+    <measure id="EXRATE" order="3" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="EXRATE"/>
+      <measureMapping columnObjectName="Projection_1" columnName="EXRATE"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+  </baseMeasures>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+  <localDimensions/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Projection_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="74" y="196"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

@@ -1,0 +1,1202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" xmlns:DataFoundation="http://www.sap.com/ndb/BiModelDataFoundation.ecore" xmlns:Dimension="http://www.sap.com/ndb/BiModelDimension.ecore" schemaVersion="3.0" id="ZCVFITX00019" applyPrivilegeType="NONE" defaultClient="$$client$$" defaultLanguage="$$language$$" hierarchiesSQLEnabled="false" dataCategory="CUBE" enforceSqlExecution="false" executionSemantic="UNDEFINED" outputViewType="Aggregation" xscCompatibilityMode="false" mdsCubeConversionExecution="AT_LOADING_TIME">
+<origin/>
+  <descriptions defaultDescription="[TRANSACTION] New MAS Capital - Fix Deposit"/>
+  <metadata changedAt="2024-03-28 13:25:38.434"/>
+  <localVariables>
+  
+    <variable id="Z_IP_KEY_DATE" parameter="true">
+      <descriptions defaultDescription="Report Date"/>
+      <variableProperties datatype="DATE" mandatory="false" defaultExpressionLanguage="SQL">
+        <valueDomain type="Date"/>
+        <selection multiLine="false" type="SingleValue"/>
+        <defaultExpression>LAST_DAY(ADD_MONTHS(CURRENT_DATE, -1))</defaultExpression>
+      </variableProperties>
+    </variable>
+  </localVariables>
+  <variableMappings/>
+  <informationModelLayout relativeWidthScenario="37"/>
+  <dataSources>
+    <DataSource id="BUT000">
+      <resourceUri>BUT000</resourceUri>
+    </DataSource>
+    <DataSource id="VTBFHA">
+      <resourceUri>VTBFHA</resourceUri>
+    </DataSource>
+    <DataSource id="VTBFHAZU">
+      <resourceUri>VTBFHAZU</resourceUri>
+    </DataSource>
+    <DataSource id="TCURR_H4X">
+      <resourceUri>TCURR_H4X</resourceUri>
+    </DataSource>
+    <DataSource id="VTBFHAPO">
+      <resourceUri>VTBFHAPO</resourceUri>
+    </DataSource>
+  </dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_1" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_ZHBKID1"/>
+      <viewAttribute id="BUT000_ZHBKID2"/>
+      <viewAttribute id="BUT000_ZHBKID3"/>
+      <viewAttribute id="BUT000_ZHBKID4"/>
+      <viewAttribute id="BUT000_ZHBKID5"/>
+      <viewAttribute id="BUT000_ZHBKID6"/>
+      <viewAttribute id="BUT000_ZHBKID7"/>
+      <viewAttribute id="BUT000_ZHBKID8"/>
+      <viewAttribute id="BUT000_ZHBKID9"/>
+      <viewAttribute id="BUT000_ZHBKID10"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="BUT000_ZBKID2"/>
+      <viewAttribute id="BUT000_ZBKID3"/>
+      <viewAttribute id="BUT000_ZBKID4"/>
+      <viewAttribute id="BUT000_ZBKID5"/>
+      <viewAttribute id="BUT000_ZBKID6"/>
+      <viewAttribute id="BUT000_ZBKID7"/>
+      <viewAttribute id="BUT000_ZBKID8"/>
+      <viewAttribute id="BUT000_ZBKID9"/>
+      <viewAttribute id="BUT000_ZBKID10"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="BUT000"/>
+    <filter>&quot;BUT000_PARTNER&quot; &gt;= '0006200000' 
+AND &quot;BUT000_PARTNER&quot; &lt; '0006300000'</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_2" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="VTBFHA_MANDT"/>
+      <viewAttribute id="VTBFHA_BUKRS"/>
+      <viewAttribute id="VTBFHA_RFHA"/>
+      <viewAttribute id="VTBFHA_CRUSER"/>
+      <viewAttribute id="VTBFHA_DCRDAT"/>
+      <viewAttribute id="VTBFHA_TCRTIM"/>
+      <viewAttribute id="VTBFHA_UPUSER"/>
+      <viewAttribute id="VTBFHA_DUPDAT"/>
+      <viewAttribute id="VTBFHA_TUPTIM"/>
+      <viewAttribute id="VTBFHA_RANTYP"/>
+      <viewAttribute id="VTBFHA_SANLF"/>
+      <viewAttribute id="VTBFHA_SFGTYP"/>
+      <viewAttribute id="VTBFHA_SGSART"/>
+      <viewAttribute id="VTBFHA_SFHAART"/>
+      <viewAttribute id="VTBFHA_RGATT"/>
+      <viewAttribute id="VTBFHA_RMAID"/>
+      <viewAttribute id="VTBFHA_RFHAZUNR"/>
+      <viewAttribute id="VTBFHA_RFHAZUL"/>
+      <viewAttribute id="VTBFHA_SAKTIV"/>
+      <viewAttribute id="VTBFHA_KONTRH"/>
+      <viewAttribute id="VTBFHA_SROLEXT"/>
+      <viewAttribute id="VTBFHA_RGARANT"/>
+      <viewAttribute id="VTBFHA_RREFKONT"/>
+      <viewAttribute id="VTBFHA_RREFKONT2"/>
+      <viewAttribute id="VTBFHA_RPORTB"/>
+      <viewAttribute id="VTBFHA_WGSCHFT"/>
+      <viewAttribute id="VTBFHA_WGSCHFT1"/>
+      <viewAttribute id="VTBFHA_WGSCHFT2"/>
+      <viewAttribute id="VTBFHA_AMTINPUT"/>
+      <viewAttribute id="VTBFHA_DBLFZ"/>
+      <viewAttribute id="VTBFHA_SKALID"/>
+      <viewAttribute id="VTBFHA_SKALID2"/>
+      <viewAttribute id="VTBFHA_JLIMIT"/>
+      <viewAttribute id="VTBFHA_AKUEND"/>
+      <viewAttribute id="VTBFHA_SKUEND"/>
+      <viewAttribute id="VTBFHA_OBJNR"/>
+      <viewAttribute id="VTBFHA_RLDEPO"/>
+      <viewAttribute id="VTBFHA_ZUONR"/>
+      <viewAttribute id="VTBFHA_DELFZ"/>
+      <viewAttribute id="VTBFHA_ABWTYP"/>
+      <viewAttribute id="VTBFHA_TBEGRU"/>
+      <viewAttribute id="VTBFHA_VRFHA"/>
+      <viewAttribute id="VTBFHA_SINCLBE"/>
+      <viewAttribute id="VTBFHA_SNPVCAL"/>
+      <viewAttribute id="VTBFHA_SRNDNG"/>
+      <viewAttribute id="VTBFHA_ZUOND"/>
+      <viewAttribute id="VTBFHA_REFER"/>
+      <viewAttribute id="VTBFHA_MERKM"/>
+      <viewAttribute id="VTBFHA_SFRGZUST"/>
+      <viewAttribute id="VTBFHA_RANL"/>
+      <viewAttribute id="VTBFHA_RCOMVALCL"/>
+      <viewAttribute id="VTBFHA_FACILITYNR"/>
+      <viewAttribute id="VTBFHA_FACILITYBUKRS"/>
+      <viewAttribute id="VTBFHA_POSACC"/>
+      <viewAttribute id="VTBFHA_RCOMVALCL2"/>
+      <viewAttribute id="VTBFHA_FUND"/>
+      <viewAttribute id="VTBFHA_GRANT_NBR"/>
+      <viewAttribute id="VTBFHA_TIMESTAMP_DEAL"/>
+      <viewAttribute id="VTBFHA_COMMODITY_ID"/>
+      <viewAttribute id="VTBFHA_RPORTB2"/>
+      <viewAttribute id="VTBFHA_COMMODITY_ID1"/>
+      <viewAttribute id="VTBFHA_COMMODITY_ID2"/>
+      <viewAttribute id="VTBFHA_CLEARING_OPTION"/>
+      <viewAttribute id="VTBFHA_CLEARING_STATUS"/>
+      <viewAttribute id="VTBFHA_CLEARING_DATE"/>
+      <viewAttribute id="VTBFHA_EXT_ACCOUNT"/>
+      <viewAttribute id="VTBFHA_CLEAR_DATE_ACT"/>
+      <viewAttribute id="VTBFHA_SCONDITION"/>
+      <viewAttribute id="VTBFHA_RISK_MITIGATING"/>
+      <viewAttribute id="VTBFHA_FIMA_CALCULATION"/>
+      <viewAttribute id="VTBFHA_TRUSTEE"/>
+      <viewAttribute id="VTBFHA_PRCTR"/>
+      <viewAttribute id="VTBFHA_RCNTR"/>
+      <viewAttribute id="VTBFHA_PS_POSID"/>
+      <viewAttribute id="VTBFHA_RBUSA"/>
+      <viewAttribute id="VTBFHA_HEDGE_CLASS"/>
+      <viewAttribute id="VTBFHA_INIT_CLASSIFIER"/>
+      <viewAttribute id="VTBFHA_COUNTRY"/>
+      <viewAttribute id="VTBFHA_FB_SEGMENT"/>
+      <viewAttribute id="VTBFHA_BEHALF_OF_COMPANY"/>
+      <viewAttribute id="VTBFHA_TRADED_CURRENCY"/>
+      <viewAttribute id="VTBFHA_DEFLZ_E"/>
+      <viewAttribute id="VTBFHA_DBLFZ_E"/>
+      <viewAttribute id="Z_HANA_COUNTER"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="VTBFHA"/>
+    <filter>&quot;VTBFHA_SAKTIV&quot; = '0'
+AND &quot;VTBFHA_SGSART&quot; IN ('51A', '51B')
+AND &quot;VTBFHA_DBLFZ_E&quot; &lt;= '$$Z_IP_KEY_DATE$$'</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_3" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="VTBFHAZU_DBLFZ_E"/>
+      <viewAttribute id="VTBFHAZU_DVTRAB_E"/>
+      <viewAttribute id="VTBFHAZU_DELFZ_E"/>
+      <viewAttribute id="VTBFHAZU_NOM_LOW_LIMIT"/>
+      <viewAttribute id="VTBFHAZU_MANDT"/>
+      <viewAttribute id="VTBFHAZU_BUKRS"/>
+      <viewAttribute id="VTBFHAZU_RFHA"/>
+      <viewAttribute id="VTBFHAZU_RFHAZU"/>
+      <viewAttribute id="VTBFHAZU_CRUSER"/>
+      <viewAttribute id="VTBFHAZU_DCRDAT"/>
+      <viewAttribute id="VTBFHAZU_TCRTIM"/>
+      <viewAttribute id="VTBFHAZU_UPUSER"/>
+      <viewAttribute id="VTBFHAZU_DUPDAT"/>
+      <viewAttribute id="VTBFHAZU_TUPTIM"/>
+      <viewAttribute id="VTBFHAZU_SGSART"/>
+      <viewAttribute id="VTBFHAZU_SFHAART"/>
+      <viewAttribute id="VTBFHAZU_SFGZUSTT"/>
+      <viewAttribute id="VTBFHAZU_SFUNKTV"/>
+      <viewAttribute id="VTBFHAZU_SFUNKTL"/>
+      <viewAttribute id="VTBFHAZU_ROFHAZU"/>
+      <viewAttribute id="VTBFHAZU_RFHAZUX"/>
+      <viewAttribute id="VTBFHAZU_SAKTIV"/>
+      <viewAttribute id="VTBFHAZU_SSTOGRD"/>
+      <viewAttribute id="VTBFHAZU_RDEALER"/>
+      <viewAttribute id="VTBFHAZU_DVTRAB"/>
+      <viewAttribute id="VTBFHAZU_TVTRAB"/>
+      <viewAttribute id="VTBFHAZU_GSPPART"/>
+      <viewAttribute id="VTBFHAZU_XAKT"/>
+      <viewAttribute id="VTBFHAZU_NORDEXT"/>
+      <viewAttribute id="VTBFHAZU_DBLFZ"/>
+      <viewAttribute id="VTBFHAZU_DELFZ"/>
+      <viewAttribute id="VTBFHAZU_DFIX"/>
+      <viewAttribute id="VTBFHAZU_SINCLE"/>
+      <viewAttribute id="VTBFHAZU_DZSTND"/>
+      <viewAttribute id="VTBFHAZU_SZNSPRO"/>
+      <viewAttribute id="VTBFHAZU_DZNSSTD"/>
+      <viewAttribute id="VTBFHAZU_KKURS"/>
+      <viewAttribute id="VTBFHAZU_KKASSA"/>
+      <viewAttribute id="VTBFHAZU_KSWAP"/>
+      <viewAttribute id="VTBFHAZU_WLWAERS"/>
+      <viewAttribute id="VTBFHAZU_WFWAERS"/>
+      <viewAttribute id="VTBFHAZU_LIMITART"/>
+      <viewAttribute id="VTBFHAZU_LIMITDAT"/>
+      <viewAttribute id="VTBFHAZU_RKONDGR"/>
+      <viewAttribute id="VTBFHAZU_LIWAERS"/>
+      <viewAttribute id="VTBFHAZU_KWLIQUI"/>
+      <viewAttribute id="VTBFHAZU_SCONFIRM"/>
+      <viewAttribute id="VTBFHAZU_DEXDAT"/>
+      <viewAttribute id="VTBFHAZU_UEXNAM"/>
+      <viewAttribute id="VTBFHAZU_SRECONFIRM"/>
+      <viewAttribute id="VTBFHAZU_DREDAT"/>
+      <viewAttribute id="VTBFHAZU_URENAM"/>
+      <viewAttribute id="VTBFHAZU_DORDER"/>
+      <viewAttribute id="VTBFHAZU_DANST"/>
+      <viewAttribute id="VTBFHAZU_TANST"/>
+      <viewAttribute id="VTBFHAZU_SANST"/>
+      <viewAttribute id="VTBFHAZU_SSPESEN"/>
+      <viewAttribute id="VTBFHAZU_BUPRCLIM"/>
+      <viewAttribute id="VTBFHAZU_SRUNITLIM"/>
+      <viewAttribute id="VTBFHAZU_BPPRCLIM"/>
+      <viewAttribute id="VTBFHAZU_JVERK6B"/>
+      <viewAttribute id="VTBFHAZU_PEFFZINS"/>
+      <viewAttribute id="VTBFHAZU_PEFFZINS_GIVEN"/>
+      <viewAttribute id="VTBFHAZU_PEFFZCALL"/>
+      <viewAttribute id="VTBFHAZU_SEFFMETH"/>
+      <viewAttribute id="VTBFHAZU_NOTICE_DATE"/>
+      <viewAttribute id="VTBFHAZU_ROUNDING_RULE"/>
+      <viewAttribute id="VTBFHAZU_BPPRC_SPOT2"/>
+      <viewAttribute id="VTBFHAZU_BPPRC_SPOT1"/>
+      <viewAttribute id="VTBFHAZU_BPPRC_MARG"/>
+      <viewAttribute id="VTBFHAZU_COC_RATE"/>
+      <viewAttribute id="VTBFHAZU_FORWARD_DATE"/>
+      <viewAttribute id="VTBFHAZU_SNOTDELIVERED"/>
+      <viewAttribute id="VTBFHAZU_PEFFZ_WORST"/>
+      <viewAttribute id="VTBFHAZU_PEFFZ_WORST_DT"/>
+      <viewAttribute id="VTBFHAZU_ZVTRAB"/>
+      <viewAttribute id="VTBFHAZU_NOM_UP_LIMIT"/>
+      <viewAttribute id="VTBFHAZU_PEFFZ_WORST_DT_E"/>
+      <viewAttribute id="BUTXT"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="VTBFHAZU"/>
+    <filter>&quot;VTBFHAZU_SGSART&quot; IN ('51A','51B') 
+AND &quot;VTBFHAZU_SFHAART&quot; = '100' 
+AND &quot;VTBFHAZU_SAKTIV&quot; = '0'
+AND &quot;VTBFHAZU_DBLFZ_E&quot; &lt;= '$$Z_IP_KEY_DATE$$'
+AND &quot;VTBFHAZU_DELFZ_E&quot; &gt;= '$$Z_IP_KEY_DATE$$'</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_4" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="TCURR_H4X_MANDT"/>
+      <viewAttribute id="TCURR_H4X_KURST"/>
+      <viewAttribute id="TCURR_H4X_FCURR"/>
+      <viewAttribute id="TCURR_H4X_TCURR"/>
+      <viewAttribute id="TCURR_H4X_GDATU"/>
+      <viewAttribute id="TCURR_H4X_UKURS"/>
+      <viewAttribute id="TCURR_H4X_FFACT"/>
+      <viewAttribute id="TCURR_H4X_TFACT"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="Z_HANA_GDATE" datatype="DATE" expressionLanguage="SQL">
+        <formula>TO_DATE(99999999 - &quot;TCURR_H4X_GDATU&quot;,'YYYYMMDD')</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="TCURR_H4X"/>
+    <filter>&quot;Z_HANA_GDATE&quot; &lt;= '$$Z_IP_KEY_DATE$$'
+AND &quot;TCURR_H4X_TCURR&quot; ='SGD' 
+AND &quot;TCURR_H4X_KURST&quot; ='M'</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_6" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="VTBFHAPO_MANDT"/>
+      <viewAttribute id="VTBFHAPO_BUKRS"/>
+      <viewAttribute id="VTBFHAPO_RFHA"/>
+      <viewAttribute id="VTBFHAPO_RFHAZU"/>
+      <viewAttribute id="VTBFHAPO_DCRDAT"/>
+      <viewAttribute id="VTBFHAPO_TCRTIM"/>
+      <viewAttribute id="VTBFHAPO_RFHAZB"/>
+      <viewAttribute id="VTBFHAPO_CRUSER"/>
+      <viewAttribute id="VTBFHAPO_UPUSER"/>
+      <viewAttribute id="VTBFHAPO_DUPDAT"/>
+      <viewAttribute id="VTBFHAPO_TUPTIM"/>
+      <viewAttribute id="VTBFHAPO_RANTYP"/>
+      <viewAttribute id="VTBFHAPO_SFHAZBA"/>
+      <viewAttribute id="VTBFHAPO_SBKKLAS"/>
+      <viewAttribute id="VTBFHAPO_SBKTYP"/>
+      <viewAttribute id="VTBFHAPO_SBERFIMA"/>
+      <viewAttribute id="VTBFHAPO_SSIGN"/>
+      <viewAttribute id="VTBFHAPO_SHERKUNFT"/>
+      <viewAttribute id="VTBFHAPO_SABVERF"/>
+      <viewAttribute id="VTBFHAPO_RKONDGR"/>
+      <viewAttribute id="VTBFHAPO_RKOND"/>
+      <viewAttribute id="VTBFHAPO_DGUEL_KP"/>
+      <viewAttribute id="VTBFHAPO_NSTUFE"/>
+      <viewAttribute id="VTBFHAPO_SKOART"/>
+      <viewAttribute id="VTBFHAPO_RREFKONT"/>
+      <viewAttribute id="VTBFHAPO_SBZVABW"/>
+      <viewAttribute id="VTBFHAPO_RAHABKI"/>
+      <viewAttribute id="VTBFHAPO_RAHKTID"/>
+      <viewAttribute id="VTBFHAPO_RPZAHL"/>
+      <viewAttribute id="VTBFHAPO_RPBANK"/>
+      <viewAttribute id="VTBFHAPO_SZART"/>
+      <viewAttribute id="VTBFHAPO_ZLSCH"/>
+      <viewAttribute id="VTBFHAPO_UZAWE"/>
+      <viewAttribute id="VTBFHAPO_SPAYRQ"/>
+      <viewAttribute id="VTBFHAPO_SPRSNG"/>
+      <viewAttribute id="VTBFHAPO_SPRGRD"/>
+      <viewAttribute id="VTBFHAPO_SCSPAY"/>
+      <viewAttribute id="VTBFHAPO_ZWELS"/>
+      <viewAttribute id="VTBFHAPO_PAYGR"/>
+      <viewAttribute id="VTBFHAPO_SBEWEBE"/>
+      <viewAttribute id="VTBFHAPO_SSPRGRD"/>
+      <viewAttribute id="VTBFHAPO_SBFREI"/>
+      <viewAttribute id="VTBFHAPO_SSTORNOBWG"/>
+      <viewAttribute id="VTBFHAPO_PRKEY"/>
+      <viewAttribute id="VTBFHAPO_BELNR"/>
+      <viewAttribute id="VTBFHAPO_BELNR2"/>
+      <viewAttribute id="VTBFHAPO_GJAHR"/>
+      <viewAttribute id="VTBFHAPO_DBUCHUNG"/>
+      <viewAttribute id="VTBFHAPO_DFAELL"/>
+      <viewAttribute id="VTBFHAPO_DZTERM"/>
+      <viewAttribute id="VTBFHAPO_BZBETR"/>
+      <viewAttribute id="VTBFHAPO_WZBETR"/>
+      <viewAttribute id="VTBFHAPO_BHWBETR"/>
+      <viewAttribute id="VTBFHAPO_KHWKURS"/>
+      <viewAttribute id="VTBFHAPO_ASTUECK"/>
+      <viewAttribute id="VTBFHAPO_BPRICE"/>
+      <viewAttribute id="VTBFHAPO_WPRICE"/>
+      <viewAttribute id="VTBFHAPO_BHWPREIS"/>
+      <viewAttribute id="VTBFHAPO_BINDEX"/>
+      <viewAttribute id="VTBFHAPO_VVBASIS"/>
+      <viewAttribute id="VTBFHAPO_PWKURS"/>
+      <viewAttribute id="VTBFHAPO_PRKKURS"/>
+      <viewAttribute id="VTBFHAPO_BNWHR"/>
+      <viewAttribute id="VTBFHAPO_RHANDPL"/>
+      <viewAttribute id="VTBFHAPO_SKURSART"/>
+      <viewAttribute id="VTBFHAPO_DBERVON"/>
+      <viewAttribute id="VTBFHAPO_DBERBIS"/>
+      <viewAttribute id="VTBFHAPO_ATAGE"/>
+      <viewAttribute id="VTBFHAPO_ABASTAGE"/>
+      <viewAttribute id="VTBFHAPO_PKOND"/>
+      <viewAttribute id="VTBFHAPO_DPKOND"/>
+      <viewAttribute id="VTBFHAPO_DZFEST"/>
+      <viewAttribute id="VTBFHAPO_SZBMETH"/>
+      <viewAttribute id="VTBFHAPO_SKALIDWT"/>
+      <viewAttribute id="VTBFHAPO_BBASIS"/>
+      <viewAttribute id="VTBFHAPO_WBASIS"/>
+      <viewAttribute id="VTBFHAPO_JEXPOZINS"/>
+      <viewAttribute id="VTBFHAPO_SINCL"/>
+      <viewAttribute id="VTBFHAPO_SINCLBIS"/>
+      <viewAttribute id="VTBFHAPO_SULTBIS"/>
+      <viewAttribute id="VTBFHAPO_SEXCLVON"/>
+      <viewAttribute id="VTBFHAPO_SULTVON"/>
+      <viewAttribute id="VTBFHAPO_SAEND"/>
+      <viewAttribute id="VTBFHAPO_DVALUT"/>
+      <viewAttribute id="VTBFHAPO_SVINCL"/>
+      <viewAttribute id="VTBFHAPO_SVULT"/>
+      <viewAttribute id="VTBFHAPO_JSOFVERR"/>
+      <viewAttribute id="VTBFHAPO_DVERRECH"/>
+      <viewAttribute id="VTBFHAPO_SINCLVERR"/>
+      <viewAttribute id="VTBFHAPO_SULTVERR"/>
+      <viewAttribute id="VTBFHAPO_SSTORNOMAN"/>
+      <viewAttribute id="VTBFHAPO_SSTORNOART"/>
+      <viewAttribute id="VTBFHAPO_SBWGARTREF"/>
+      <viewAttribute id="VTBFHAPO_SKHWFIX"/>
+      <viewAttribute id="VTBFHAPO_ZUONR"/>
+      <viewAttribute id="VTBFHAPO_RLDEPO"/>
+      <viewAttribute id="VTBFHAPO_RANL"/>
+      <viewAttribute id="VTBFHAPO_RTRBELNR"/>
+      <viewAttribute id="VTBFHAPO_BUPRC"/>
+      <viewAttribute id="VTBFHAPO_BPPRC"/>
+      <viewAttribute id="VTBFHAPO_WBBETR"/>
+      <viewAttribute id="VTBFHAPO_BBBETR"/>
+      <viewAttribute id="VTBFHAPO_WEBETR"/>
+      <viewAttribute id="VTBFHAPO_BEBETR"/>
+      <viewAttribute id="VTBFHAPO_SRUNIT"/>
+      <viewAttribute id="VTBFHAPO_KZWKURS"/>
+      <viewAttribute id="VTBFHAPO_KBWKURS"/>
+      <viewAttribute id="VTBFHAPO_WSBETR"/>
+      <viewAttribute id="VTBFHAPO_DBESTAND"/>
+      <viewAttribute id="VTBFHAPO_SSTCKKZ"/>
+      <viewAttribute id="VTBFHAPO_SSTCKTG"/>
+      <viewAttribute id="VTBFHAPO_SFLAT"/>
+      <viewAttribute id="VTBFHAPO_SCOUPON"/>
+      <viewAttribute id="VTBFHAPO_DCOUPON"/>
+      <viewAttribute id="VTBFHAPO_AWKEY"/>
+      <viewAttribute id="VTBFHAPO_INDEX_VALUE"/>
+      <viewAttribute id="VTBFHAPO_SBASIS"/>
+      <viewAttribute id="VTBFHAPO_REGI_STATE"/>
+      <viewAttribute id="VTBFHAPO_RPCODE"/>
+      <viewAttribute id="VTBFHAPO_RP_TEXT"/>
+      <viewAttribute id="VTBFHAPO_HEDGE_ID"/>
+      <viewAttribute id="VTBFHAPO_DBPERIOD"/>
+      <viewAttribute id="VTBFHAPO_SPAEXCL"/>
+      <viewAttribute id="VTBFHAPO_SPAULT"/>
+      <viewAttribute id="VTBFHAPO_DEPERIOD"/>
+      <viewAttribute id="VTBFHAPO_SPEINCL"/>
+      <viewAttribute id="VTBFHAPO_SPEULT"/>
+      <viewAttribute id="VTBFHAPO_AMMRHY"/>
+      <viewAttribute id="VTBFHAPO_PPAYMENT"/>
+      <viewAttribute id="VTBFHAPO_AMMRHYZV"/>
+      <viewAttribute id="VTBFHAPO_LZBKZ"/>
+      <viewAttribute id="VTBFHAPO_LANDL"/>
+      <viewAttribute id="VTBFHAPO_BDIRTY"/>
+      <viewAttribute id="VTBFHAPO_BAMOUNTCOMP"/>
+      <viewAttribute id="VTBFHAPO_NOMINAL_ORG_AMT"/>
+      <viewAttribute id="VTBFHAPO_NOM_FACTOR"/>
+      <viewAttribute id="VTBFHAPO_RLDEPO2"/>
+      <viewAttribute id="VTBFHAPO_INDEX_PRICE"/>
+      <viewAttribute id="VTBFHAPO_FLOWUUID"/>
+      <viewAttribute id="VTBFHAPO_FLAGBYTE1"/>
+      <viewAttribute id="VTBFHAPO_QUANTITY"/>
+      <viewAttribute id="VTBFHAPO_UNIT_OF_MEASURE"/>
+      <viewAttribute id="VTBFHAPO_CONTRACT_PRICE"/>
+      <viewAttribute id="VTBFHAPO_SPOT_PRICE"/>
+      <viewAttribute id="VTBFHAPO_CONTANGO_BACKWRD"/>
+      <viewAttribute id="VTBFHAPO_BPRC_SPOT1"/>
+      <viewAttribute id="VTBFHAPO_BPRC_SPOT2"/>
+      <viewAttribute id="VTBFHAPO_COST_FWD"/>
+      <viewAttribute id="VTBFHAPO_INTEREST_FWD"/>
+      <viewAttribute id="VTBFHAPO_REF_FLOWUUID"/>
+      <viewAttribute id="VTBFHAPO_RGATT"/>
+      <viewAttribute id="VTBFHAPO_COMMODITY_ID"/>
+      <viewAttribute id="VTBFHAPO_QUOTATION_NAME"/>
+      <viewAttribute id="VTBFHAPO_QUOTATION_SOURCE"/>
+      <viewAttribute id="VTBFHAPO_QUOTATION_TYPE"/>
+      <viewAttribute id="VTBFHAPO_SPREAD"/>
+      <viewAttribute id="VTBFHAPO_PRICE_CURR_UNIT"/>
+      <viewAttribute id="VTBFHAPO_PRICE_UOM"/>
+      <viewAttribute id="VTBFHAPO_DIV_PCTC_OTC"/>
+      <viewAttribute id="VTBFHAPO_TAINTED"/>
+      <viewAttribute id="VTBFHAPO_CLEARED"/>
+      <viewAttribute id="VTBFHAPO_DCSID"/>
+      <viewAttribute id="VTBFHAPO_MIC"/>
+      <viewAttribute id="VTBFHAPO_PRICE_TYPE"/>
+      <viewAttribute id="VTBFHAPO_TIME_TO_MATURITY"/>
+      <viewAttribute id="VTBFHAPO_TIMING"/>
+      <viewAttribute id="VTBFHAPO_EXCH_RATE_TYPE"/>
+      <viewAttribute id="VTBFHAPO_PRICE_PAYM_CURR"/>
+      <viewAttribute id="VTBFHAPO_SPREAD_PAYM_CURR"/>
+      <viewAttribute id="VTBFHAPO_FX_TRANSLATION"/>
+      <viewAttribute id="VTBFHAPO_MNDID"/>
+      <viewAttribute id="VTBFHAPO_BUGRENZ"/>
+      <viewAttribute id="VTBFHAPO_BOGRENZ"/>
+      <viewAttribute id="VTBFHAPO_SSTAFF"/>
+      <viewAttribute id="VTBFHAPO_LOGIC_RKOND"/>
+      <viewAttribute id="VTBFHAPO_RKONDREF"/>
+      <viewAttribute id="VTBFHAPO_DGUEL_KPREF"/>
+      <viewAttribute id="VTBFHAPO_PRESENT_DATE"/>
+      <viewAttribute id="VTBFHAPO_INTEREST_PAID_BY"/>
+      <viewAttribute id="VTBFHAPO_SHIPMENT_DATE"/>
+      <viewAttribute id="VTBFHAPO_STATUS"/>
+      <viewAttribute id="VTBFHAPO_PRESENT_ID"/>
+      <viewAttribute id="VTBFHAPO_SSTOGRD"/>
+      <viewAttribute id="VTBFHAPO_PRESENT_AMOUNT"/>
+      <viewAttribute id="VTBFHAPO_PRESENT_BANK"/>
+      <viewAttribute id="VTBFHAPO_PRESENT_DISCREPANCY"/>
+      <viewAttribute id="VTBFHAPO_PRESENT_DECREASE_AMOUNT"/>
+      <viewAttribute id="VTBFHAPO_PRESENT_REA_CRE_LINE"/>
+      <viewAttribute id="VTBFHAPO_PRESENT_PAY_AMT"/>
+      <viewAttribute id="VTBFHAPO_SKBWFIX"/>
+      <viewAttribute id="VTBFHAPO_IDCFM_USHA_TYPE"/>
+      <viewAttribute id="VTBFHAPO_IDCFM_USHA_PERC"/>
+      <viewAttribute id="VTBFHAPO_IDCFM_USHA_TOTA"/>
+      <viewAttribute id="VTBFHAPO_IDCFM_USHA_CURR"/>
+      <viewAttribute id="VTBFHAPO_IDCFM_USHA_FORM"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="VTBFHAPO"/>
+    <filter>&quot;VTBFHAPO_SFHAZBA&quot;IN ('1100','0100','Z51C') 
+AND &quot;VTBFHAPO_SBEWEBE&quot; IN ('2','3')
+AND &quot;VTBFHAPO_DZTERM&quot; &lt;= REPLACE('$$Z_IP_KEY_DATE$$','-','')</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:RankView" id="Rank_1">
+    <viewAttributes>
+      <viewAttribute id="Z_HANA_GDATE"/>
+      <viewAttribute id="TCURR_H4X_FCURR"/>
+      <viewAttribute id="TCURR_H4X_UKURS" aggregationType="sum"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_4"/>
+    <rankingFilter type="ROW_NUMBER" offsetReference="FRONT" dynamicPartitionAttributes="false">
+      <partitionViewAttributeName id="TCURR_H4X_FCURR"/>
+      <order byViewAttributeName="Z_HANA_GDATE" direction="DESC"/>
+      <rankThreshold>
+        <value>1</value>
+      </rankThreshold>
+    </rankingFilter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_4" cardinality="C1_N" joinType="inner">
+    <viewAttributes>
+      <viewAttribute id="VTBFHAZU_DBLFZ_E"/>
+      <viewAttribute id="VTBFHAZU_DVTRAB_E"/>
+      <viewAttribute id="VTBFHAZU_DELFZ_E"/>
+      <viewAttribute id="VTBFHAZU_NOM_LOW_LIMIT" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_MANDT"/>
+      <viewAttribute id="VTBFHAZU_BUKRS"/>
+      <viewAttribute id="VTBFHAZU_RFHA"/>
+      <viewAttribute id="VTBFHAZU_RFHAZU"/>
+      <viewAttribute id="VTBFHAZU_CRUSER"/>
+      <viewAttribute id="VTBFHAZU_DCRDAT"/>
+      <viewAttribute id="VTBFHAZU_TCRTIM"/>
+      <viewAttribute id="VTBFHAZU_UPUSER"/>
+      <viewAttribute id="VTBFHAZU_DUPDAT"/>
+      <viewAttribute id="VTBFHAZU_TUPTIM"/>
+      <viewAttribute id="VTBFHAZU_SGSART"/>
+      <viewAttribute id="VTBFHAZU_SFHAART"/>
+      <viewAttribute id="VTBFHAZU_SFGZUSTT"/>
+      <viewAttribute id="VTBFHAZU_SFUNKTV"/>
+      <viewAttribute id="VTBFHAZU_SFUNKTL"/>
+      <viewAttribute id="VTBFHAZU_ROFHAZU"/>
+      <viewAttribute id="VTBFHAZU_RFHAZUX"/>
+      <viewAttribute id="VTBFHAZU_SAKTIV"/>
+      <viewAttribute id="VTBFHAZU_SSTOGRD"/>
+      <viewAttribute id="VTBFHAZU_RDEALER"/>
+      <viewAttribute id="VTBFHAZU_DVTRAB"/>
+      <viewAttribute id="VTBFHAZU_TVTRAB"/>
+      <viewAttribute id="VTBFHAZU_GSPPART"/>
+      <viewAttribute id="VTBFHAZU_XAKT"/>
+      <viewAttribute id="VTBFHAZU_NORDEXT"/>
+      <viewAttribute id="VTBFHAZU_DBLFZ"/>
+      <viewAttribute id="VTBFHAZU_DELFZ"/>
+      <viewAttribute id="VTBFHAZU_DFIX"/>
+      <viewAttribute id="VTBFHAZU_SINCLE"/>
+      <viewAttribute id="VTBFHAZU_DZSTND"/>
+      <viewAttribute id="VTBFHAZU_SZNSPRO"/>
+      <viewAttribute id="VTBFHAZU_DZNSSTD"/>
+      <viewAttribute id="VTBFHAZU_KKURS" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_KKASSA" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_KSWAP" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_WLWAERS"/>
+      <viewAttribute id="VTBFHAZU_WFWAERS"/>
+      <viewAttribute id="VTBFHAZU_LIMITART"/>
+      <viewAttribute id="VTBFHAZU_LIMITDAT"/>
+      <viewAttribute id="VTBFHAZU_RKONDGR"/>
+      <viewAttribute id="VTBFHAZU_LIWAERS"/>
+      <viewAttribute id="VTBFHAZU_KWLIQUI" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_SCONFIRM"/>
+      <viewAttribute id="VTBFHAZU_DEXDAT"/>
+      <viewAttribute id="VTBFHAZU_UEXNAM"/>
+      <viewAttribute id="VTBFHAZU_SRECONFIRM"/>
+      <viewAttribute id="VTBFHAZU_DREDAT"/>
+      <viewAttribute id="VTBFHAZU_URENAM"/>
+      <viewAttribute id="VTBFHAZU_DORDER"/>
+      <viewAttribute id="VTBFHAZU_DANST"/>
+      <viewAttribute id="VTBFHAZU_TANST"/>
+      <viewAttribute id="VTBFHAZU_SANST"/>
+      <viewAttribute id="VTBFHAZU_SSPESEN"/>
+      <viewAttribute id="VTBFHAZU_BUPRCLIM" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_SRUNITLIM"/>
+      <viewAttribute id="VTBFHAZU_BPPRCLIM" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_JVERK6B"/>
+      <viewAttribute id="VTBFHAZU_PEFFZINS" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_PEFFZINS_GIVEN" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_PEFFZCALL" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_SEFFMETH"/>
+      <viewAttribute id="VTBFHAZU_NOTICE_DATE"/>
+      <viewAttribute id="VTBFHAZU_ROUNDING_RULE"/>
+      <viewAttribute id="VTBFHAZU_BPPRC_SPOT2" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_BPPRC_SPOT1" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_BPPRC_MARG" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_COC_RATE" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_FORWARD_DATE"/>
+      <viewAttribute id="VTBFHAZU_SNOTDELIVERED"/>
+      <viewAttribute id="VTBFHAZU_PEFFZ_WORST" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_PEFFZ_WORST_DT"/>
+      <viewAttribute id="VTBFHAZU_ZVTRAB"/>
+      <viewAttribute id="VTBFHAZU_NOM_UP_LIMIT" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_PEFFZ_WORST_DT_E"/>
+      <viewAttribute id="BUTXT"/>
+      <viewAttribute id="VTBFHAPO_BHWBETR" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAPO_BZBETR" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAPO_WZBETR"/>
+      <viewAttribute hidden="true" id="JOIN$VTBFHAZU_BUKRS$VTBFHAPO_BUKRS"/>
+      <viewAttribute hidden="true" id="JOIN$VTBFHAZU_RFHA$VTBFHAPO_RFHA"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_3">
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DBLFZ_E" source="VTBFHAZU_DBLFZ_E"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DVTRAB_E" source="VTBFHAZU_DVTRAB_E"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DELFZ_E" source="VTBFHAZU_DELFZ_E"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_NOM_LOW_LIMIT" source="VTBFHAZU_NOM_LOW_LIMIT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_MANDT" source="VTBFHAZU_MANDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_BUKRS" source="VTBFHAZU_BUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_RFHA" source="VTBFHAZU_RFHA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_RFHAZU" source="VTBFHAZU_RFHAZU"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_CRUSER" source="VTBFHAZU_CRUSER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DCRDAT" source="VTBFHAZU_DCRDAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_TCRTIM" source="VTBFHAZU_TCRTIM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_UPUSER" source="VTBFHAZU_UPUSER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DUPDAT" source="VTBFHAZU_DUPDAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_TUPTIM" source="VTBFHAZU_TUPTIM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_SGSART" source="VTBFHAZU_SGSART"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_SFHAART" source="VTBFHAZU_SFHAART"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_SFGZUSTT" source="VTBFHAZU_SFGZUSTT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_SFUNKTV" source="VTBFHAZU_SFUNKTV"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_SFUNKTL" source="VTBFHAZU_SFUNKTL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_ROFHAZU" source="VTBFHAZU_ROFHAZU"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_RFHAZUX" source="VTBFHAZU_RFHAZUX"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_SAKTIV" source="VTBFHAZU_SAKTIV"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_SSTOGRD" source="VTBFHAZU_SSTOGRD"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_RDEALER" source="VTBFHAZU_RDEALER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DVTRAB" source="VTBFHAZU_DVTRAB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_TVTRAB" source="VTBFHAZU_TVTRAB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_GSPPART" source="VTBFHAZU_GSPPART"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_XAKT" source="VTBFHAZU_XAKT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_NORDEXT" source="VTBFHAZU_NORDEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DBLFZ" source="VTBFHAZU_DBLFZ"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DELFZ" source="VTBFHAZU_DELFZ"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DFIX" source="VTBFHAZU_DFIX"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_SINCLE" source="VTBFHAZU_SINCLE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DZSTND" source="VTBFHAZU_DZSTND"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_SZNSPRO" source="VTBFHAZU_SZNSPRO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DZNSSTD" source="VTBFHAZU_DZNSSTD"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_KKURS" source="VTBFHAZU_KKURS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_KKASSA" source="VTBFHAZU_KKASSA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_KSWAP" source="VTBFHAZU_KSWAP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_WLWAERS" source="VTBFHAZU_WLWAERS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_WFWAERS" source="VTBFHAZU_WFWAERS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_LIMITART" source="VTBFHAZU_LIMITART"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_LIMITDAT" source="VTBFHAZU_LIMITDAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_RKONDGR" source="VTBFHAZU_RKONDGR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_LIWAERS" source="VTBFHAZU_LIWAERS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_KWLIQUI" source="VTBFHAZU_KWLIQUI"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_SCONFIRM" source="VTBFHAZU_SCONFIRM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DEXDAT" source="VTBFHAZU_DEXDAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_UEXNAM" source="VTBFHAZU_UEXNAM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_SRECONFIRM" source="VTBFHAZU_SRECONFIRM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DREDAT" source="VTBFHAZU_DREDAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_URENAM" source="VTBFHAZU_URENAM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DORDER" source="VTBFHAZU_DORDER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DANST" source="VTBFHAZU_DANST"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_TANST" source="VTBFHAZU_TANST"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_SANST" source="VTBFHAZU_SANST"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_SSPESEN" source="VTBFHAZU_SSPESEN"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_BUPRCLIM" source="VTBFHAZU_BUPRCLIM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_SRUNITLIM" source="VTBFHAZU_SRUNITLIM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_BPPRCLIM" source="VTBFHAZU_BPPRCLIM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_JVERK6B" source="VTBFHAZU_JVERK6B"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_PEFFZINS" source="VTBFHAZU_PEFFZINS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_PEFFZINS_GIVEN" source="VTBFHAZU_PEFFZINS_GIVEN"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_PEFFZCALL" source="VTBFHAZU_PEFFZCALL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_SEFFMETH" source="VTBFHAZU_SEFFMETH"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_NOTICE_DATE" source="VTBFHAZU_NOTICE_DATE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_ROUNDING_RULE" source="VTBFHAZU_ROUNDING_RULE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_BPPRC_SPOT2" source="VTBFHAZU_BPPRC_SPOT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_BPPRC_SPOT1" source="VTBFHAZU_BPPRC_SPOT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_BPPRC_MARG" source="VTBFHAZU_BPPRC_MARG"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_COC_RATE" source="VTBFHAZU_COC_RATE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_FORWARD_DATE" source="VTBFHAZU_FORWARD_DATE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_SNOTDELIVERED" source="VTBFHAZU_SNOTDELIVERED"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_PEFFZ_WORST" source="VTBFHAZU_PEFFZ_WORST"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_PEFFZ_WORST_DT" source="VTBFHAZU_PEFFZ_WORST_DT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_ZVTRAB" source="VTBFHAZU_ZVTRAB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_NOM_UP_LIMIT" source="VTBFHAZU_NOM_UP_LIMIT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_PEFFZ_WORST_DT_E" source="VTBFHAZU_PEFFZ_WORST_DT_E"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUTXT" source="BUTXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_BUKRS$VTBFHAPO_BUKRS" source="VTBFHAZU_BUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_RFHA$VTBFHAPO_RFHA" source="VTBFHAZU_RFHA"/>
+    </input>
+    <input node="Projection_6">
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAPO_BHWBETR" source="VTBFHAPO_BHWBETR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAPO_BZBETR" source="VTBFHAPO_BZBETR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAPO_WZBETR" source="VTBFHAPO_WZBETR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_BUKRS$VTBFHAPO_BUKRS" source="VTBFHAPO_BUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_RFHA$VTBFHAPO_RFHA" source="VTBFHAPO_RFHA"/>
+    </input>
+    <joinAttribute name="JOIN$VTBFHAZU_BUKRS$VTBFHAPO_BUKRS"/>
+    <joinAttribute name="JOIN$VTBFHAZU_RFHA$VTBFHAPO_RFHA"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_2" cardinality="CN_1" joinType="leftOuter">
+    <viewAttributes>
+      <viewAttribute id="VTBFHA_MANDT"/>
+      <viewAttribute id="VTBFHA_BUKRS"/>
+      <viewAttribute id="VTBFHA_RFHA"/>
+      <viewAttribute id="VTBFHA_CRUSER"/>
+      <viewAttribute id="VTBFHA_DCRDAT"/>
+      <viewAttribute id="VTBFHA_TCRTIM"/>
+      <viewAttribute id="VTBFHA_UPUSER"/>
+      <viewAttribute id="VTBFHA_DUPDAT"/>
+      <viewAttribute id="VTBFHA_TUPTIM"/>
+      <viewAttribute id="VTBFHA_RANTYP"/>
+      <viewAttribute id="VTBFHA_SANLF"/>
+      <viewAttribute id="VTBFHA_SFGTYP"/>
+      <viewAttribute id="VTBFHA_SGSART"/>
+      <viewAttribute id="VTBFHA_SFHAART"/>
+      <viewAttribute id="VTBFHA_RGATT"/>
+      <viewAttribute id="VTBFHA_RMAID"/>
+      <viewAttribute id="VTBFHA_RFHAZUNR"/>
+      <viewAttribute id="VTBFHA_RFHAZUL"/>
+      <viewAttribute id="VTBFHA_SAKTIV"/>
+      <viewAttribute id="VTBFHA_KONTRH"/>
+      <viewAttribute id="VTBFHA_SROLEXT"/>
+      <viewAttribute id="VTBFHA_RGARANT"/>
+      <viewAttribute id="VTBFHA_RREFKONT"/>
+      <viewAttribute id="VTBFHA_RREFKONT2"/>
+      <viewAttribute id="VTBFHA_RPORTB"/>
+      <viewAttribute id="VTBFHA_WGSCHFT"/>
+      <viewAttribute id="VTBFHA_WGSCHFT1"/>
+      <viewAttribute id="VTBFHA_WGSCHFT2"/>
+      <viewAttribute id="VTBFHA_AMTINPUT"/>
+      <viewAttribute id="VTBFHA_DBLFZ"/>
+      <viewAttribute id="VTBFHA_SKALID"/>
+      <viewAttribute id="VTBFHA_SKALID2"/>
+      <viewAttribute id="VTBFHA_JLIMIT"/>
+      <viewAttribute id="VTBFHA_AKUEND"/>
+      <viewAttribute id="VTBFHA_SKUEND"/>
+      <viewAttribute id="VTBFHA_OBJNR"/>
+      <viewAttribute id="VTBFHA_RLDEPO"/>
+      <viewAttribute id="VTBFHA_ZUONR"/>
+      <viewAttribute id="VTBFHA_DELFZ"/>
+      <viewAttribute id="VTBFHA_ABWTYP"/>
+      <viewAttribute id="VTBFHA_TBEGRU"/>
+      <viewAttribute id="VTBFHA_VRFHA"/>
+      <viewAttribute id="VTBFHA_SINCLBE"/>
+      <viewAttribute id="VTBFHA_SNPVCAL"/>
+      <viewAttribute id="VTBFHA_SRNDNG"/>
+      <viewAttribute id="VTBFHA_ZUOND"/>
+      <viewAttribute id="VTBFHA_REFER"/>
+      <viewAttribute id="VTBFHA_MERKM"/>
+      <viewAttribute id="VTBFHA_SFRGZUST"/>
+      <viewAttribute id="VTBFHA_RANL"/>
+      <viewAttribute id="VTBFHA_RCOMVALCL"/>
+      <viewAttribute id="VTBFHA_FACILITYNR"/>
+      <viewAttribute id="VTBFHA_FACILITYBUKRS"/>
+      <viewAttribute id="VTBFHA_POSACC"/>
+      <viewAttribute id="VTBFHA_RCOMVALCL2"/>
+      <viewAttribute id="VTBFHA_FUND"/>
+      <viewAttribute id="VTBFHA_GRANT_NBR"/>
+      <viewAttribute id="VTBFHA_TIMESTAMP_DEAL" aggregationType="sum"/>
+      <viewAttribute id="VTBFHA_COMMODITY_ID"/>
+      <viewAttribute id="VTBFHA_RPORTB2"/>
+      <viewAttribute id="VTBFHA_COMMODITY_ID1"/>
+      <viewAttribute id="VTBFHA_COMMODITY_ID2"/>
+      <viewAttribute id="VTBFHA_CLEARING_OPTION"/>
+      <viewAttribute id="VTBFHA_CLEARING_STATUS"/>
+      <viewAttribute id="VTBFHA_CLEARING_DATE"/>
+      <viewAttribute id="VTBFHA_EXT_ACCOUNT"/>
+      <viewAttribute id="VTBFHA_CLEAR_DATE_ACT"/>
+      <viewAttribute id="VTBFHA_SCONDITION"/>
+      <viewAttribute id="VTBFHA_RISK_MITIGATING"/>
+      <viewAttribute id="VTBFHA_FIMA_CALCULATION"/>
+      <viewAttribute id="VTBFHA_TRUSTEE"/>
+      <viewAttribute id="VTBFHA_PRCTR"/>
+      <viewAttribute id="VTBFHA_RCNTR"/>
+      <viewAttribute id="VTBFHA_PS_POSID"/>
+      <viewAttribute id="VTBFHA_RBUSA"/>
+      <viewAttribute id="VTBFHA_HEDGE_CLASS"/>
+      <viewAttribute id="VTBFHA_INIT_CLASSIFIER"/>
+      <viewAttribute id="VTBFHA_COUNTRY"/>
+      <viewAttribute id="VTBFHA_FB_SEGMENT"/>
+      <viewAttribute id="VTBFHA_BEHALF_OF_COMPANY"/>
+      <viewAttribute id="VTBFHA_TRADED_CURRENCY"/>
+      <viewAttribute id="VTBFHA_DEFLZ_E"/>
+      <viewAttribute id="VTBFHA_DBLFZ_E"/>
+      <viewAttribute id="Z_HANA_COUNTER" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAZU_DVTRAB_E"/>
+      <viewAttribute id="VTBFHAZU_DVTRAB"/>
+      <viewAttribute id="VTBFHAZU_DELFZ_E"/>
+      <viewAttribute id="VTBFHAZU_DELFZ"/>
+      <viewAttribute id="VTBFHAPO_BHWBETR" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAPO_BZBETR" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAPO_WZBETR"/>
+      <viewAttribute hidden="true" id="JOIN$VTBFHAZU_BUKRS$VTBFHA_BUKRS"/>
+      <viewAttribute hidden="true" id="JOIN$VTBFHAZU_RFHA$VTBFHA_RFHA"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Join_4">
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DVTRAB_E" source="VTBFHAZU_DVTRAB_E"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DVTRAB" source="VTBFHAZU_DVTRAB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DELFZ_E" source="VTBFHAZU_DELFZ_E"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DELFZ" source="VTBFHAZU_DELFZ"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAPO_BHWBETR" source="VTBFHAPO_BHWBETR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAPO_BZBETR" source="VTBFHAPO_BZBETR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAPO_WZBETR" source="VTBFHAPO_WZBETR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_BUKRS$VTBFHA_BUKRS" source="VTBFHAZU_BUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_RFHA$VTBFHA_RFHA" source="VTBFHAZU_RFHA"/>
+    </input>
+    <input node="Projection_2">
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_MANDT" source="VTBFHA_MANDT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_BUKRS" source="VTBFHA_BUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RFHA" source="VTBFHA_RFHA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_CRUSER" source="VTBFHA_CRUSER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_DCRDAT" source="VTBFHA_DCRDAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_TCRTIM" source="VTBFHA_TCRTIM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_UPUSER" source="VTBFHA_UPUSER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_DUPDAT" source="VTBFHA_DUPDAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_TUPTIM" source="VTBFHA_TUPTIM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RANTYP" source="VTBFHA_RANTYP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SANLF" source="VTBFHA_SANLF"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SFGTYP" source="VTBFHA_SFGTYP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SGSART" source="VTBFHA_SGSART"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SFHAART" source="VTBFHA_SFHAART"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RGATT" source="VTBFHA_RGATT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RMAID" source="VTBFHA_RMAID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RFHAZUNR" source="VTBFHA_RFHAZUNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RFHAZUL" source="VTBFHA_RFHAZUL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SAKTIV" source="VTBFHA_SAKTIV"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_KONTRH" source="VTBFHA_KONTRH"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SROLEXT" source="VTBFHA_SROLEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RGARANT" source="VTBFHA_RGARANT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RREFKONT" source="VTBFHA_RREFKONT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RREFKONT2" source="VTBFHA_RREFKONT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RPORTB" source="VTBFHA_RPORTB"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_WGSCHFT" source="VTBFHA_WGSCHFT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_WGSCHFT1" source="VTBFHA_WGSCHFT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_WGSCHFT2" source="VTBFHA_WGSCHFT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_AMTINPUT" source="VTBFHA_AMTINPUT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_DBLFZ" source="VTBFHA_DBLFZ"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SKALID" source="VTBFHA_SKALID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SKALID2" source="VTBFHA_SKALID2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_JLIMIT" source="VTBFHA_JLIMIT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_AKUEND" source="VTBFHA_AKUEND"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SKUEND" source="VTBFHA_SKUEND"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_OBJNR" source="VTBFHA_OBJNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RLDEPO" source="VTBFHA_RLDEPO"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_ZUONR" source="VTBFHA_ZUONR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_DELFZ" source="VTBFHA_DELFZ"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_ABWTYP" source="VTBFHA_ABWTYP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_TBEGRU" source="VTBFHA_TBEGRU"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_VRFHA" source="VTBFHA_VRFHA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SINCLBE" source="VTBFHA_SINCLBE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SNPVCAL" source="VTBFHA_SNPVCAL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SRNDNG" source="VTBFHA_SRNDNG"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_ZUOND" source="VTBFHA_ZUOND"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_REFER" source="VTBFHA_REFER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_MERKM" source="VTBFHA_MERKM"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SFRGZUST" source="VTBFHA_SFRGZUST"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RANL" source="VTBFHA_RANL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RCOMVALCL" source="VTBFHA_RCOMVALCL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_FACILITYNR" source="VTBFHA_FACILITYNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_FACILITYBUKRS" source="VTBFHA_FACILITYBUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_POSACC" source="VTBFHA_POSACC"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RCOMVALCL2" source="VTBFHA_RCOMVALCL2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_FUND" source="VTBFHA_FUND"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_GRANT_NBR" source="VTBFHA_GRANT_NBR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_TIMESTAMP_DEAL" source="VTBFHA_TIMESTAMP_DEAL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_COMMODITY_ID" source="VTBFHA_COMMODITY_ID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RPORTB2" source="VTBFHA_RPORTB2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_COMMODITY_ID1" source="VTBFHA_COMMODITY_ID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_COMMODITY_ID2" source="VTBFHA_COMMODITY_ID2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_CLEARING_OPTION" source="VTBFHA_CLEARING_OPTION"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_CLEARING_STATUS" source="VTBFHA_CLEARING_STATUS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_CLEARING_DATE" source="VTBFHA_CLEARING_DATE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_EXT_ACCOUNT" source="VTBFHA_EXT_ACCOUNT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_CLEAR_DATE_ACT" source="VTBFHA_CLEAR_DATE_ACT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SCONDITION" source="VTBFHA_SCONDITION"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RISK_MITIGATING" source="VTBFHA_RISK_MITIGATING"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_FIMA_CALCULATION" source="VTBFHA_FIMA_CALCULATION"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_TRUSTEE" source="VTBFHA_TRUSTEE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_PRCTR" source="VTBFHA_PRCTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RCNTR" source="VTBFHA_RCNTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_PS_POSID" source="VTBFHA_PS_POSID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RBUSA" source="VTBFHA_RBUSA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_HEDGE_CLASS" source="VTBFHA_HEDGE_CLASS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_INIT_CLASSIFIER" source="VTBFHA_INIT_CLASSIFIER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_COUNTRY" source="VTBFHA_COUNTRY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_FB_SEGMENT" source="VTBFHA_FB_SEGMENT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_BEHALF_OF_COMPANY" source="VTBFHA_BEHALF_OF_COMPANY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_TRADED_CURRENCY" source="VTBFHA_TRADED_CURRENCY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_DEFLZ_E" source="VTBFHA_DEFLZ_E"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_DBLFZ_E" source="VTBFHA_DBLFZ_E"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_COUNTER" source="Z_HANA_COUNTER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_BUKRS$VTBFHA_BUKRS" source="VTBFHA_BUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAZU_RFHA$VTBFHA_RFHA" source="VTBFHA_RFHA"/>
+    </input>
+    <joinAttribute name="JOIN$VTBFHAZU_BUKRS$VTBFHA_BUKRS"/>
+    <joinAttribute name="JOIN$VTBFHAZU_RFHA$VTBFHA_RFHA"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_3" cardinality="CN_1" joinType="leftOuter">
+    <viewAttributes>
+      <viewAttribute id="TCURR_H4X_UKURS" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAPO_BHWBETR" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAPO_BZBETR" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAPO_WZBETR"/>
+      <viewAttribute id="VTBFHA_KONTRH"/>
+      <viewAttribute id="VTBFHA_BUKRS"/>
+      <viewAttribute id="VTBFHA_RFHA"/>
+      <viewAttribute id="VTBFHA_DBLFZ_E"/>
+      <viewAttribute id="VTBFHAZU_DELFZ_E"/>
+      <viewAttribute id="VTBFHA_SGSART"/>
+      <viewAttribute id="VTBFHA_REFER"/>
+      <viewAttribute hidden="true" id="JOIN$VTBFHAPO_WZBETR$TCURR_H4X_FCURR"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Join_2">
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAPO_BHWBETR" source="VTBFHAPO_BHWBETR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAPO_BZBETR" source="VTBFHAPO_BZBETR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAPO_WZBETR" source="VTBFHAPO_WZBETR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_KONTRH" source="VTBFHA_KONTRH"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_BUKRS" source="VTBFHA_BUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RFHA" source="VTBFHA_RFHA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_DBLFZ_E" source="VTBFHA_DBLFZ_E"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DELFZ_E" source="VTBFHAZU_DELFZ_E"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SGSART" source="VTBFHA_SGSART"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_REFER" source="VTBFHA_REFER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAPO_WZBETR$TCURR_H4X_FCURR" source="VTBFHAPO_WZBETR"/>
+    </input>
+    <input node="Rank_1">
+      <mapping xsi:type="Calculation:AttributeMapping" target="TCURR_H4X_UKURS" source="TCURR_H4X_UKURS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHAPO_WZBETR$TCURR_H4X_FCURR" source="TCURR_H4X_FCURR"/>
+    </input>
+    <joinAttribute name="JOIN$VTBFHAPO_WZBETR$TCURR_H4X_FCURR"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_5">
+    <viewAttributes>
+      <viewAttribute id="VTBFHA_BUKRS"/>
+      <viewAttribute id="VTBFHA_RFHA"/>
+      <viewAttribute id="VTBFHA_KONTRH"/>
+      <viewAttribute id="VTBFHAPO_BHWBETR"/>
+      <viewAttribute id="VTBFHAPO_BZBETR"/>
+      <viewAttribute id="VTBFHAPO_WZBETR"/>
+      <viewAttribute id="TCURR_H4X_UKURS"/>
+    
+      <viewAttribute id="VTBFHA_DBLFZ_E"/>
+      <viewAttribute id="VTBFHAZU_DELFZ_E"/>
+      <viewAttribute id="VTBFHA_SGSART"/>
+      <viewAttribute id="VTBFHA_REFER"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="Z_HANA_FD" datatype="DECIMAL" length="23" scale="2" expressionLanguage="SQL">
+        <formula>ROUND(CASE 
+        WHEN  &quot;VTBFHAPO_WZBETR&quot; != 'SGD'
+        THEN (CASE WHEN &quot;TCURR_H4X_UKURS&quot;!= 0
+                THEN (&quot;VTBFHAPO_BZBETR&quot; / ABS(&quot;TCURR_H4X_UKURS&quot;))
+                ELSE &quot;VTBFHAPO_BZBETR&quot; END)
+        ELSE &quot;VTBFHAPO_BZBETR&quot;
+        END,2)
+</formula>
+      </calculatedViewAttribute>
+    
+      <calculatedViewAttribute id="Z_HANA_FD_EARMARKED" datatype="DECIMAL" length="23" scale="2" expressionLanguage="SQL">
+    
+        <formula>CASE 
+WHEN &quot;VTBFHA_REFER&quot; IN ('CDP_6MTHOPEX', 'CDP_CF', 'DC_6MTHOPEX', 'DC_CF', 'GIFT_CONNECT', 'PROJ PANEL', 'SITG')
+THEN &quot;Z_HANA_FD&quot;
+ELSE 0
+END</formula>
+    
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Join_3"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_1" cardinality="CN_1" joinType="leftOuter">
+    <viewAttributes>
+      <viewAttribute id="Z_HANA_FD" aggregationType="sum"/>
+      <viewAttribute id="VTBFHA_BUKRS"/>
+      <viewAttribute id="VTBFHA_RFHA"/>
+      <viewAttribute id="VTBFHA_KONTRH"/>
+      <viewAttribute id="VTBFHAPO_BHWBETR" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAPO_BZBETR" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAPO_WZBETR"/>
+      <viewAttribute id="TCURR_H4X_UKURS" aggregationType="sum"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="VTBFHA_DBLFZ_E"/>
+      <viewAttribute id="VTBFHAZU_DELFZ_E"/>
+      <viewAttribute id="VTBFHA_SGSART"/>
+      <viewAttribute id="VTBFHA_REFER"/>
+      <viewAttribute id="Z_HANA_FD_EARMARKED" aggregationType="sum"/>
+      <viewAttribute hidden="true" id="JOIN$VTBFHA_KONTRH$BUT000_PARTNER"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_5">
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FD" source="Z_HANA_FD"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_BUKRS" source="VTBFHA_BUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RFHA" source="VTBFHA_RFHA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_KONTRH" source="VTBFHA_KONTRH"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAPO_BHWBETR" source="VTBFHAPO_BHWBETR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAPO_BZBETR" source="VTBFHAPO_BZBETR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAPO_WZBETR" source="VTBFHAPO_WZBETR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="TCURR_H4X_UKURS" source="TCURR_H4X_UKURS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_DBLFZ_E" source="VTBFHA_DBLFZ_E"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DELFZ_E" source="VTBFHAZU_DELFZ_E"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SGSART" source="VTBFHA_SGSART"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_REFER" source="VTBFHA_REFER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FD_EARMARKED" source="Z_HANA_FD_EARMARKED"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHA_KONTRH$BUT000_PARTNER" source="VTBFHA_KONTRH"/>
+    </input>
+    <input node="Projection_1">
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$VTBFHA_KONTRH$BUT000_PARTNER" source="BUT000_PARTNER"/>
+    </input>
+    <joinAttribute name="JOIN$VTBFHA_KONTRH$BUT000_PARTNER"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_1">
+    <viewAttributes>
+      <viewAttribute id="Z_HANA_FD" aggregationType="sum"/>
+      <viewAttribute id="VTBFHA_BUKRS"/>
+      <viewAttribute id="VTBFHA_RFHA"/>
+      <viewAttribute id="VTBFHA_KONTRH"/>
+      <viewAttribute id="VTBFHAPO_BHWBETR" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAPO_BZBETR" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAPO_WZBETR"/>
+      <viewAttribute id="TCURR_H4X_UKURS" aggregationType="sum"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="VTBFHA_DBLFZ_E"/>
+      <viewAttribute id="VTBFHAZU_DELFZ_E"/>
+      <viewAttribute id="VTBFHA_SGSART"/>
+      <viewAttribute id="VTBFHA_REFER"/>
+    
+      <viewAttribute id="Z_HANA_FD_EARMARKED" aggregationType="sum"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <restrictedViewAttributes/>
+    <input node="Join_1"/>
+  </calculationView>
+</calculationViews>
+  <logicalModel id="Aggregation_1">
+    <descriptions/>
+    <attributes>
+      <attribute id="VTBFHA_BUKRS" order="1" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="VTBFHA_BUKRS"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="VTBFHA_BUKRS"/>
+      </attribute>
+      <attribute id="VTBFHA_RFHA" order="2" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="VTBFHA_RFHA"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="VTBFHA_RFHA"/>
+      </attribute>
+      <attribute id="VTBFHA_SGSART" order="3" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="VTBFHA_SGSART"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="VTBFHA_SGSART"/>
+      </attribute>
+      <attribute id="VTBFHA_DBLFZ_E" order="4" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="VTBFHA_DBLFZ_E"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="VTBFHA_DBLFZ_E"/>
+      </attribute>
+      <attribute id="VTBFHAZU_DELFZ_E" order="5" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="VTBFHAZU_DELFZ_E"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="VTBFHAZU_DELFZ_E"/>
+      </attribute>
+      <attribute id="VTBFHA_REFER" order="6" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="VTBFHA_REFER"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="VTBFHA_REFER"/>
+      </attribute>
+      <attribute id="VTBFHA_KONTRH" order="7" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="VTBFHA_KONTRH"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="VTBFHA_KONTRH"/>
+      </attribute>
+      <attribute id="BUT000_BU_SORT1" order="8" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="BUT000_BU_SORT1"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="BUT000_BU_SORT1"/>
+      </attribute>
+      <attribute id="BUT000_BU_SORT2" order="9" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="BUT000_BU_SORT2"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="BUT000_BU_SORT2"/>
+      </attribute>
+      <attribute id="BUT000_ZBKID1" order="10" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="BUT000_ZBKID1"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="BUT000_ZBKID1"/>
+      </attribute>
+      <attribute id="VTBFHAPO_WZBETR" order="14" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="VTBFHAPO_WZBETR"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="VTBFHAPO_WZBETR"/>
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <privateDataFoundation>
+      <tableProxies/>
+      <joins/>
+      <layout>
+        <shapes/>
+      </layout>
+    </privateDataFoundation>
+    <baseMeasures>
+      <measure id="Z_HANA_FD" order="11" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Z_HANA_FD"/>
+        <measureMapping columnObjectName="Aggregation_1" columnName="Z_HANA_FD"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="VTBFHAPO_BHWBETR" order="12" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="VTBFHAPO_BHWBETR"/>
+        <measureMapping columnObjectName="Aggregation_1" columnName="VTBFHAPO_BHWBETR"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="VTBFHAPO_BZBETR" order="13" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="VTBFHAPO_BZBETR"/>
+        <measureMapping columnObjectName="Aggregation_1" columnName="VTBFHAPO_BZBETR"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+      <measure id="TCURR_H4X_UKURS" order="15" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="TCURR_H4X_UKURS"/>
+        <measureMapping columnObjectName="Aggregation_1" columnName="TCURR_H4X_UKURS"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+    
+      <measure id="Z_HANA_FD_EARMARKED" order="16" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="Z_HANA_FD_EARMARKED"/>
+    
+        <measureMapping columnObjectName="Aggregation_1" columnName="Z_HANA_FD_EARMARKED"/>
+        <exceptionAggregationMetadata/>
+      </measure>
+    </baseMeasures>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+    <localDimensions/>
+  </logicalModel>
+<layout>
+  <shapes>
+      <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+        <upperLeftCorner x="433" y="112"/>
+        <rectangleSize height="0" width="160"/>
+      </shape>
+    <shape expanded="true" modelObjectName="Projection_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="504" y="501"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_2" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="524" y="946"/>
+      <rectangleSize width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_3" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="206" y="1106"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_4" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="92" y="946"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_6" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="416" y="1106"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Rank_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="92" y="804"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_4" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="314" y="946"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Projection_3" modelObjectNameSpace="Join_4" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="266"/>
+    </shape>
+    <shape modelObjectName="Projection_6" modelObjectNameSpace="Join_4" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="323"/>
+    </shape>
+  
+  
+  
+    <shape expanded="true" modelObjectName="Join_2" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="392" y="786"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Join_4" modelObjectNameSpace="Join_2" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="16" y="48"/>
+      <rectangleSize width="266"/>
+    </shape>
+    <shape modelObjectName="Projection_2" modelObjectNameSpace="Join_2" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="346" y="16"/>
+      <rectangleSize width="260"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_3" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="294" y="626"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Join_2" modelObjectNameSpace="Join_3" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="250"/>
+    </shape>
+    <shape modelObjectName="Rank_1" modelObjectNameSpace="Join_3" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="391" y="1627"/>
+      <rectangleSize width="196"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_5" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="294" y="511"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="425" y="341"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Projection_5" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="16" y="176"/>
+      <rectangleSize width="206"/>
+    </shape>
+    <shape modelObjectName="Projection_1" modelObjectNameSpace="Join_1" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="286" y="16"/>
+      <rectangleSize width="194"/>
+    </shape>
+  
+  
+  
+    <shape expanded="true" modelObjectName="Aggregation_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="425" y="236"/>
+      <rectangleSize height="30" width="160"/>
+    </shape></shapes>
+</layout>
+</Calculation:scenario>
