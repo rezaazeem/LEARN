@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" id="VWPANLA" applyPrivilegeType="NONE" dataCategory="DIMENSION" dimensionType="STANDARD" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Projection" application="BAS" cacheInvalidationPeriod="NONE" enforceSqlExecution="true" mdsCubeConversionExecution="AT_LOADING_TIME">
+<descriptions defaultDescription="VWPANLA"/>
+<localVariables/>
+<variableMappings/>
+<dataSources>
+  <DataSource id="ZVTVWPANLA">
+    <resourceUri>ZVTVWPANLA</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews/>
+<logicalModel id="ZVTVWPANLA">
+  <attributes>
+    <attribute id="RANL" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="RANL"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="RANL"/>
+    </attribute>
+    <attribute id="SANLF" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="SANLF"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="SANLF"/>
+    </attribute>
+    <attribute id="SSTATI" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="SSTATI"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="SSTATI"/>
+    </attribute>
+    <attribute id="RANLALT1" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="RANLALT1"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="RANLALT1"/>
+    </attribute>
+    <attribute id="RANLALT2" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="RANLALT2"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="RANLALT2"/>
+    </attribute>
+    <attribute id="GSART" order="6" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="GSART"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="GSART"/>
+    </attribute>
+    <attribute id="SBRSCH" order="7" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="SBRSCH"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="SBRSCH"/>
+    </attribute>
+    <attribute id="SWERTTYP" order="8" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="SWERTTYP"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="SWERTTYP"/>
+    </attribute>
+    <attribute id="SBOERNOT" order="9" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="SBOERNOT"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="SBOERNOT"/>
+    </attribute>
+    <attribute id="WLOMB" order="10" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="WLOMB"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="WLOMB"/>
+    </attribute>
+    <attribute id="JDECK" order="11" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="JDECK"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="JDECK"/>
+    </attribute>
+    <attribute id="WPFAN" order="12" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="WPFAN"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="WPFAN"/>
+    </attribute>
+    <attribute id="SSTBE" order="13" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="SSTBE"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="SSTBE"/>
+    </attribute>
+    <attribute id="LOEVM" order="14" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="LOEVM"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="LOEVM"/>
+    </attribute>
+    <attribute id="JABMI" order="15" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="JABMI"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="JABMI"/>
+    </attribute>
+    <attribute id="XALKZ" order="16" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="XALKZ"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="XALKZ"/>
+    </attribute>
+    <attribute id="XALLB" order="17" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="XALLB"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="XALLB"/>
+    </attribute>
+    <attribute id="REPKE" order="18" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="REPKE"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="REPKE"/>
+    </attribute>
+    <attribute id="BEMPREIS" order="19" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="BEMPREIS"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="BEMPREIS"/>
+    </attribute>
+    <attribute id="REWHR" order="20" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="REWHR"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="REWHR"/>
+    </attribute>
+    <attribute id="PEMKURS" order="21" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="PEMKURS"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="PEMKURS"/>
+    </attribute>
+    <attribute id="SNOTI" order="22" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="SNOTI"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="SNOTI"/>
+    </attribute>
+    <attribute id="PKUAB" order="23" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="PKUAB"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="PKUAB"/>
+    </attribute>
+    <attribute id="BKUAB" order="24" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="BKUAB"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="BKUAB"/>
+    </attribute>
+    <attribute id="DANDPFL" order="25" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="DANDPFL"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="DANDPFL"/>
+    </attribute>
+    <attribute id="DANDRE" order="26" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="DANDRE"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="DANDRE"/>
+    </attribute>
+    <attribute id="SOBJEKT" order="27" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="SOBJEKT"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="SOBJEKT"/>
+    </attribute>
+    <attribute id="RERF" order="28" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="RERF"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="RERF"/>
+    </attribute>
+    <attribute id="DERF" order="29" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="DERF"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="DERF"/>
+    </attribute>
+    <attribute id="TERF" order="30" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="TERF"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="TERF"/>
+    </attribute>
+    <attribute id="REHER" order="31" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="REHER"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="REHER"/>
+    </attribute>
+    <attribute id="RBEAR" order="32" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="RBEAR"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="RBEAR"/>
+    </attribute>
+    <attribute id="DBEAR" order="33" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="DBEAR"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="DBEAR"/>
+    </attribute>
+    <attribute id="TBEAR" order="34" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="TBEAR"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="TBEAR"/>
+    </attribute>
+    <attribute id="RBHER" order="35" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="RBHER"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="RBHER"/>
+    </attribute>
+    <attribute id="SROLEXT" order="36" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="SROLEXT"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="SROLEXT"/>
+    </attribute>
+    <attribute id="VVSLOEKZ" order="37" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VVSLOEKZ"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="VVSLOEKZ"/>
+    </attribute>
+    <attribute id="JMUENDEL" order="38" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="JMUENDEL"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="JMUENDEL"/>
+    </attribute>
+    <attribute id="SMOVERW" order="39" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="SMOVERW"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="SMOVERW"/>
+    </attribute>
+    <attribute id="SIHERK" order="40" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="SIHERK"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="SIHERK"/>
+    </attribute>
+    <attribute id="KBEMPREIS" order="41" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="KBEMPREIS"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="KBEMPREIS"/>
+    </attribute>
+    <attribute id="SDEPOSTAT" order="42" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="SDEPOSTAT"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="SDEPOSTAT"/>
+    </attribute>
+    <attribute id="SFUNDI" order="43" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="SFUNDI"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="SFUNDI"/>
+    </attribute>
+    <attribute id="SWPHGMPF" order="44" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="SWPHGMPF"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="SWPHGMPF"/>
+    </attribute>
+    <attribute id="RISIN" order="45" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="RISIN"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="RISIN"/>
+    </attribute>
+    <attribute id="INSTITUTE" order="46" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="INSTITUTE"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="INSTITUTE"/>
+    </attribute>
+    <attribute id="RATING" order="47" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="RATING"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="RATING"/>
+    </attribute>
+    <attribute id="PRICE_INDEX" order="48" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="PRICE_INDEX"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="PRICE_INDEX"/>
+    </attribute>
+    <attribute id="PRICE_IDX_BDATE" order="49" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="PRICE_IDX_BDATE"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="PRICE_IDX_BDATE"/>
+    </attribute>
+    <attribute id="COICODE" order="50" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="COICODE"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="COICODE"/>
+    </attribute>
+    <attribute id="COILAND" order="51" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="COILAND"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="COILAND"/>
+    </attribute>
+    <attribute id="SFIMAMETHOD" order="52" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="SFIMAMETHOD"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="SFIMAMETHOD"/>
+    </attribute>
+    <attribute id="UNIT_TICK" order="53" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="UNIT_TICK"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="UNIT_TICK"/>
+    </attribute>
+    <attribute id="TAX_CLASSIFICATION" order="54" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="TAX_CLASSIFICATION"/>
+      <keyMapping columnObjectName="ZVTVWPANLA" columnName="TAX_CLASSIFICATION"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures/>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="40" y="85"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

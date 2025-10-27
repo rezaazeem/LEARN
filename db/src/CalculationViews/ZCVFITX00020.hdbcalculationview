@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:Calculation="http://www.sap.com/ndb/BiModelCalculation.ecore" xmlns:Variable="http://www.sap.com/ndb/BiModelVariable.ecore" id="ZCVFITX00020" applyPrivilegeType="NONE" dataCategory="CUBE" schemaVersion="3.0" hierarchyGeneration="SQL" outputViewType="Aggregation" application="BAS" cacheInvalidationPeriod="NONE" enforceSqlExecution="true" mdsCubeConversionExecution="AT_LOADING_TIME">
+<descriptions defaultDescription="[TRANSACTION] New MAS Capital"/>
+<localVariables>
+  <variable id="Z_IP_KEY_DATE" parameter="true">
+    <descriptions defaultDescription="Report Date"/>
+    <variableProperties datatype="DATE" mandatory="true" defaultExpressionLanguage="SQL">
+      <valueDomain type="empty"/>
+      <selection multiLine="false" type="SingleValue"/>
+      <defaultExpression>LAST_DAY(ADD_MONTHS(CURRENT_DATE, -1))</defaultExpression>
+    </variableProperties>
+  </variable>
+</localVariables>
+<variableMappings>
+  <mapping xsi:type="Variable:VariableMapping" dataSource="ZCVFITX00018">
+    <targetVariable name="Z_IP_KEY_DATE" resourceUri="ZCVFITX00018"/>
+    <localVariable>Z_IP_KEY_DATE</localVariable>
+  </mapping>
+  <mapping xsi:type="Variable:VariableMapping" dataSource="ZCVFITX00019">
+    <targetVariable name="Z_IP_KEY_DATE" resourceUri="ZCVFITX00019"/>
+    <localVariable>Z_IP_KEY_DATE</localVariable>
+  </mapping>
+</variableMappings>
+<dataSources>
+  <DataSource id="ZCVFITX00018">
+    <resourceUri>ZCVFITX00018</resourceUri>
+  </DataSource>
+  <DataSource id="ZCVFITX00019">
+    <resourceUri>ZCVFITX00019</resourceUri>
+  </DataSource>
+</dataSources>
+<snapshotProcedures/>
+<calculationViews>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_1">
+    <viewAttributes>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="Z_HANA_CURR"/>
+      <viewAttribute id="ACDOCC_RACCT"/>
+      <viewAttribute id="Z_HANA_HSL"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BP1012_GRADE_METHOD"/>
+      <viewAttribute id="BP1012_GRADE"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
+      <viewAttribute id="Z_HANA_RISK_PERC"/>
+      <viewAttribute id="Z_HANA_DUMMY"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="ZCVFITX00018"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_2">
+    <viewAttributes>
+      <viewAttribute id="VTBFHA_BUKRS"/>
+      <viewAttribute id="VTBFHA_RFHA"/>
+      <viewAttribute id="VTBFHA_SGSART"/>
+      <viewAttribute id="VTBFHA_DBLFZ_E"/>
+      <viewAttribute id="VTBFHAZU_DELFZ_E"/>
+      <viewAttribute id="VTBFHA_REFER"/>
+      <viewAttribute id="VTBFHA_KONTRH"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_FD"/>
+      <viewAttribute id="VTBFHAPO_BHWBETR"/>
+      <viewAttribute id="VTBFHAPO_BZBETR"/>
+      <viewAttribute id="VTBFHAPO_WZBETR"/>
+      <viewAttribute id="TCURR_H4X_UKURS"/>
+      <viewAttribute id="Z_HANA_FD_EARMARKED"/>
+    
+      <viewAttribute id="Z_HANA_FD_CURR"/>
+    
+      <viewAttribute id="VWPANLA_SROLEXT"/>
+      <viewAttribute id="Z_HANA_EARMARKED"/>
+      <viewAttribute id="Z_HANA_BONDS_EARMARKED"/>
+      <viewAttribute id="T001_BUTXT"/>
+      <viewAttribute id="T001_WAERS"/>
+    
+      <viewAttribute id="STXH_TDID"/>
+      <viewAttribute id="STXH_TDOBJECT"/>
+      <viewAttribute id="STXH_TDNAME"/>
+      <viewAttribute id="STXH_TDSPRAS"/>
+      <viewAttribute id="Z_HANA_PROD"/>
+    
+      <viewAttribute id="VTBFHA_RANL"/>
+      <viewAttribute id="VTBFHA_SFHAART"/>
+      <viewAttribute id="Z_HANA_BONDS_POS"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="ZCVFITX00019"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:UnionView" id="Union_1">
+    <viewAttributes>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="BUT000_ZBKID1"/>
+      <viewAttribute id="Z_HANA_ZHKBID"/>
+      <viewAttribute id="BUT000_PARTNER"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="Z_HANA_CURR"/>
+      <viewAttribute id="ACDOCC_RACCT"/>
+      <viewAttribute id="Z_HANA_HSL" aggregationType="sum"/>
+      <viewAttribute id="BUT000_TYPE"/>
+      <viewAttribute id="BUT000_BU_SORT1"/>
+      <viewAttribute id="BUT000_BU_GROUP"/>
+      <viewAttribute id="BUT000_BPEXT"/>
+      <viewAttribute id="BUT000_BU_SORT2"/>
+      <viewAttribute id="BP1012_GRADE_METHOD"/>
+      <viewAttribute id="BP1012_GRADE"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
+      <viewAttribute id="Z_HANA_RISK_PERC" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_DUMMY" aggregationType="sum"/>
+      <viewAttribute id="VTBFHA_BUKRS"/>
+      <viewAttribute id="VTBFHA_RFHA"/>
+      <viewAttribute id="VTBFHA_SGSART"/>
+      <viewAttribute id="VTBFHA_DBLFZ_E"/>
+      <viewAttribute id="VTBFHAZU_DELFZ_E"/>
+      <viewAttribute id="VTBFHA_REFER"/>
+      <viewAttribute id="VTBFHA_KONTRH"/>
+      <viewAttribute id="Z_HANA_FD" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAPO_BHWBETR" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAPO_BZBETR" aggregationType="sum"/>
+      <viewAttribute id="VTBFHAPO_WZBETR"/>
+      <viewAttribute id="TCURR_H4X_UKURS" aggregationType="sum"/>
+      <viewAttribute id="Z_HANA_FD_EARMARKED" aggregationType="sum"/>
+    
+      <viewAttribute id="Z_HANA_FD_CURR"/>
+    
+      <viewAttribute id="VWPANLA_SROLEXT"/>
+      <viewAttribute id="Z_HANA_EARMARKED"/>
+      <viewAttribute id="Z_HANA_BONDS_EARMARKED" aggregationType="sum"/>
+      <viewAttribute id="T001_BUTXT"/>
+      <viewAttribute id="T001_WAERS"/>
+    
+      <viewAttribute id="STXH_TDID"/>
+      <viewAttribute id="STXH_TDOBJECT"/>
+      <viewAttribute id="STXH_TDNAME"/>
+      <viewAttribute id="STXH_TDSPRAS"/>
+      <viewAttribute id="Z_HANA_PROD"/>
+    
+      <viewAttribute id="VTBFHA_RANL"/>
+      <viewAttribute id="VTBFHA_SFHAART"/>
+      <viewAttribute id="Z_HANA_BONDS_POS" aggregationType="sum"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_1" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:AttributeMapping" target="RTC_ENTITY_M_ENTITY" source="RTC_ENTITY_M_ENTITY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="Z_HANA_ZHKBID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_PARTNER" source="BUT000_PARTNER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_WAERS" source="V_T012K_BAM_WAERS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_CURR" source="Z_HANA_CURR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RACCT" source="ACDOCC_RACCT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_HSL" source="Z_HANA_HSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_TYPE" source="BUT000_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_GROUP" source="BUT000_BU_GROUP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BPEXT" source="BUT000_BPEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_GRADE_METHOD" source="BP1012_GRADE_METHOD"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BP1012_GRADE" source="BP1012_GRADE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_PARVA1" source="ZTB_GLOBAL_DATA_PARVA1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_RISK_PERC" source="Z_HANA_RISK_PERC"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_DUMMY" source="Z_HANA_DUMMY"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="VTBFHA_BUKRS" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="VTBFHA_RFHA" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="VTBFHA_SGSART" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="VTBFHA_DBLFZ_E" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="VTBFHAZU_DELFZ_E" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="VTBFHA_REFER" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="VTBFHA_KONTRH" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="Z_HANA_FD" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="VTBFHAPO_BHWBETR" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="VTBFHAPO_BZBETR" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="VTBFHAPO_WZBETR" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="TCURR_H4X_UKURS" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="Z_HANA_FD_EARMARKED" null="true"/>
+    
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="Z_HANA_FD_CURR" null="true"/>
+    
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="VWPANLA_SROLEXT" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="Z_HANA_EARMARKED" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="Z_HANA_BONDS_EARMARKED" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="T001_BUTXT" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="T001_WAERS" null="true"/>
+    
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="STXH_TDID" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="STXH_TDOBJECT" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="STXH_TDNAME" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="STXH_TDSPRAS" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="Z_HANA_PROD" null="true"/>
+    
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="VTBFHA_RANL" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="VTBFHA_SFHAART" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="Z_HANA_BONDS_POS" null="true"/>
+    </input>
+    <input node="Projection_2" emptyUnionBehavior="NO_ROW">
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="RTC_ENTITY_M_ENTITY" null="true"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_ZBKID1" source="BUT000_ZBKID1"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="Z_HANA_ZHKBID" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="BUT000_PARTNER" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="V_T012K_BAM_WAERS" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="Z_HANA_CURR" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="ACDOCC_RACCT" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="Z_HANA_HSL" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="BUT000_TYPE" null="true"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT1" source="BUT000_BU_SORT1"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="BUT000_BU_GROUP" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="BUT000_BPEXT" null="true"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="BUT000_BU_SORT2" source="BUT000_BU_SORT2"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="BP1012_GRADE_METHOD" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="BP1012_GRADE" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="ZTB_GLOBAL_DATA_PARVA1" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="Z_HANA_RISK_PERC" null="true"/>
+      <mapping xsi:type="Calculation:ConstantAttributeMapping" target="Z_HANA_DUMMY" null="true"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_BUKRS" source="VTBFHA_BUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RFHA" source="VTBFHA_RFHA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SGSART" source="VTBFHA_SGSART"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_DBLFZ_E" source="VTBFHA_DBLFZ_E"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAZU_DELFZ_E" source="VTBFHAZU_DELFZ_E"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_REFER" source="VTBFHA_REFER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_KONTRH" source="VTBFHA_KONTRH"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FD" source="Z_HANA_FD"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAPO_BHWBETR" source="VTBFHAPO_BHWBETR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAPO_BZBETR" source="VTBFHAPO_BZBETR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHAPO_WZBETR" source="VTBFHAPO_WZBETR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="TCURR_H4X_UKURS" source="TCURR_H4X_UKURS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FD_EARMARKED" source="Z_HANA_FD_EARMARKED"/>
+    
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_FD_CURR" source="Z_HANA_FD_CURR"/>
+    
+      <mapping xsi:type="Calculation:AttributeMapping" target="VWPANLA_SROLEXT" source="VWPANLA_SROLEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_EARMARKED" source="Z_HANA_EARMARKED"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_BONDS_EARMARKED" source="Z_HANA_BONDS_EARMARKED"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="T001_BUTXT" source="T001_BUTXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="T001_WAERS" source="T001_WAERS"/>
+    
+      <mapping xsi:type="Calculation:AttributeMapping" target="STXH_TDID" source="STXH_TDID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="STXH_TDOBJECT" source="STXH_TDOBJECT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="STXH_TDNAME" source="STXH_TDNAME"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="STXH_TDSPRAS" source="STXH_TDSPRAS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_PROD" source="Z_HANA_PROD"/>
+    
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_RANL" source="VTBFHA_RANL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="VTBFHA_SFHAART" source="VTBFHA_SFHAART"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_BONDS_POS" source="Z_HANA_BONDS_POS"/>
+    </input>
+  </calculationView>
+</calculationViews>
+<logicalModel id="Union_1">
+  <attributes>
+    <attribute id="RTC_ENTITY_M_ENTITY" order="1" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Company Code"/>
+      <keyMapping columnObjectName="Union_1" columnName="RTC_ENTITY_M_ENTITY"/>
+    </attribute>
+    <attribute id="BUT000_ZBKID1" order="2" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Bank Short Name"/>
+      <keyMapping columnObjectName="Union_1" columnName="BUT000_ZBKID1"/>
+    </attribute>
+    <attribute id="Z_HANA_ZHKBID" order="3" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Z_HANA_ZHKBID"/>
+      <keyMapping columnObjectName="Union_1" columnName="Z_HANA_ZHKBID"/>
+    </attribute>
+    <attribute id="BUT000_PARTNER" order="4" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="BUT000_PARTNER"/>
+      <keyMapping columnObjectName="Union_1" columnName="BUT000_PARTNER"/>
+    </attribute>
+    <attribute id="V_T012K_BAM_WAERS" order="5" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="V_T012K_BAM_WAERS"/>
+      <keyMapping columnObjectName="Union_1" columnName="V_T012K_BAM_WAERS"/>
+    </attribute>
+    <attribute id="Z_HANA_CURR" order="6" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Currency"/>
+      <keyMapping columnObjectName="Union_1" columnName="Z_HANA_CURR"/>
+    </attribute>
+    <attribute id="ACDOCC_RACCT" order="7" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Account"/>
+      <keyMapping columnObjectName="Union_1" columnName="ACDOCC_RACCT"/>
+    </attribute>
+    <attribute id="BUT000_TYPE" order="9" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="BUT000_TYPE"/>
+      <keyMapping columnObjectName="Union_1" columnName="BUT000_TYPE"/>
+    </attribute>
+    <attribute id="BUT000_BU_SORT1" order="10" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="BUT000_BU_SORT1"/>
+      <keyMapping columnObjectName="Union_1" columnName="BUT000_BU_SORT1"/>
+    </attribute>
+    <attribute id="BUT000_BU_GROUP" order="11" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="BUT000_BU_GROUP"/>
+      <keyMapping columnObjectName="Union_1" columnName="BUT000_BU_GROUP"/>
+    </attribute>
+    <attribute id="BUT000_BPEXT" order="12" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="BUT000_BPEXT"/>
+      <keyMapping columnObjectName="Union_1" columnName="BUT000_BPEXT"/>
+    </attribute>
+    <attribute id="BUT000_BU_SORT2" order="13" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="BUT000_BU_SORT2"/>
+      <keyMapping columnObjectName="Union_1" columnName="BUT000_BU_SORT2"/>
+    </attribute>
+    <attribute id="BP1012_GRADE_METHOD" order="14" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Rating Procedure"/>
+      <keyMapping columnObjectName="Union_1" columnName="BP1012_GRADE_METHOD"/>
+    </attribute>
+    <attribute id="BP1012_GRADE" order="15" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Rating"/>
+      <keyMapping columnObjectName="Union_1" columnName="BP1012_GRADE"/>
+    </attribute>
+    <attribute id="ZTB_GLOBAL_DATA_PARVA1" order="16" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Risk Weight"/>
+      <keyMapping columnObjectName="Union_1" columnName="ZTB_GLOBAL_DATA_PARVA1"/>
+    </attribute>
+    <attribute id="VTBFHA_BUKRS" order="19" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VTBFHA_BUKRS"/>
+      <keyMapping columnObjectName="Union_1" columnName="VTBFHA_BUKRS"/>
+    </attribute>
+    <attribute id="VTBFHA_RFHA" order="20" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VTBFHA_RFHA"/>
+      <keyMapping columnObjectName="Union_1" columnName="VTBFHA_RFHA"/>
+    </attribute>
+    <attribute id="VTBFHA_SGSART" order="21" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VTBFHA_SGSART"/>
+      <keyMapping columnObjectName="Union_1" columnName="VTBFHA_SGSART"/>
+    </attribute>
+    <attribute id="VTBFHA_DBLFZ_E" order="22" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VTBFHA_DBLFZ_E"/>
+      <keyMapping columnObjectName="Union_1" columnName="VTBFHA_DBLFZ_E"/>
+    </attribute>
+    <attribute id="VTBFHAZU_DELFZ_E" order="23" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VTBFHAZU_DELFZ_E"/>
+      <keyMapping columnObjectName="Union_1" columnName="VTBFHAZU_DELFZ_E"/>
+    </attribute>
+    <attribute id="VTBFHA_REFER" order="24" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VTBFHA_REFER"/>
+      <keyMapping columnObjectName="Union_1" columnName="VTBFHA_REFER"/>
+    </attribute>
+    <attribute id="VTBFHA_KONTRH" order="25" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VTBFHA_KONTRH"/>
+      <keyMapping columnObjectName="Union_1" columnName="VTBFHA_KONTRH"/>
+    </attribute>
+    <attribute id="VTBFHAPO_WZBETR" order="29" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VTBFHAPO_WZBETR"/>
+      <keyMapping columnObjectName="Union_1" columnName="VTBFHAPO_WZBETR"/>
+    </attribute>
+  
+    <attribute id="Z_HANA_FD_CURR" order="32" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Z_HANA_FD_CURR"/>
+  
+      <keyMapping columnObjectName="Union_1" columnName="Z_HANA_FD_CURR"/>
+  
+    </attribute>
+  
+    <attribute id="VWPANLA_SROLEXT" order="33" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VWPANLA_SROLEXT"/>
+  
+      <keyMapping columnObjectName="Union_1" columnName="VWPANLA_SROLEXT"/>
+  
+    </attribute>
+    <attribute id="Z_HANA_EARMARKED" order="34" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Z_HANA_EARMARKED"/>
+      <keyMapping columnObjectName="Union_1" columnName="Z_HANA_EARMARKED"/>
+    </attribute>
+    <attribute id="T001_BUTXT" order="36" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Company Code Name"/>
+      <keyMapping columnObjectName="Union_1" columnName="T001_BUTXT"/>
+    </attribute>
+    <attribute id="T001_WAERS" order="37" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Currency Key"/>
+      <keyMapping columnObjectName="Union_1" columnName="T001_WAERS"/>
+    </attribute>
+  
+    <attribute id="STXH_TDID" order="38" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="TDID"/>
+  
+      <keyMapping columnObjectName="Union_1" columnName="STXH_TDID"/>
+  
+    </attribute>
+    <attribute id="STXH_TDOBJECT" order="39" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="TDOBJECT"/>
+      <keyMapping columnObjectName="Union_1" columnName="STXH_TDOBJECT"/>
+    </attribute>
+    <attribute id="STXH_TDNAME" order="40" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="TDNAME"/>
+      <keyMapping columnObjectName="Union_1" columnName="STXH_TDNAME"/>
+    </attribute>
+    <attribute id="STXH_TDSPRAS" order="41" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="STXH_TDSPRAS"/>
+      <keyMapping columnObjectName="Union_1" columnName="STXH_TDSPRAS"/>
+    </attribute>
+    <attribute id="Z_HANA_PROD" order="42" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="Z_HANA_PROD"/>
+      <keyMapping columnObjectName="Union_1" columnName="Z_HANA_PROD"/>
+    </attribute>
+  
+    <attribute id="VTBFHA_RANL" order="43" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VTBFHA_RANL"/>
+  
+      <keyMapping columnObjectName="Union_1" columnName="VTBFHA_RANL"/>
+  
+    </attribute>
+    <attribute id="VTBFHA_SFHAART" order="44" displayAttribute="false" attributeHierarchyActive="false">
+      <descriptions defaultDescription="VTBFHA_SFHAART"/>
+      <keyMapping columnObjectName="Union_1" columnName="VTBFHA_SFHAART"/>
+    </attribute>
+  </attributes>
+  <calculatedAttributes/>
+  <baseMeasures>
+    <measure id="Z_HANA_HSL" order="8" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="Amount"/>
+      <measureMapping columnObjectName="Union_1" columnName="Z_HANA_HSL"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+    <measure id="Z_HANA_RISK_PERC" order="17" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="Z_HANA_RISK_PERC"/>
+      <measureMapping columnObjectName="Union_1" columnName="Z_HANA_RISK_PERC"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+    <measure id="Z_HANA_DUMMY" order="18" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="Z_HANA_DUMMY"/>
+      <measureMapping columnObjectName="Union_1" columnName="Z_HANA_DUMMY"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+    <measure id="Z_HANA_FD" order="26" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="Z_HANA_FD"/>
+      <measureMapping columnObjectName="Union_1" columnName="Z_HANA_FD"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+    <measure id="VTBFHAPO_BHWBETR" order="27" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="VTBFHAPO_BHWBETR"/>
+      <measureMapping columnObjectName="Union_1" columnName="VTBFHAPO_BHWBETR"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+    <measure id="VTBFHAPO_BZBETR" order="28" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="VTBFHAPO_BZBETR"/>
+      <measureMapping columnObjectName="Union_1" columnName="VTBFHAPO_BZBETR"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+    <measure id="TCURR_H4X_UKURS" order="30" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="TCURR_H4X_UKURS"/>
+      <measureMapping columnObjectName="Union_1" columnName="TCURR_H4X_UKURS"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+    <measure id="Z_HANA_FD_EARMARKED" order="31" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="Z_HANA_FD_EARMARKED"/>
+      <measureMapping columnObjectName="Union_1" columnName="Z_HANA_FD_EARMARKED"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+  
+    <measure id="Z_HANA_BONDS_EARMARKED" order="35" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="Z_HANA_BONDS_EARMARKED"/>
+  
+      <measureMapping columnObjectName="Union_1" columnName="Z_HANA_BONDS_EARMARKED"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+  
+    <measure id="Z_HANA_BONDS_POS" order="45" aggregationType="sum" measureType="simple">
+      <descriptions defaultDescription="Z_HANA_BONDS_POS"/>
+  
+      <measureMapping columnObjectName="Union_1" columnName="Z_HANA_BONDS_POS"/>
+      <exceptionAggregationMetadata/>
+    </measure>
+  </baseMeasures>
+  <calculatedMeasures/>
+  <restrictedMeasures/>
+  <localDimensions/>
+</logicalModel>
+<layout>
+  <shapes>
+    <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+      <upperLeftCorner x="221" y="112"/>
+    
+      <rectangleSize width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Projection_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="92" y="356"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_2" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="302" y="356"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Union_1" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="221" y="217"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+  </shapes>
+</layout>
+</Calculation:scenario>

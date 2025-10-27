@@ -7,7 +7,7 @@
   
     <variable id="Z_IP_KEY_DATE" parameter="true">
       <descriptions defaultDescription="Report Date"/>
-      <variableProperties datatype="DATE" mandatory="false" defaultExpressionLanguage="SQL">
+      <variableProperties datatype="DATE" mandatory="true" defaultExpressionLanguage="SQL">
         <valueDomain type="Date"/>
         <selection multiLine="false" type="SingleValue"/>
         <defaultExpression>LAST_DAY(ADD_MONTHS(CURRENT_DATE, -1))</defaultExpression>
@@ -39,6 +39,9 @@
       <resourceUri>BP1012</resourceUri>
     </DataSource>
     <DataSource id="ZCVCAMD00013">
+      <resourceUri>ZCVCAMD00013</resourceUri>
+    </DataSource>
+    <DataSource id="Projection_5$$$$ZCVCAMD00013$$">
       <resourceUri>ZCVCAMD00013</resourceUri>
     </DataSource>
   </dataSources>
@@ -231,61 +234,26 @@ AND &quot;ZTB_GLOBAL_DATA_SUBKEY1&quot; = 'WEIGHT'
 AND &quot;ZTB_GLOBAL_DATA_STATUS&quot; ='02' 
 AND &quot;ZTB_GLOBAL_DATA_DATAB_E&quot; &lt;= '$$Z_IP_KEY_DATE$$'</filter>
   </calculationView>
-  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_39" filterExpressionLanguage="SQL">
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_5" filterExpressionLanguage="SQL">
     <viewAttributes>
-      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
-      <viewAttribute id="ACDOCC_ANLN1"/>
-      <viewAttribute id="ACDOCC_AUDIT_TRA"/>
-      <viewAttribute id="ACDOCC_BPC_CATG"/>
-      <viewAttribute id="ACDOCC_CONS_CUR"/>
-      <viewAttribute id="ACDOCC_CONS_SL"/>
-      <viewAttribute id="ACDOCC_RYEAR"/>
-      <viewAttribute id="ACDOCC_FISCYEARPER"/>
-      <viewAttribute id="ACDOCC_POPER"/>
-      <viewAttribute id="ACDOCC_PERIV"/>
-      <viewAttribute id="ACDOCC_GLACCOUNT_TYPE"/>
-      <viewAttribute id="ACDOCC_HSL"/>
-      <viewAttribute id="ACDOCC_KDGRP"/>
-      <viewAttribute id="ACDOCC_KOKRS"/>
-      <viewAttribute id="ACDOCC_KSL"/>
-      <viewAttribute id="ACDOCC_KTOPL"/>
-      <viewAttribute id="ACDOCC_KUNNR"/>
-      <viewAttribute id="ACDOCC_MATNR"/>
-      <viewAttribute id="ACDOCC_MODEL"/>
-      <viewAttribute id="ACDOCC_MSL"/>
-      <viewAttribute id="ACDOCC_PBUKRS"/>
-      <viewAttribute id="ACDOCC_PPRCTR"/>
-      <viewAttribute id="ACDOCC_PRCTR"/>
-      <viewAttribute id="ACDOCC_SEGMENT"/>
-      <viewAttribute id="ACDOCC_RACCT"/>
-      <viewAttribute id="ACDOCC_RBUKRS"/>
-      <viewAttribute id="ACDOCC_RBUSA"/>
-      <viewAttribute id="ACDOCC_RCNTR"/>
-      <viewAttribute id="ACDOCC_RCONGR1"/>
-      <viewAttribute id="ACDOCC_RFAREA"/>
-      <viewAttribute id="ACDOCC_RHCUR"/>
-      <viewAttribute id="ACDOCC_RKCUR"/>
-      <viewAttribute id="ACDOCC_RMVCT"/>
-      <viewAttribute id="ACDOCC_RUNIT"/>
-      <viewAttribute id="ACDOCC_RWCUR"/>
-      <viewAttribute id="ACDOCC_SBUSA"/>
-      <viewAttribute id="ACDOCC_SCNTR"/>
-      <viewAttribute id="ACDOCC_PSEGMENT"/>
-      <viewAttribute id="ACDOCC_SFAREA"/>
-      <viewAttribute id="ACDOCC_WSL"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_USAGEID"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_STATUS"/>
       <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY1"/>
       <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY2"/>
-      <viewAttribute id="ZTB_GLOBAL_DATA_PARTEXT"/>
+      <viewAttribute id="Z_HANA_DATAE_E"/>
       <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
-      <viewAttribute id="Z_HANA_PENTITY"/>
-    
-      <viewAttribute id="ACDOCC_BUDAT"/></viewAttributes>
-    <calculatedViewAttributes/>
-    <input node="Projection_2"/>
-    <filter>(&quot;ACDOCC_RYEAR&quot; = (CASE WHEN MONTH('$$Z_IP_KEY_DATE$$')&lt;7 THEN YEAR('$$Z_IP_KEY_DATE$$') ELSE (YEAR('$$Z_IP_KEY_DATE$$') + 1) END) ) 
-AND &quot;ACDOCC_BUDAT&quot; &lt;= REPLACE('$$Z_IP_KEY_DATE$$','-','')
---AND &quot;ACDOCC_CONS_CUR&quot; = 'SGD'
-AND (&quot;ACDOCC_RACCT&quot; BETWEEN '0001100000' AND '0001199999')</filter>
+      <viewAttribute id="ZTB_GLOBAL_DATA_DATAB_E"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="Z_HANA_COMPANY" datatype="NVARCHAR" length="10" expressionLanguage="SQL">
+        <formula>&quot;ZTB_GLOBAL_DATA_PARVA1&quot;</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Projection_5$$$$ZCVCAMD00013$$"/>
+    <filter>&quot;ZTB_GLOBAL_DATA_USAGEID&quot; ='HDGL_RCC2'
+AND &quot;ZTB_GLOBAL_DATA_SUBKEY1&quot; = 'COMPANY'
+AND &quot;ZTB_GLOBAL_DATA_STATUS&quot; ='02' 
+AND &quot;ZTB_GLOBAL_DATA_DATAB_E&quot; &lt;= '$$Z_IP_KEY_DATE$$'</filter>
   </calculationView>
   <calculationView xsi:type="Calculation:ProjectionView" id="Projection_36">
     <viewAttributes>
@@ -484,28 +452,28 @@ AND (&quot;ACDOCC_RACCT&quot; BETWEEN '0001100000' AND '0001199999')</filter>
       <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="BUT000_ZHBKID10"/>
     </input>
   </calculationView>
-  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_41" filterExpressionLanguage="SQL">
+  <calculationView xsi:type="Calculation:JoinView" id="Join_30" cardinality="CN_1" joinType="inner">
     <viewAttributes>
       <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
       <viewAttribute id="ACDOCC_ANLN1"/>
       <viewAttribute id="ACDOCC_AUDIT_TRA"/>
       <viewAttribute id="ACDOCC_BPC_CATG"/>
       <viewAttribute id="ACDOCC_CONS_CUR"/>
-      <viewAttribute id="ACDOCC_CONS_SL"/>
+      <viewAttribute id="ACDOCC_CONS_SL" aggregationType="sum"/>
       <viewAttribute id="ACDOCC_RYEAR"/>
       <viewAttribute id="ACDOCC_FISCYEARPER"/>
       <viewAttribute id="ACDOCC_POPER"/>
       <viewAttribute id="ACDOCC_PERIV"/>
       <viewAttribute id="ACDOCC_GLACCOUNT_TYPE"/>
-      <viewAttribute id="ACDOCC_HSL"/>
+      <viewAttribute id="ACDOCC_HSL" aggregationType="sum"/>
       <viewAttribute id="ACDOCC_KDGRP"/>
       <viewAttribute id="ACDOCC_KOKRS"/>
-      <viewAttribute id="ACDOCC_KSL"/>
+      <viewAttribute id="ACDOCC_KSL" aggregationType="sum"/>
       <viewAttribute id="ACDOCC_KTOPL"/>
       <viewAttribute id="ACDOCC_KUNNR"/>
       <viewAttribute id="ACDOCC_MATNR"/>
       <viewAttribute id="ACDOCC_MODEL"/>
-      <viewAttribute id="ACDOCC_MSL"/>
+      <viewAttribute id="ACDOCC_MSL" aggregationType="sum"/>
       <viewAttribute id="ACDOCC_PBUKRS"/>
       <viewAttribute id="ACDOCC_PPRCTR"/>
       <viewAttribute id="ACDOCC_PRCTR"/>
@@ -525,75 +493,69 @@ AND (&quot;ACDOCC_RACCT&quot; BETWEEN '0001100000' AND '0001199999')</filter>
       <viewAttribute id="ACDOCC_SCNTR"/>
       <viewAttribute id="ACDOCC_PSEGMENT"/>
       <viewAttribute id="ACDOCC_SFAREA"/>
-      <viewAttribute id="ACDOCC_WSL"/>
+      <viewAttribute id="ACDOCC_WSL" aggregationType="sum"/>
       <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY1"/>
       <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY2"/>
       <viewAttribute id="ZTB_GLOBAL_DATA_PARTEXT"/>
       <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
       <viewAttribute id="Z_HANA_PENTITY"/>
       <viewAttribute id="ACDOCC_BUDAT"/>
+      <viewAttribute hidden="true" id="JOIN$RTC_ENTITY_M_ENTITY$Z_HANA_COMPANY"/>
     </viewAttributes>
     <calculatedViewAttributes/>
-    <input node="Projection_39"/>
-    <filter>&quot;RTC_ENTITY_M_ENTITY&quot; = '3510'</filter>
-  </calculationView>
-  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_42" filterExpressionLanguage="SQL">
-    <viewAttributes>
-      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
-      <viewAttribute id="ACDOCC_ANLN1"/>
-      <viewAttribute id="ACDOCC_AUDIT_TRA"/>
-      <viewAttribute id="ACDOCC_BPC_CATG"/>
-      <viewAttribute id="ACDOCC_CONS_CUR"/>
-      <viewAttribute id="ACDOCC_CONS_SL"/>
-      <viewAttribute id="ACDOCC_RYEAR"/>
-      <viewAttribute id="ACDOCC_FISCYEARPER"/>
-      <viewAttribute id="ACDOCC_POPER"/>
-      <viewAttribute id="ACDOCC_PERIV"/>
-      <viewAttribute id="ACDOCC_GLACCOUNT_TYPE"/>
-      <viewAttribute id="ACDOCC_HSL"/>
-      <viewAttribute id="ACDOCC_KDGRP"/>
-      <viewAttribute id="ACDOCC_KOKRS"/>
-      <viewAttribute id="ACDOCC_KSL"/>
-      <viewAttribute id="ACDOCC_KTOPL"/>
-      <viewAttribute id="ACDOCC_KUNNR"/>
-      <viewAttribute id="ACDOCC_MATNR"/>
-      <viewAttribute id="ACDOCC_MODEL"/>
-      <viewAttribute id="ACDOCC_MSL"/>
-      <viewAttribute id="ACDOCC_PBUKRS"/>
-      <viewAttribute id="ACDOCC_PPRCTR"/>
-      <viewAttribute id="ACDOCC_PRCTR"/>
-      <viewAttribute id="ACDOCC_SEGMENT"/>
-      <viewAttribute id="ACDOCC_RACCT"/>
-      <viewAttribute id="ACDOCC_RBUKRS"/>
-      <viewAttribute id="ACDOCC_RBUSA"/>
-      <viewAttribute id="ACDOCC_RCNTR"/>
-      <viewAttribute id="ACDOCC_RCONGR1"/>
-      <viewAttribute id="ACDOCC_RFAREA"/>
-      <viewAttribute id="ACDOCC_RHCUR"/>
-      <viewAttribute id="ACDOCC_RKCUR"/>
-      <viewAttribute id="ACDOCC_RMVCT"/>
-      <viewAttribute id="ACDOCC_RUNIT"/>
-      <viewAttribute id="ACDOCC_RWCUR"/>
-      <viewAttribute id="ACDOCC_SBUSA"/>
-      <viewAttribute id="ACDOCC_SCNTR"/>
-      <viewAttribute id="ACDOCC_PSEGMENT"/>
-      <viewAttribute id="ACDOCC_SFAREA"/>
-      <viewAttribute id="ACDOCC_WSL"/>
-      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY1"/>
-      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY2"/>
-      <viewAttribute id="ZTB_GLOBAL_DATA_PARTEXT"/>
-      <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
-      <viewAttribute id="Z_HANA_PENTITY"/>
-      <viewAttribute id="ACDOCC_BUDAT"/>
-    </viewAttributes>
-    <calculatedViewAttributes>
-      <calculatedViewAttribute id="Z_HANA_HSL" datatype="DECIMAL" length="23" scale="2" expressionLanguage="SQL">
-        <formula>&quot;ACDOCC_CONS_SL&quot;</formula>
-      </calculatedViewAttribute>
-    </calculatedViewAttributes>
-    <input node="Projection_39"/>
-    <filter>&quot;RTC_ENTITY_M_ENTITY&quot; NOT IN ('3510','') 
-AND &quot;RTC_ENTITY_M_ENTITY&quot; IS NOT NULL</filter>
+    <input node="Projection_2">
+      <mapping xsi:type="Calculation:AttributeMapping" target="RTC_ENTITY_M_ENTITY" source="RTC_ENTITY_M_ENTITY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_ANLN1" source="ACDOCC_ANLN1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_AUDIT_TRA" source="ACDOCC_AUDIT_TRA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_BPC_CATG" source="ACDOCC_BPC_CATG"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_CONS_CUR" source="ACDOCC_CONS_CUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_CONS_SL" source="ACDOCC_CONS_SL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RYEAR" source="ACDOCC_RYEAR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_FISCYEARPER" source="ACDOCC_FISCYEARPER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_POPER" source="ACDOCC_POPER"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PERIV" source="ACDOCC_PERIV"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_GLACCOUNT_TYPE" source="ACDOCC_GLACCOUNT_TYPE"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_HSL" source="ACDOCC_HSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KDGRP" source="ACDOCC_KDGRP"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KOKRS" source="ACDOCC_KOKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KSL" source="ACDOCC_KSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KTOPL" source="ACDOCC_KTOPL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_KUNNR" source="ACDOCC_KUNNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_MATNR" source="ACDOCC_MATNR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_MODEL" source="ACDOCC_MODEL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_MSL" source="ACDOCC_MSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PBUKRS" source="ACDOCC_PBUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PPRCTR" source="ACDOCC_PPRCTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PRCTR" source="ACDOCC_PRCTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SEGMENT" source="ACDOCC_SEGMENT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RACCT" source="ACDOCC_RACCT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RBUKRS" source="ACDOCC_RBUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RBUSA" source="ACDOCC_RBUSA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RCNTR" source="ACDOCC_RCNTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RCONGR1" source="ACDOCC_RCONGR1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RFAREA" source="ACDOCC_RFAREA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RHCUR" source="ACDOCC_RHCUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RKCUR" source="ACDOCC_RKCUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RMVCT" source="ACDOCC_RMVCT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RUNIT" source="ACDOCC_RUNIT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_RWCUR" source="ACDOCC_RWCUR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SBUSA" source="ACDOCC_SBUSA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SCNTR" source="ACDOCC_SCNTR"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_PSEGMENT" source="ACDOCC_PSEGMENT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_SFAREA" source="ACDOCC_SFAREA"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_WSL" source="ACDOCC_WSL"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_SUBKEY1" source="ZTB_GLOBAL_DATA_SUBKEY1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_SUBKEY2" source="ZTB_GLOBAL_DATA_SUBKEY2"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_PARTEXT" source="ZTB_GLOBAL_DATA_PARTEXT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ZTB_GLOBAL_DATA_PARVA1" source="ZTB_GLOBAL_DATA_PARVA1"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_PENTITY" source="Z_HANA_PENTITY"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="ACDOCC_BUDAT" source="ACDOCC_BUDAT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$RTC_ENTITY_M_ENTITY$Z_HANA_COMPANY" source="RTC_ENTITY_M_ENTITY"/>
+    </input>
+    <input node="Projection_5">
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$RTC_ENTITY_M_ENTITY$Z_HANA_COMPANY" source="Z_HANA_COMPANY"/>
+    </input>
+    <joinAttribute name="JOIN$RTC_ENTITY_M_ENTITY$Z_HANA_COMPANY"/>
   </calculationView>
   <calculationView xsi:type="Calculation:UnionView" id="Union_5">
     <viewAttributes>
@@ -739,6 +701,215 @@ AND &quot;RTC_ENTITY_M_ENTITY&quot; IS NOT NULL</filter>
       <mapping xsi:type="Calculation:AttributeMapping" target="Z_HANA_ZHKBID" source="Z_HANA_ZHKBID"/>
     </input>
   </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_39" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="ACDOCC_ANLN1"/>
+      <viewAttribute id="ACDOCC_AUDIT_TRA"/>
+      <viewAttribute id="ACDOCC_BPC_CATG"/>
+      <viewAttribute id="ACDOCC_CONS_CUR"/>
+      <viewAttribute id="ACDOCC_CONS_SL"/>
+      <viewAttribute id="ACDOCC_RYEAR"/>
+      <viewAttribute id="ACDOCC_FISCYEARPER"/>
+      <viewAttribute id="ACDOCC_POPER"/>
+      <viewAttribute id="ACDOCC_PERIV"/>
+      <viewAttribute id="ACDOCC_GLACCOUNT_TYPE"/>
+      <viewAttribute id="ACDOCC_HSL"/>
+      <viewAttribute id="ACDOCC_KDGRP"/>
+      <viewAttribute id="ACDOCC_KOKRS"/>
+      <viewAttribute id="ACDOCC_KSL"/>
+      <viewAttribute id="ACDOCC_KTOPL"/>
+      <viewAttribute id="ACDOCC_KUNNR"/>
+      <viewAttribute id="ACDOCC_MATNR"/>
+      <viewAttribute id="ACDOCC_MODEL"/>
+      <viewAttribute id="ACDOCC_MSL"/>
+      <viewAttribute id="ACDOCC_PBUKRS"/>
+      <viewAttribute id="ACDOCC_PPRCTR"/>
+      <viewAttribute id="ACDOCC_PRCTR"/>
+      <viewAttribute id="ACDOCC_SEGMENT"/>
+      <viewAttribute id="ACDOCC_RACCT"/>
+      <viewAttribute id="ACDOCC_RBUKRS"/>
+      <viewAttribute id="ACDOCC_RBUSA"/>
+      <viewAttribute id="ACDOCC_RCNTR"/>
+      <viewAttribute id="ACDOCC_RCONGR1"/>
+      <viewAttribute id="ACDOCC_RFAREA"/>
+      <viewAttribute id="ACDOCC_RHCUR"/>
+      <viewAttribute id="ACDOCC_RKCUR"/>
+      <viewAttribute id="ACDOCC_RMVCT"/>
+      <viewAttribute id="ACDOCC_RUNIT"/>
+      <viewAttribute id="ACDOCC_RWCUR"/>
+      <viewAttribute id="ACDOCC_SBUSA"/>
+      <viewAttribute id="ACDOCC_SCNTR"/>
+      <viewAttribute id="ACDOCC_PSEGMENT"/>
+      <viewAttribute id="ACDOCC_SFAREA"/>
+      <viewAttribute id="ACDOCC_WSL"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY1"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY2"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARTEXT"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
+      <viewAttribute id="Z_HANA_PENTITY"/>
+    
+      <viewAttribute id="ACDOCC_BUDAT"/></viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Join_30"/>
+    <filter>(&quot;ACDOCC_RYEAR&quot; = (CASE WHEN MONTH('$$Z_IP_KEY_DATE$$')&lt;7 THEN YEAR('$$Z_IP_KEY_DATE$$') ELSE (YEAR('$$Z_IP_KEY_DATE$$') + 1) END) ) 
+AND &quot;ACDOCC_BUDAT&quot; &lt;= REPLACE('$$Z_IP_KEY_DATE$$','-','')
+--AND &quot;ACDOCC_CONS_CUR&quot; = 'SGD'
+AND (&quot;ACDOCC_RACCT&quot; BETWEEN '0001100000' AND '0001199999')</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:JoinView" id="Join_31" cardinality="CN_1" joinType="inner">
+    <viewAttributes>
+      <viewAttribute id="V_T012K_BAM_HBKID"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="V_T012K_BAM_HKONT"/>
+      <viewAttribute id="V_T012K_BAM_BUKRS"/>
+      <viewAttribute hidden="true" id="JOIN$V_T012K_BAM_BUKRS$Z_HANA_COMPANY"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Union_5">
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_HBKID" source="V_T012K_BAM_HBKID"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_WAERS" source="V_T012K_BAM_WAERS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_HKONT" source="V_T012K_BAM_HKONT"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="V_T012K_BAM_BUKRS" source="V_T012K_BAM_BUKRS"/>
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$V_T012K_BAM_BUKRS$Z_HANA_COMPANY" source="V_T012K_BAM_BUKRS"/>
+    </input>
+    <input node="Projection_5">
+      <mapping xsi:type="Calculation:AttributeMapping" target="JOIN$V_T012K_BAM_BUKRS$Z_HANA_COMPANY" source="Z_HANA_COMPANY"/>
+    </input>
+    <joinAttribute name="JOIN$V_T012K_BAM_BUKRS$Z_HANA_COMPANY"/>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_41" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="ACDOCC_ANLN1"/>
+      <viewAttribute id="ACDOCC_AUDIT_TRA"/>
+      <viewAttribute id="ACDOCC_BPC_CATG"/>
+      <viewAttribute id="ACDOCC_CONS_CUR"/>
+      <viewAttribute id="ACDOCC_CONS_SL"/>
+      <viewAttribute id="ACDOCC_RYEAR"/>
+      <viewAttribute id="ACDOCC_FISCYEARPER"/>
+      <viewAttribute id="ACDOCC_POPER"/>
+      <viewAttribute id="ACDOCC_PERIV"/>
+      <viewAttribute id="ACDOCC_GLACCOUNT_TYPE"/>
+      <viewAttribute id="ACDOCC_HSL"/>
+      <viewAttribute id="ACDOCC_KDGRP"/>
+      <viewAttribute id="ACDOCC_KOKRS"/>
+      <viewAttribute id="ACDOCC_KSL"/>
+      <viewAttribute id="ACDOCC_KTOPL"/>
+      <viewAttribute id="ACDOCC_KUNNR"/>
+      <viewAttribute id="ACDOCC_MATNR"/>
+      <viewAttribute id="ACDOCC_MODEL"/>
+      <viewAttribute id="ACDOCC_MSL"/>
+      <viewAttribute id="ACDOCC_PBUKRS"/>
+      <viewAttribute id="ACDOCC_PPRCTR"/>
+      <viewAttribute id="ACDOCC_PRCTR"/>
+      <viewAttribute id="ACDOCC_SEGMENT"/>
+      <viewAttribute id="ACDOCC_RACCT"/>
+      <viewAttribute id="ACDOCC_RBUKRS"/>
+      <viewAttribute id="ACDOCC_RBUSA"/>
+      <viewAttribute id="ACDOCC_RCNTR"/>
+      <viewAttribute id="ACDOCC_RCONGR1"/>
+      <viewAttribute id="ACDOCC_RFAREA"/>
+      <viewAttribute id="ACDOCC_RHCUR"/>
+      <viewAttribute id="ACDOCC_RKCUR"/>
+      <viewAttribute id="ACDOCC_RMVCT"/>
+      <viewAttribute id="ACDOCC_RUNIT"/>
+      <viewAttribute id="ACDOCC_RWCUR"/>
+      <viewAttribute id="ACDOCC_SBUSA"/>
+      <viewAttribute id="ACDOCC_SCNTR"/>
+      <viewAttribute id="ACDOCC_PSEGMENT"/>
+      <viewAttribute id="ACDOCC_SFAREA"/>
+      <viewAttribute id="ACDOCC_WSL"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY1"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY2"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARTEXT"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
+      <viewAttribute id="Z_HANA_PENTITY"/>
+      <viewAttribute id="ACDOCC_BUDAT"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Projection_39"/>
+    <filter>&quot;RTC_ENTITY_M_ENTITY&quot; = '3510'</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:ProjectionView" id="Projection_42" filterExpressionLanguage="SQL">
+    <viewAttributes>
+      <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
+      <viewAttribute id="ACDOCC_ANLN1"/>
+      <viewAttribute id="ACDOCC_AUDIT_TRA"/>
+      <viewAttribute id="ACDOCC_BPC_CATG"/>
+      <viewAttribute id="ACDOCC_CONS_CUR"/>
+      <viewAttribute id="ACDOCC_CONS_SL"/>
+      <viewAttribute id="ACDOCC_RYEAR"/>
+      <viewAttribute id="ACDOCC_FISCYEARPER"/>
+      <viewAttribute id="ACDOCC_POPER"/>
+      <viewAttribute id="ACDOCC_PERIV"/>
+      <viewAttribute id="ACDOCC_GLACCOUNT_TYPE"/>
+      <viewAttribute id="ACDOCC_HSL"/>
+      <viewAttribute id="ACDOCC_KDGRP"/>
+      <viewAttribute id="ACDOCC_KOKRS"/>
+      <viewAttribute id="ACDOCC_KSL"/>
+      <viewAttribute id="ACDOCC_KTOPL"/>
+      <viewAttribute id="ACDOCC_KUNNR"/>
+      <viewAttribute id="ACDOCC_MATNR"/>
+      <viewAttribute id="ACDOCC_MODEL"/>
+      <viewAttribute id="ACDOCC_MSL"/>
+      <viewAttribute id="ACDOCC_PBUKRS"/>
+      <viewAttribute id="ACDOCC_PPRCTR"/>
+      <viewAttribute id="ACDOCC_PRCTR"/>
+      <viewAttribute id="ACDOCC_SEGMENT"/>
+      <viewAttribute id="ACDOCC_RACCT"/>
+      <viewAttribute id="ACDOCC_RBUKRS"/>
+      <viewAttribute id="ACDOCC_RBUSA"/>
+      <viewAttribute id="ACDOCC_RCNTR"/>
+      <viewAttribute id="ACDOCC_RCONGR1"/>
+      <viewAttribute id="ACDOCC_RFAREA"/>
+      <viewAttribute id="ACDOCC_RHCUR"/>
+      <viewAttribute id="ACDOCC_RKCUR"/>
+      <viewAttribute id="ACDOCC_RMVCT"/>
+      <viewAttribute id="ACDOCC_RUNIT"/>
+      <viewAttribute id="ACDOCC_RWCUR"/>
+      <viewAttribute id="ACDOCC_SBUSA"/>
+      <viewAttribute id="ACDOCC_SCNTR"/>
+      <viewAttribute id="ACDOCC_PSEGMENT"/>
+      <viewAttribute id="ACDOCC_SFAREA"/>
+      <viewAttribute id="ACDOCC_WSL"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY1"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_SUBKEY2"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARTEXT"/>
+      <viewAttribute id="ZTB_GLOBAL_DATA_PARVA1"/>
+      <viewAttribute id="Z_HANA_PENTITY"/>
+      <viewAttribute id="ACDOCC_BUDAT"/>
+    </viewAttributes>
+    <calculatedViewAttributes>
+      <calculatedViewAttribute id="Z_HANA_HSL" datatype="DECIMAL" length="23" scale="2" expressionLanguage="SQL">
+        <formula>&quot;ACDOCC_CONS_SL&quot;</formula>
+      </calculatedViewAttribute>
+    </calculatedViewAttributes>
+    <input node="Projection_39"/>
+    <filter>&quot;RTC_ENTITY_M_ENTITY&quot; NOT IN ('3510','') 
+AND &quot;RTC_ENTITY_M_ENTITY&quot; IS NOT NULL</filter>
+  </calculationView>
+  <calculationView xsi:type="Calculation:RankView" id="Rank_2">
+    <viewAttributes>
+      <viewAttribute id="V_T012K_BAM_HBKID"/>
+      <viewAttribute id="V_T012K_BAM_WAERS"/>
+      <viewAttribute id="V_T012K_BAM_HKONT"/>
+    
+      <viewAttribute id="V_T012K_BAM_BUKRS"/>
+    </viewAttributes>
+    <calculatedViewAttributes/>
+    <input node="Join_31"/>
+    <rankingFilter type="ROW_NUMBER" offsetReference="FRONT" dynamicPartitionAttributes="false">
+      <partitionViewAttributeName id="V_T012K_BAM_HBKID"/>
+      <partitionViewAttributeName id="V_T012K_BAM_WAERS"/>
+      <partitionViewAttributeName id="V_T012K_BAM_HKONT"/>
+      <partitionViewAttributeName id="V_T012K_BAM_BUKRS"/>
+      <order byViewAttributeName="V_T012K_BAM_HKONT" direction="DESC"/>
+      <rankThreshold>
+        <value>1</value>
+      </rankThreshold>
+    </rankingFilter>
+  </calculationView>
   <calculationView xsi:type="Calculation:JoinView" id="Join_26" cardinality="CN_1" joinType="leftOuter">
     <viewAttributes>
       <viewAttribute id="RTC_ENTITY_M_ENTITY"/>
@@ -857,27 +1028,6 @@ AND &quot;RTC_ENTITY_M_ENTITY&quot; IS NOT NULL</filter>
     </input>
     <joinAttribute name="JOIN$ACDOCC_FISCYEARPER$FISCPERIOD"/>
     <joinAttribute name="JOIN$ACDOCC_RHCUR$TO_CURR"/>
-  </calculationView>
-  <calculationView xsi:type="Calculation:RankView" id="Rank_2">
-    <viewAttributes>
-      <viewAttribute id="V_T012K_BAM_HBKID"/>
-      <viewAttribute id="V_T012K_BAM_WAERS"/>
-      <viewAttribute id="V_T012K_BAM_HKONT"/>
-    
-      <viewAttribute id="V_T012K_BAM_BUKRS"/>
-    </viewAttributes>
-    <calculatedViewAttributes/>
-    <input node="Union_5"/>
-    <rankingFilter type="ROW_NUMBER" offsetReference="FRONT" dynamicPartitionAttributes="false">
-      <partitionViewAttributeName id="V_T012K_BAM_HBKID"/>
-      <partitionViewAttributeName id="V_T012K_BAM_WAERS"/>
-      <partitionViewAttributeName id="V_T012K_BAM_HKONT"/>
-      <partitionViewAttributeName id="V_T012K_BAM_BUKRS"/>
-      <order byViewAttributeName="V_T012K_BAM_HKONT" direction="DESC"/>
-      <rankThreshold>
-        <value>1</value>
-      </rankThreshold>
-    </rankingFilter>
   </calculationView>
   <calculationView xsi:type="Calculation:UnionView" id="Union_6">
     <viewAttributes>
@@ -1459,116 +1609,150 @@ AND &quot;RTC_ENTITY_M_ENTITY&quot; IS NOT NULL</filter>
 <layout>
   <shapes>
       <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
-        <upperLeftCorner x="1600" y="112"/>
+        <upperLeftCorner x="1572" y="112"/>
         <rectangleSize height="0" width="160"/>
       </shape>
       <shape expanded="true" modelObjectName="Projection_2" modelObjectNameSpace="CalculationView">
-        <upperLeftCorner x="1237" y="2136"/>
+        <upperLeftCorner x="1286" y="2336"/>
         <rectangleSize height="-1" width="160"/>
       </shape>
     
     <shape expanded="true" modelObjectName="Projection_33" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1561" y="2011"/>
+      <upperLeftCorner x="1414" y="2636"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape expanded="true" modelObjectName="Projection_34" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1981" y="2011"/>
+      <upperLeftCorner x="1624" y="2636"/>
       <rectangleSize width="160"/>
     </shape>
     <shape expanded="true" modelObjectName="Projection_35" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1771" y="2011"/>
+      <upperLeftCorner x="1834" y="2636"/>
       <rectangleSize width="160"/>
     </shape>
     <shape expanded="true" modelObjectName="Projection_43" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="898" y="1866"/>
+      <upperLeftCorner x="1269" y="1866"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape expanded="true" modelObjectName="Projection_44" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1134" y="1386"/>
+      <upperLeftCorner x="939" y="1406"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape expanded="true" modelObjectName="Projection_55" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1504" y="661"/>
+      <upperLeftCorner x="1499" y="661"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape expanded="true" modelObjectName="Projection_56" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1461" y="501"/>
+      <upperLeftCorner x="1453" y="501"/>
       <rectangleSize height="30" width="160"/>
     </shape>
-    <shape expanded="true" modelObjectName="Projection_39" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1237" y="2011"/>
-      <rectangleSize height="30" width="160"/>
+    <shape expanded="true" modelObjectName="Projection_5" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1496" y="2336"/>
+      <rectangleSize width="160"/>
     </shape>
     <shape expanded="true" modelObjectName="Projection_36" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1581" y="1876"/>
+      <upperLeftCorner x="1414" y="2511"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape expanded="true" modelObjectName="Projection_37" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="2001" y="1876"/>
+      <upperLeftCorner x="1645" y="2511"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape expanded="true" modelObjectName="Projection_38" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1791" y="1876"/>
+      <upperLeftCorner x="1855" y="2511"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape expanded="true" modelObjectName="Projection_45" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="931" y="1171"/>
+      <upperLeftCorner x="511" y="1171"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape expanded="true" modelObjectName="Projection_46" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1142" y="1171"/>
-      <rectangleSize width="160"/>
-    </shape>
-    <shape expanded="true" modelObjectName="Projection_47" modelObjectNameSpace="CalculationView">
       <upperLeftCorner x="1982" y="1171"/>
       <rectangleSize width="160"/>
     </shape>
-    <shape expanded="true" modelObjectName="Projection_48" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="512" y="1171"/>
+    <shape expanded="true" modelObjectName="Projection_47" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="91" y="1171"/>
       <rectangleSize width="160"/>
     </shape>
-    <shape expanded="true" modelObjectName="Projection_49" modelObjectNameSpace="CalculationView">
+    <shape expanded="true" modelObjectName="Projection_48" modelObjectNameSpace="CalculationView">
       <upperLeftCorner x="721" y="1171"/>
       <rectangleSize width="160"/>
     </shape>
+    <shape expanded="true" modelObjectName="Projection_49" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="932" y="1171"/>
+      <rectangleSize width="160"/>
+    </shape>
     <shape expanded="true" modelObjectName="Projection_50" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="302" y="1171"/>
-      <rectangleSize width="160"/>
-    </shape>
-    <shape expanded="true" modelObjectName="Projection_51" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1352" y="1171"/>
-      <rectangleSize width="160"/>
-    </shape>
-    <shape expanded="true" modelObjectName="Projection_52" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="92" y="1171"/>
-      <rectangleSize width="160"/>
-    </shape>
-    <shape expanded="true" modelObjectName="Projection_53" modelObjectNameSpace="CalculationView">
       <upperLeftCorner x="1562" y="1171"/>
       <rectangleSize width="160"/>
     </shape>
-    <shape expanded="true" modelObjectName="Projection_54" modelObjectNameSpace="CalculationView">
+    <shape expanded="true" modelObjectName="Projection_51" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1142" y="1171"/>
+      <rectangleSize width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_52" modelObjectNameSpace="CalculationView">
       <upperLeftCorner x="1772" y="1171"/>
       <rectangleSize width="160"/>
     </shape>
-    <shape expanded="true" modelObjectName="Projection_41" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1161" y="1866"/>
-      <rectangleSize height="30" width="160"/>
-    </shape>
-    <shape expanded="true" modelObjectName="Projection_42" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1371" y="1866"/>
+    <shape expanded="true" modelObjectName="Projection_53" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="301" y="1171"/>
       <rectangleSize width="160"/>
     </shape>
+    <shape expanded="true" modelObjectName="Projection_54" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1352" y="1171"/>
+      <rectangleSize width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_30" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1313" y="2176"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Projection_2" modelObjectNameSpace="Join_30" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="250"/>
+    </shape>
+    <shape modelObjectName="Projection_5" modelObjectNameSpace="Join_30" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="250"/>
+    </shape>
     <shape expanded="true" modelObjectName="Union_5" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1621" y="1690"/>
+      <upperLeftCorner x="1706" y="2336"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape expanded="true" modelObjectName="Union_7" modelObjectNameSpace="CalculationView">
       <upperLeftCorner x="1134" y="821"/>
       <rectangleSize height="30" width="160"/>
     </shape>
+    <shape expanded="true" modelObjectName="Projection_39" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1313" y="2031"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Join_31" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1631" y="2176"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape modelObjectName="Union_5" modelObjectNameSpace="Join_31" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="20" y="30"/>
+      <rectangleSize width="250"/>
+    </shape>
+    <shape modelObjectName="Projection_5" modelObjectNameSpace="Join_31" modelObjectType="JoinNodeInput">
+      <upperLeftCorner x="320" y="30"/>
+      <rectangleSize width="247"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Projection_41" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1479" y="1866"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
+    <shape expanded="true" modelObjectName="Projection_42" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1689" y="1866"/>
+      <rectangleSize width="160"/>
+    </shape>
+  
+    <shape expanded="true" modelObjectName="Rank_2" modelObjectNameSpace="CalculationView">
+      <upperLeftCorner x="1712" y="2041"/>
+      <rectangleSize height="30" width="160"/>
+    </shape>
     <shape expanded="true" modelObjectName="Join_26" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1134" y="1686"/>
+      <upperLeftCorner x="1452" y="1706"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape modelObjectName="Projection_41" modelObjectNameSpace="Join_26" modelObjectType="JoinNodeInput">
@@ -1579,18 +1763,13 @@ AND &quot;RTC_ENTITY_M_ENTITY&quot; IS NOT NULL</filter>
       <upperLeftCorner x="334" y="221"/>
       <rectangleSize width="210"/>
     </shape>
-  
-    <shape expanded="true" modelObjectName="Rank_2" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1621" y="1554"/>
-      <rectangleSize height="30" width="160"/>
-    </shape>
     <shape expanded="true" modelObjectName="Union_6" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1344" y="1546"/>
+      <upperLeftCorner x="1643" y="1566"/>
       <rectangleSize height="30" width="160"/>
     </shape>
   
     <shape expanded="true" modelObjectName="Join_25" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1594" y="1386"/>
+      <upperLeftCorner x="1778" y="1406"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape modelObjectName="Union_6" modelObjectNameSpace="Join_25" modelObjectType="JoinNodeInput">
@@ -1607,12 +1786,12 @@ AND &quot;RTC_ENTITY_M_ENTITY&quot; IS NOT NULL</filter>
     </shape>
   
     <shape expanded="true" modelObjectName="Aggregation_2" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1741" y="889"/>
+      <upperLeftCorner x="1736" y="889"/>
       <rectangleSize height="30" width="160"/>
     </shape>
   
     <shape expanded="true" modelObjectName="Join_27" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1714" y="661"/>
+      <upperLeftCorner x="1709" y="661"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape modelObjectName="Aggregation_2" modelObjectNameSpace="Join_27" modelObjectType="JoinNodeInput">
@@ -1624,7 +1803,7 @@ AND &quot;RTC_ENTITY_M_ENTITY&quot; IS NOT NULL</filter>
       <rectangleSize width="250"/>
     </shape>
     <shape expanded="true" modelObjectName="Join_28" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1671" y="501"/>
+      <upperLeftCorner x="1663" y="501"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape modelObjectName="Join_27" modelObjectNameSpace="Join_28" modelObjectType="JoinNodeInput">
@@ -1636,7 +1815,7 @@ AND &quot;RTC_ENTITY_M_ENTITY&quot; IS NOT NULL</filter>
       <rectangleSize width="224"/>
     </shape>
     <shape expanded="true" modelObjectName="Join_29" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1581" y="341"/>
+      <upperLeftCorner x="1562" y="341"/>
       <rectangleSize height="30" width="160"/>
     </shape>
     <shape modelObjectName="Join_28" modelObjectNameSpace="Join_29" modelObjectType="JoinNodeInput">
@@ -1651,7 +1830,7 @@ AND &quot;RTC_ENTITY_M_ENTITY&quot; IS NOT NULL</filter>
   
   
     <shape expanded="true" modelObjectName="Aggregation_1" modelObjectNameSpace="CalculationView">
-      <upperLeftCorner x="1581" y="236"/>
+      <upperLeftCorner x="1562" y="236"/>
       <rectangleSize height="30" width="160"/>
     </shape></shapes>
 </layout>
